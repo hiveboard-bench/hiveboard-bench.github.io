@@ -2360,8 +2360,9 @@ body.showcase-in-view .sidebar-nav {
 .dh-stats b { font-size: 20px; font-weight: 600; color: var(--ink); }
 .dh-stats span { font-size: 12.5px; font-weight: 300; color: var(--muted); }
 .dh-stats em { font-style: normal; font-size: 11.5px; color: var(--faint); }
-.dh-links { display: flex; gap: 8px; }
+.dh-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .dh-btn {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2391,7 +2392,7 @@ body.showcase-in-view .sidebar-nav {
 /* ==========================================================================
    Contribute: the three calls side by side, then the DataHive pipeline.
    ========================================================================== */
-#Contribute { position: relative; }
+#Contribute, #DataHive { position: relative; }
 .anchor-alias { position: absolute; top: 0; }
 .cb-card { margin-bottom: 1.4rem; }
 .cb-calls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2752,8 +2753,7 @@ body.showcase-in-view .sidebar-nav {
 #Citation { padding-top: 1rem; padding-bottom: 0; }
 #Citation .cite-card { margin-bottom: 0; }
 #Citation + .site-footer, .site-footer { margin-top: 2rem; }
-#Contribute { padding-bottom: 1.5rem; }
-#Contribute .dh-card { margin-bottom: 0; }
+#Contribute .cb-card, #DataHive .dh-card { margin-bottom: 0; }
 
 /* ---- One board, twelve attachments: photos of the printed parts on one drawn lattice ---- */
 /* no frame: it sits straight on the page, and the lattice fades out past its sides */
