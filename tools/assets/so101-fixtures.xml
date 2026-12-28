@@ -1,0 +1,19 @@
+<supports>
+  <replace mesh="thread-m30_Base_Corpo1">
+    <geom type="box" pos="0 0 0.0075" size="0.038 0.038 0.0075" />
+    <geom type="box" pos="0 0 0.0275" size="0.01 0.01 0.0125" />
+  </replace>
+  <replace mesh="thread-m8_M8_Screw_Base_Corpo1_Mesh">
+    <geom type="box" pos="-0.0178536 0 0" size="0.0075 0.038 0.038" />
+    <geom type="cylinder" pos="-0.0096036 0 0" quat="0.70710678 0 0.70710678 0" size="0.011 0.00075" />
+    <geom type="cylinder" pos="-0.0078536 0 0" quat="0.70710678 0 0.70710678 0" size="0.007 0.001" />
+    <geom type="cylinder" pos="-0.0056036 0 0" quat="0.70710678 0 0.70710678 0" size="0.0053 0.00125" />
+    <geom type="cylinder" pos="-0.0028536 0 0" quat="0.70710678 0 0.70710678 0" size="0.0043 0.0015" />
+    <geom type="capsule" pos="0.0066464 0 0" quat="0.70710678 0 0.70710678 0" size="0.003 0.008" />
+  </replace>
+  <replace mesh="drawer_tn__Base1_gA_Corpo1_Mesh">
+    <geom type="box" pos="0.019 0 0.022396" size="0.01878802 0.037857143 0.0005" />
+    <geom type="box" pos="0.019 0 -0.022839" size="0.01878802 0.037857143 0.0005" />
+    <geom type="box" pos="0.000639 0 0" size="0.0005 0.037857143 0.021993579" />
+  </replace>
+</supports>

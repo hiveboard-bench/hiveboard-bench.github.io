@@ -605,7 +605,8 @@ def twist_task(model, data, cfg, spec):
 
     turn = spec["sign"] * wrist_turn(model, cfg, spec["cap"])
     lift = spec.get("pitch", 0.0) * abs(turn)
-    reach = float((points @ axis).max()) - spec["inset"]
+    inset = 0.002 if cfg.get("fixture_contacts") and module == "thread-m8" else spec["inset"]
+    reach = float((points @ axis).max()) - inset
     seat = anchor + axis * (reach - anchor @ axis)
 
     u, v = plane_basis(axis, [1.0, 0.0, 0.0])
@@ -744,10 +745,14 @@ def rim_task(model, data, cfg, spec):
     lean = approach_for(cfg, anchor, robot_base(model, data))
     clear = cfg.get("clearance", 0.10)
 
+    caption = spec["caption"]
+    if cfg["name"] == "so101":
+        caption = f"Grip the handwheel rim and turn it through {abs(math.degrees(turn)):.0f}°."
+
     return {
         "module": module,
         "label": spec["label"],
-        "caption": spec["caption"],
+        "caption": caption,
         "watch": f"{module}_{spec['watch']}",
         "goal": turn,
         "holds": True,
@@ -814,6 +819,11 @@ def draw_task(model, data, cfg, spec):
 
     OPEN, GRASP = cfg["grip"]["open"], cfg["grip"][spec.get("pinch", "grasp")]
     module = spec["module"]
+    if module == "drawer" and cfg.get("fixture_contacts"):
+        # The SO-101 board lies flat. Seat the drawer again before releasing
+        # it; an open, released drawer falls back down its upright guide.
+        spec = dict(spec, returns=True,
+                    caption="Draw the drawer out, guide it back into its housing, then release.")
     anchor, axis, _ = turn_axis(model, data, cfg, f"{module}_{spec['watch']}")
     out = board_out(cfg)
     points = visual_points(model, data, spec["body"])
@@ -825,6 +835,11 @@ def draw_task(model, data, cfg, spec):
     flat = proud - np.outer(proud @ axis, axis)
     seat = (0.5 * (flat.min(axis=0) + flat.max(axis=0))
             + axis * (float((proud @ axis).max()) - spec["inset"]))
+    if module == "shock-absorber" and cfg.get("fixture_contacts"):
+        # Approach the exposed end of the rod from above and push towards the spring.
+        along = points @ axis
+        tip = points[along < along.min() + 0.004]
+        seat = (tip.min(axis=0) + tip.max(axis=0)) / 2
     finger = (unit(spec["finger"]) if "finger" in spec
               else narrow_side(proud, axis, np.cross(axis, out)))
 
@@ -1121,6 +1136,12 @@ TASKS = {
         label="Lock and key",
         caption="Turn the key through the lock, draw it part way out and feed "
                 "it back, then turn it home again."),
+
+    "shock-absorber": bind(
+        draw_task, module="shock-absorber", body="shock-absorber_rod",
+        watch="PrismaticJoint", travel=0.025, inset=0.003, returns=True,
+        finger=(0.0, 1.0, 0.0), label="Shock absorber",
+        caption="Move the rod through its travel and return it home."),
 
     "drawer": bind(
         draw_task, module="drawer", body="drawer_drawer",
@@ -1432,6 +1453,17 @@ def attempt(model, data, site, cfg, factory, spin, spin_adr, edits=None,
     apply_edits(task, edits)
 
     path = sample_path(task["keys"])
+    # SO-101 controls are tuned against contact. Re-run the saved commands in
+    # the current scene before using them; a saved object pose proves nothing.
+    contact_replay = None
+    if cfg.get("fixture_contacts") and fallback_trajectory and not edits:
+        saved = cached_samples_for_task(fallback_trajectory, len(path), len(cfg["arm"]))
+        if saved is not None and abs(fallback_trajectory["spin"] - spin) < 1e-3:
+            contact_replay = evaluate_samples(model, cfg, task, saved, spin, edits,
+                                              0.0, saved, original_grips)
+            if contact_replay["ok"]:
+                return contact_replay
+
     # The Franka task trajectories rely on their sampled Cartesian approach
     # paths. Planning directly between sparse joint-space keyframes cuts those
     # paths and produces visibly incorrect motion (notably peg insertion).
@@ -1513,6 +1545,9 @@ def attempt(model, data, site, cfg, factory, spin, spin_adr, edits=None,
                 cached_result["why"] += "  [saved trajectory replay passed]"
                 return cached_result
 
+    if contact_replay is not None:
+        # Retain the tuned attempt if replanning also missed the goal.
+        return contact_replay
     if not within_ik_tolerance:
         return {"task": task, "ok": False, "worst": worst, "samples": samples,
                 "original_samples": original_samples, "original_grips": original_grips,
@@ -1644,6 +1679,12 @@ def build(scene_path, cfg):
                 module, board_spin_for(model, data, cfg, module))
             spins = [facing, 0.0] if abs(facing) > 1e-3 else [0.0]
 
+        if cfg.get("fixture_contacts") and module in (cached or {}):
+            # A contact-tuned grasp depends on the board orientation as well
+            # as the actuator commands. Replay the published pair first.
+            saved_spin = cached[module]["spin"]
+            spins = [saved_spin] + [s for s in spins if abs(s - saved_spin) > 1e-3]
+
         best = None
         for spin in spins:
             try:
@@ -1656,7 +1697,8 @@ def build(scene_path, cfg):
             turned = f" [board {math.degrees(spin):+.0f}°]" if spin else ""
             print(f"    {module:8s} {result['why']}{turned}"
                   f"  [{'ok' if result['ok'] else 'MISSED'}]")
-            if best is None or result["ok"]:
+            if best is None or result["ok"] or (cfg.get("fixture_contacts")
+                    and result.get("states") and not best.get("states")):
                 best = result
             if result["ok"]:
                 break
@@ -1681,6 +1723,10 @@ def build(scene_path, cfg):
 def package(model, site, cfg, result):
 
     task, samples = result["task"], result["samples"]
+    path_samples = samples
+    if cfg.get("fixture_contacts") and result.get("states"):
+        # Display the path actually travelled under load.
+        path_samples = [(state[:len(cfg["arm"])], 0) for state in result["states"]]
     return {
         "label": task["label"],
         "caption": task["caption"],
@@ -1695,7 +1741,7 @@ def package(model, site, cfg, result):
         "stateQpos": [[round(float(v), 6) for v in state]
                       for state in result.get("states", [])],
         "grip": [round(g, 5) for _, g in samples],
-        "tcp": [[round(v, 4) for v in p] for p in tcp_path(model, samples, site, cfg)],
+        "tcp": [[round(v, 4) for v in p] for p in tcp_path(model, path_samples, site, cfg)],
     }
 
 

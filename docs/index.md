@@ -2,7 +2,7 @@
 
 HiveBoard is an open, modular, fully 3D-printable benchmark for manipulation of functional mechanisms. Its interchangeable attachments cover rotational, threaded, insertion, linear, and multi-stage tasks. The same board and protocol can be used with robot grippers, dexterous hands, teleoperated systems, and worn prosthetic hands.
 
-The physical validation covers six platforms, including Alter-Ego with a Pisa/IIT SoftHand. For the paper, demonstration videos, and per-condition results, see the [HiveBoard project website](https://hiveboard-bench.github.io).
+The physical validation covers nine platforms: six teleoperated robots, two prosthetic hands, and a hand-held gripper. For the paper, demonstration videos, and per-condition results, see the [HiveBoard project website](https://hiveboard-bench.github.io).
 
 ## Documentation
 
@@ -38,8 +38,28 @@ If you use HiveBoard in your research, please cite the project paper:
 @article{hiveboard2026,
   title   = {HiveBoard: An Open, Modular, 3D-Printed Benchmark of Industrial
              Mechanisms for Robotic and Prosthetic Manipulation},
-  author  = {Godoy, Ricardo V. and de Souza, Enzo F. and Angarola, Matheus P. and
-             de Lange, Rudy De-Xin and Negri, Juliano and Marsicano, Joao A. and others},
+  author  = {Godoy, Ricardo V. and
+             de Souza, Enzo F. and
+             Angarola, Matheus P. and
+             Negri, Juliano and
+             Aléssio, João H. and
+             van Halst, Victor and
+             Milazzo, Giuseppe and
+             Capezzuto, Gianluca and
+             Tommaselli, Felipe and
+             Affonso, Francisco and
+             Marsicano, João A. and
+             de Lange, Rudy De-Xin and
+             Elanjimattathil Vijayan, Aravind and
+             Ramírez Sánchez, Amy M. and
+             Duan, Shifei and
+             Baptista, Rafael R. and
+             Chowdhary, Girish and
+             Bezerra, Ranulfo and
+             Lahr, Gustavo J. G. and
+             Ferrari Gerez, Lucas and
+             Bicchi, Antonio and
+             Becker, Marcelo},
   journal = {Under review},
   year    = {2026},
   url     = {https://github.com/hiveboard-bench/HiveBoard}

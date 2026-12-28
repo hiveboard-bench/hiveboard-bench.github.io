@@ -22,42 +22,42 @@ const tasks = [
   {
     id: 'valve_ball', name: 'Ball valve', family: 'Torque', timeout: 60,
     image: '/images/tasks/torque_valve_noFriction_3d.png',
-    video: `${VIDEO_BASE}/s010_valve_ball.mp4`, videoPlatform: 'Platform B · LeRobot SO-101',
+    video: `${VIDEO_BASE}/s010_valve_ball.mp4`, videoPlatform: 'LeRobot SO-101',
     success: 'Rotate the handle 90° from the closed state to the open state.',
     reset: 'Return the handle to the closed position and confirm that the attachment is fully seated.'
   },
   {
     id: 'valve_ball_ring', name: 'Ball valve + ring', family: 'Torque', timeout: 90,
     image: '/images/tasks/torque_valve_noFriction_3d.png',
-    video: `${VIDEO_BASE}/anymal_valve_lever_hard_vr.mp4`, videoPlatform: 'Platform C · ANYmal with DynaArm (VR)',
+    video: `${VIDEO_BASE}/anymal_valve_lever_hard_vr.mp4`, videoPlatform: 'ANYmal with DynaArm (VR)',
     success: 'Rotate the handle 90° from closed to open with the friction ring fitted.',
     reset: 'Fit the friction ring, return the handle to closed, and confirm that the attachment is seated.'
   },
   {
     id: 'valve_gate_small', name: 'Gate valve (small)', family: 'Torque', timeout: 90,
     image: '/images/tasks/small_valve_3d.png',
-    video: `${VIDEO_BASE}/spot_small_valve.mp4`, videoPlatform: 'Platform A · Spot with Spot Arm',
+    video: `${VIDEO_BASE}/spot_small_valve.mp4`, videoPlatform: 'Spot with Spot Arm',
     success: 'Complete one full turn of the valve stem.',
     reset: 'Return the stem to the marked initial orientation without changing the board position.'
   },
   {
     id: 'valve_gate_large', name: 'Gate valve (large)', family: 'Torque', timeout: 120,
     image: '/images/tasks/big_valve_3d.png',
-    video: `${VIDEO_BASE}/spot_big_valve.mp4`, videoPlatform: 'Platform A · Spot with Spot Arm',
+    video: `${VIDEO_BASE}/spot_big_valve.mp4`, videoPlatform: 'Spot with Spot Arm',
     success: 'Complete one full turn of the valve stem.',
     reset: 'Return the stem to the marked initial orientation without changing the board position.'
   },
   {
     id: 'circuit_breaker', name: 'Circuit breaker', family: 'Torque', timeout: 60,
     image: '/images/tasks/switch_3d.png',
-    video: `${VIDEO_BASE}/spot_circuit_breaker.mp4`, videoPlatform: 'Platform A · Spot with Spot Arm',
+    video: `${VIDEO_BASE}/spot_circuit_breaker.mp4`, videoPlatform: 'Spot with Spot Arm',
     success: 'Move the toggle to the opposite state and hold it there.',
     reset: 'Return the toggle to its initial state and confirm that it moves freely.'
   },
   {
     id: 'light_bulb', name: 'Light bulb', family: 'Precision', timeout: 120,
     image: '/images/tasks/lamp_3d.png',
-    video: `${VIDEO_BASE}/anymal_light_bulb.mp4`, videoPlatform: 'Platform C · ANYmal with DynaArm (VR)',
+    video: `${VIDEO_BASE}/anymal_light_bulb.mp4`, videoPlatform: 'ANYmal with DynaArm (VR)',
     videoNotice: 'Unsuccessful trial: the robot did not fully thread the light bulb into the socket.',
     success: 'Thread the bulb into the socket until it is seated.',
     reset: 'Remove the bulb, restore the documented starting pose, and inspect the thread.'
@@ -65,7 +65,7 @@ const tasks = [
   {
     id: 'thread_m8', name: 'Thread (M8)', family: 'Precision', timeout: 120,
     image: '/images/tasks/m8_3d.png',
-    video: `${VIDEO_BASE}/s010_m8_exp5.mp4`, videoPlatform: 'Platform B · LeRobot SO-101',
+    video: `${VIDEO_BASE}/s010_m8_exp5.mp4`, videoPlatform: 'LeRobot SO-101',
     start: 'Nut completely removed from the fixed screw, with no thread engagement.',
     imageNotice: 'Assembled view. Start the trial with the nut completely removed from the screw.',
     success: 'Align the nut with the screw and thread it along the available length.',
@@ -74,7 +74,7 @@ const tasks = [
   {
     id: 'thread_m30', name: 'Thread (M30)', family: 'Precision', timeout: 120,
     image: '/images/tasks/m30_3d.png',
-    video: `${VIDEO_BASE}/s010_m30_exp5.mp4`, videoPlatform: 'Platform B · LeRobot SO-101',
+    video: `${VIDEO_BASE}/s010_m30_exp5.mp4`, videoPlatform: 'LeRobot SO-101',
     start: 'Nut completely removed from the fixed screw, with no thread engagement.',
     imageNotice: 'Assembled view. Start the trial with the nut completely removed from the screw.',
     success: 'Align the nut with the screw and thread it along the available length.',
@@ -83,14 +83,14 @@ const tasks = [
   {
     id: 'peg_insertion', name: 'Peg insertion', family: 'Precision', timeout: 120,
     image: '/images/tasks/peg_and_hole_3d.png',
-    video: `${VIDEO_BASE}/macao_peg_and_hole.mp4`, videoPlatform: 'Platform D · Macao prosthetic hand',
+    video: `${VIDEO_BASE}/macao_peg_and_hole.mp4`, videoPlatform: 'Macao prosthetic hand',
     success: 'Thread the free 8 mm peg into the empty socket until it is seated.',
     reset: 'Remove the peg and return it to the initial pose next to the empty socket.'
   },
   {
     id: 'button', name: 'Button', family: 'Composed assembly', timeout: 60,
     image: '/images/tasks/button_3d.png',
-    video: `${VIDEO_BASE}/spot_button.mp4`, videoPlatform: 'Platform A · Spot with Spot Arm',
+    video: `${VIDEO_BASE}/spot_button.mp4`, videoPlatform: 'Spot with Spot Arm',
     success: 'Open the cover and press the button.',
     reset: 'Close the cover and confirm that the button has returned.',
     stages: ['Open cover', 'Press button']
@@ -98,7 +98,7 @@ const tasks = [
   {
     id: 'lock', name: 'Lock and key', family: 'Composed assembly', timeout: 180,
     image: '/images/tasks/key_3d.png',
-    video: `${VIDEO_BASE}/spot_key.mp4`, videoPlatform: 'Platform A · Spot with Spot Arm',
+    video: `${VIDEO_BASE}/spot_key.mp4`, videoPlatform: 'Spot with Spot Arm',
     success: 'Grasp the key, insert it vertically, and rotate it to unlock.',
     reset: 'Remove the key, return the lock to its initial state, and restore the key pose.',
     stages: ['Grasp key', 'Insert key vertically', 'Rotate to unlock']
@@ -106,7 +106,7 @@ const tasks = [
   {
     id: 'drawer', name: 'Drawer', family: 'Composed assembly', timeout: 120,
     image: '/images/tasks/box_3d.png',
-    video: `${VIDEO_BASE}/macao_box.mp4`, videoPlatform: 'Platform D · Macao prosthetic hand',
+    video: `${VIDEO_BASE}/macao_box.mp4`, videoPlatform: 'Macao prosthetic hand',
     start: 'Drawer completely removed from its housing and placed in its documented starting pose. Housing empty.',
     success: 'Grasp the drawer, align it with its housing, and insert it fully until correctly seated.',
     reset: 'Remove the drawer completely from its housing and restore its documented starting pose.',
@@ -115,7 +115,7 @@ const tasks = [
   {
     id: 'shock_absorber', name: 'Shock absorber', family: 'Composed assembly', timeout: 180,
     image: '/images/tasks/spring_3d.png',
-    video: `${VIDEO_BASE}/fr3_shock_absorver.MOV`, videoPlatform: 'Platform E · Franka Research 3',
+    video: `${VIDEO_BASE}/fr3_shock_absorver.MOV`, videoPlatform: 'Franka Research 3',
     success: 'Grasp the loose part of the shock absorber, align its hole with the pin, and insert the part fully onto the pin.',
     reset: 'Remove the loose part from the pin and return it to its documented starting pose. Leave the pin in place and check both occupied board cells.',
     stages: ['Grasp loose part', 'Align hole with pin', 'Insert part onto pin']

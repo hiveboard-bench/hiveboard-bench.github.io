@@ -23,7 +23,7 @@ Select a task below for its starting state, required actions, success criterion,
 | [Drawer](#sliding-drawer) | Grasp the drawer, align it with its housing, and insert it fully | 120 s |
 | [Shock absorber](#shock-absorber) | Grasp the loose part, align its hole with the pin, and insert the part fully onto the pin | 180 s |
 
-Task names follow Table 2 of the paper. See [Terminology](/reference/terminology) to match them to trial IDs and older file names.
+Task names follow Table B.1 of the paper. See [Terminology](/reference/terminology) to match them to trial IDs and older file names.
 
 ## Before every trial
 

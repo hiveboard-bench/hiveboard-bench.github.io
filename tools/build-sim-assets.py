@@ -39,6 +39,7 @@ import gzip
 import mujoco
 import json
 import math
+from copy import deepcopy
 import os
 import re
 import shutil
@@ -170,8 +171,7 @@ PANEL_URDF = "Honeycomb/Honeycomb_Panel.urdf"
 ROBOTS = [
     {
         "name": "spot",
-        "label": "Spot + Spot Arm",
-        "note": "Platform A",
+        "label": "Spot",
         "planner": "cumotion",
         "source": "boston_dynamics_spot/spot_arm.xml",
         "arm": ["arm_sh0", "arm_sh1", "arm_el0", "arm_el1", "arm_wr0", "arm_wr1"],
@@ -200,7 +200,6 @@ ROBOTS = [
     {
         "name": "so101",
         "label": "LeRobot SO-101",
-        "note": "Platform B",
         "source": "robotstudio_so101/so101.xml",
         "arm": ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll"],
         "grip": {"actuator": "gripper", "open": 1.6, "grasp": -0.175, "fist": -0.175},
@@ -214,22 +213,17 @@ ROBOTS = [
         "rot_weight": 0.05,
         "grip_depth": 0.85,
         "spin_board": True,
-        # The SO-101 is a small 5-DOF arm: it leaves the swappable centre cell
-        # alone, and cannot reach the bulb, so the lamp stays coming soon too.
-        # What it does keep it works for real rather than demonstrating, so
-        # its modules stay collidable and move only as far as it pushes them.
-        "skip": SWAP_CELL + ["lamp"],
         "scripted": False,
-        "task_spins": {"valve": math.radians(-90), "lamp": math.radians(97)},
-        "lamp_grasp_radius": 0.042,
-        "lamp_tolerance": 1.0,
-        "lamp_ik_tolerance": 0.007,
-        "lamp_demo": True,
+        "fixture_contacts": True,
+        "task_spins": {"valve": math.radians(-90), "lamp": math.radians(145),
+                       "shock-absorber": math.pi},
+        "lamp_grasp_radius": 0.018,
+        "lamp_approach": 0.035,
+        "lamp_wind": 1.5,
     },
     {
         "name": "anymal",
-        "label": "ANYmal-D + DynaArm + 2F-140",
-        "note": "Platform C",
+        "label": "ANYmal",
         "arm": ["dynaarm_" + name for name in (
             "shoulder_rotation", "shoulder_flexion", "elbow_flexion",
             "forearm_rotation", "wrist_flexion", "wrist_rotation")],
@@ -253,13 +247,12 @@ ROBOTS = [
     {
         "name": "fr3",
         "label": "Franka FR3",
-        "note": "Platform E",
         "planner": "cumotion",
         "arm": [f"fr3_joint{i}" for i in range(1, 8)],
         "grip": {"actuator": "gripper", "open": 0.034, "grasp": 0.002, "fist": 0.0},
         "home": [0.0, -0.0881, 0.0, -2.1491, 0.0, 2.0611, 0.79],
-        # held back for now; both show as coming soon
-        "skip": ["drawer", "button-cover"],
+        # These attachments have no published FR3 trajectories.
+        "skip": ["drawer", "button-cover", "shock-absorber"],
         # the breaker is thrown for real, not demonstrated
         "physical": ["breaker"],
         # the bulb has to leave its socket, not clear it by a further tenth
@@ -934,6 +927,77 @@ def board_normal(cfg):
     return tuple(quat_matrix(np.array(cfg.get("board_quat", BOARD_FLAT))) @ [1.0, 0, 0])
 
 
+def enable_fixture_contacts(holder, robot_body, asset):
+    """Install collision geometry adapted from maniskill-hiveboard bc76098."""
+    # Fixtures collide with the arm, but overlapping fixed and articulated
+    # module meshes must not apply forces to each other.
+    for geom in holder.iter("geom"):
+        if geom.get("group") == "3" and geom.get("contype") == "0":
+            geom.set("contype", "4")
+            geom.set("conaffinity", "0")
+    for geom in robot_body.iter("geom"):
+        if geom.get("class", "").startswith("collision"):
+            geom.set("conaffinity", "5")
+
+    for body in holder.iter("body"):
+        if body.get("name", "").startswith("lamp_"):
+            for geom in body.findall("geom[@group='3']"):
+                geom.attrib.update(priority="2", solref="0.004 1", solimp="0.99 0.999 0.0001")
+
+    # Keep the clearance around the threaded shafts and inside the drawer.
+    supports = ET.parse(REPO / "tools/assets/so101-fixtures.xml").getroot()
+    for replacement in supports:
+        mesh = replacement.get("mesh")
+        for parent in holder.iter("body"):
+            geom = parent.find(f"geom[@mesh='{mesh}'][@group='3']")
+            if geom is None:
+                continue
+            parent.remove(geom)
+            for shape in replacement:
+                attributes = {key: geom.get(key) for key in
+                              ("group", "rgba", "contype", "conaffinity", "friction")}
+                ET.SubElement(parent, "geom", dict(attributes, **shape.attrib))
+
+    # The ManiSkill HiveBoard CoACD pieces preserve holes and wheel spokes
+    # that a single MuJoCo convex hull would fill with invisible material.
+    pieces = json.loads((REPO / "tools/assets/so101-contact-hulls.json").read_text())
+    for parent in holder.iter("body"):
+        for geom in parent.findall("geom[@group='3']"):
+            mesh = geom.get("mesh")
+            if mesh not in pieces:
+                continue
+            source = asset.find(f"mesh[@name='{mesh}']")
+            parent.remove(geom)
+            for index, vertices in enumerate(pieces[mesh]):
+                name = f"{mesh}_contact_{index}"
+                ET.SubElement(asset, "mesh", {
+                    "name": name, "vertex": vertices,
+                    "scale": source.get("scale", "1 1 1"),
+                })
+                ET.SubElement(parent, "geom", dict(geom.attrib, mesh=name))
+
+    # The reference board models each hollow hexagon with two tiers of walls.
+    # In this MJCF the panel normal is local X and the hexagon lies in YZ.
+    panel = holder.find("body[@name='panel_Honeycomb_Panel']")
+    for shell in panel.findall("geom[@group='3']"):
+        panel.remove(shell)
+        _, cy, cz = map(float, shell.get("pos", "0 0 0").split())
+        for low, high, inner in ((0, 0.005, 0.03845), (0.005, 0.02, 0.04423)):
+            outer = 0.05 * math.cos(math.pi / 6)
+            inner *= math.cos(math.pi / 6)
+            for side in range(6):
+                angle = side * math.pi / 3
+                distance = (outer + inner) / 2
+                ET.SubElement(panel, "geom", {
+                    "type": "box", "group": "3", "contype": "4", "conaffinity": "0",
+                    "pos": fmt(((low + high) / 2, cy + distance * math.cos(angle),
+                                cz + distance * math.sin(angle))),
+                    "quat": fmt((math.cos(angle / 2), math.sin(angle / 2), 0, 0)),
+                    "size": fmt(((high - low) / 2, (outer - inner) / 2, 0.025)),
+                    "density": "0",
+                })
+
+
 def emit_robot(cfg, menagerie: Path, board, hiveboard: Path):
     scene = ET.fromstring(SCENE_HEAD.replace("__NAME__", cfg["name"]))
     asset = scene.find("asset")
@@ -1001,7 +1065,9 @@ def emit_robot(cfg, menagerie: Path, board, hiveboard: Path):
             "name": "board_spin", "type": "hinge", "axis": "1 0 0",
             "damping": "20", "frictionloss": "40", "armature": "0.5"})
     for frag in board["fragments"]:
-        holder.append(frag)
+        holder.append(deepcopy(frag) if cfg.get("fixture_contacts") else frag)
+    if cfg.get("fixture_contacts"):
+        enable_fixture_contacts(holder, body, asset)
 
     path = OUT / f"{cfg['name']}.xml"
     ET.indent(scene, "  ")
@@ -1059,7 +1125,7 @@ def emit_robot(cfg, menagerie: Path, board, hiveboard: Path):
     span = float(np.linalg.norm(hi - lo))
 
     return {
-        "name": cfg["name"], "label": cfg["label"], "note": cfg["note"],
+        "name": cfg["name"], "label": cfg["label"],
         "scene": f"{cfg['name']}.xml", "traj": f"{cfg['name']}.traj.json",
         "arm": len(cfg["arm"]), "grip": cfg["grip"], "home": cfg["home"],
         "gripIndex": int(mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR,
@@ -1134,7 +1200,10 @@ def emit_all(hiveboard, robot, keep_anymal, menagerie, isaaclab_repo, usd_cache,
         existing = {r["name"]: r for r in json.loads((OUT / "robots.json").read_text())}
     if robot is None:
         spared = {"anymal.xml", "anymal.traj.json", "assets/anymal"} if keep_anymal else set()
+        # Keep authored SO-101 motor commands as input to the new contact replay.
         for child in sorted(OUT.glob("*")) if OUT.exists() else []:
+            if child.name == "so101.traj.json":
+                continue
             if child.name in spared or child.name.removesuffix(".gz") in spared:
                 continue
             if child.name == "assets":
@@ -1182,7 +1251,7 @@ def emit_all(hiveboard, robot, keep_anymal, menagerie, isaaclab_repo, usd_cache,
             cfg = dict(cfg, isaaclab_repo=isaaclab_repo, usd_cache=usd_cache)
         if cfg.get("soon"):
             catalogue.append({"name": cfg["name"], "label": cfg["label"],
-                              "note": cfg["note"], "soon": True})
+                              "soon": True})
             print(f"  {cfg['name']:6s} (soon)")
             continue
         catalogue.append(emit_robot(cfg, menagerie, board, hiveboard))
@@ -1262,7 +1331,7 @@ def refresh_existing_anymal(board):
                  + data.geom_xpos[g])
         lo, hi = np.minimum(lo, world.min(axis=0)), np.maximum(hi, world.max(axis=0))
     centre, span = (lo + hi) / 2, float(np.linalg.norm(hi - lo))
-    return [{"name": "anymal", "label": cfg["label"], "note": cfg["note"],
+    return [{"name": "anymal", "label": cfg["label"],
              "scene": "anymal.xml", "traj": "anymal.traj.json",
              "arm": len(cfg["arm"]), "grip": cfg["grip"],
              "home": cfg["home"], "gripIndex": int(mujoco.mj_name2id(
@@ -1553,6 +1622,12 @@ def main():
     if not (hiveboard / PANEL_URDF).exists():
         sys.exit(f"no HiveBoard URDFs under {hiveboard} (pass --hiveboard)")
     build(hiveboard, args.robot, args.isaaclab_repo, args.usd_cache)
+    if args.robot in (None, "fr3"):
+        print("FR3: this wrote the old scene; run tools/build-fr3-maniskill.py to restore its published clips")
+    if args.robot in (None, "so101"):
+        print("SO-101: this wrote the old scene; run tools/build-fr3-maniskill.py --robot so101 to restore its published clips")
+    if args.robot in (None, "anymal"):
+        print("ANYmal: this wrote the old scene; run tools/build-fr3-maniskill.py --robot anymal to restore its published clips")
 
 
 if __name__ == "__main__":

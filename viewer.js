@@ -24,7 +24,7 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 document.getElementById('canvas-container').appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -1046,7 +1046,7 @@ window.addEventListener('resize', () => {
     renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-const clock = new THREE.Clock();
+const startedAt = performance.now();
 
 const _pos1 = new THREE.Vector3();
 const _pos2 = new THREE.Vector3();
@@ -1066,7 +1066,7 @@ function animate() {
 
     if (appEl && appEl.classList.contains('hidden-app')) return;
 
-    const time = clock.getElapsedTime();
+    const time = (performance.now() - startedAt) / 1000;
 
     if (isCentering) {
         camera.position.lerp(targetCameraPos, 0.015);

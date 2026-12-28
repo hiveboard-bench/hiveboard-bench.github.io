@@ -8,6 +8,8 @@
 
 <sup>1</sup>Mobile Robotics Group, University of São Paulo, Brazil · <sup>2</sup>Istituto Italiano di Tecnologia, Italy · <sup>3</sup>University of Illinois Urbana-Champaign, USA · <sup>4</sup>University of Glasgow, UK · <sup>5</sup>ETH Zurich, Switzerland · <sup>6</sup>Universidad de las Américas Puebla, Mexico · <sup>7</sup>The University of Auckland, New Zealand · <sup>8</sup>Biomedical Engineering Laboratory, University of São Paulo, Brazil · <sup>9</sup>Tohoku University, Japan · <sup>10</sup>Hospital Israelita Albert Einstein, Brazil
 
+🏆 **Best Poster Presentation Award**, [IROS Workshop on Industrial Applications of Robot Learning (IARL), 2026](https://aistairc.github.io/IROS2026-workshop/)
+
 <p align="center">
   <a href="https://hiveboard-bench.github.io"><img src="https://img.shields.io/badge/Project-Page-1f6feb?style=flat-square&labelColor=444444" alt="Project Page"></a>
   <a href="https://hiveboard-bench.github.io/hivedocs/"><img src="https://img.shields.io/badge/Docs-HiveDocs-orange?style=flat-square&labelColor=444444" alt="Docs"></a>
@@ -41,8 +43,9 @@ npm run deploy   # publish to GitHub Pages
 ## 📖 Citation
 
 ```bibtex
-@article{godoy2024hiveboard,
-  title   = {HiveBoard: An Open, Modular, 3D-Printed Benchmark of Industrial Mechanisms for Robotic and Prosthetic Manipulation},
+@article{hiveboard2026,
+  title   = {HiveBoard: An Open, Modular, 3D-Printed Benchmark of Industrial
+             Mechanisms for Robotic and Prosthetic Manipulation},
   author  = {Godoy, Ricardo V. and
              de Souza, Enzo F. and
              Angarola, Matheus P. and
@@ -53,20 +56,21 @@ npm run deploy   # publish to GitHub Pages
              Capezzuto, Gianluca and
              Tommaselli, Felipe and
              Affonso, Francisco and
-             Marsicano, Jo{\~a}o A. and
+             Marsicano, João A. and
              de Lange, Rudy De-Xin and
-             Vijayan, Aravind Elanjimattathil and
+             Elanjimattathil Vijayan, Aravind and
              Ramírez Sánchez, Amy M. and
              Duan, Shifei and
              Baptista, Rafael R. and
              Chowdhary, Girish and
              Bezerra, Ranulfo and
              Lahr, Gustavo J. G. and
-             Gerez, Lucas Ferrari and
+             Ferrari Gerez, Lucas and
              Bicchi, Antonio and
              Becker, Marcelo},
-  journal = {arXiv preprint},
-  year    = {2024}
+  journal = {Under review},
+  year    = {2026},
+  url     = {https://github.com/hiveboard-bench/HiveBoard}
 }
 ```
 

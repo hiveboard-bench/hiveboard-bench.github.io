@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import json
 import os
 import re
 import shutil
@@ -33,7 +34,11 @@ FOCUS: dict[str, float] = {
     "s010_m30_exp5": 0.67,
     "s010_m8_exp5": 0.67,
 }
-TIME: dict[str, str] = {}
+TIME: dict[str, str] = {          # seen from the wrist: a moment with the part in view
+    "yubi_ball_valve": "4.2", "yubi_ball_valve_ring": "1.5", "yubi_small_gate_valve": "3.3", "yubi_large_gate_valve": "5.4",
+    "yubi_circuit_breaker": "3.0", "yubi_light_bulb": "5.7", "yubi_thread_m8": "4.5", "yubi_thread_m30": "11", "yubi_peg_insertion": "7.6",
+    "yubi_button": "5.8", "yubi_lock_and_key": "4.3", "yubi_drawer": "3.4", "yubi_shock_absorber": "1.7",
+}
 
 
 def ffmpeg_bin():
@@ -53,7 +58,13 @@ FFMPEG = ffmpeg_bin()
 def video_urls():
 
     html = open(INDEX, encoding="utf-8").read()
-    urls = sorted(set(re.findall(r'src="(https://[^"#]+\.mp4)(?:#[^"]*)?"', html)))
+    urls = set(re.findall(r'src="(https://[^"#]+\.mp4)(?:#[^"]*)?"', html))
+    # The Videos section keeps its clips as JSON: {"base": "...", "clips": [{"f": "x.mp4"}, ...]}
+    m = re.search(r'<script type="application/json" id="rollouts-data">(.*?)</script>', html, re.S)
+    if m:
+        data = json.loads(m.group(1))
+        urls |= {data["base"] + c["f"] for c in data["clips"] if c["f"].lower().endswith(".mp4")}
+    urls = sorted(urls)
     if not urls:
         sys.exit("no video URLs found in " + INDEX)
     return urls
