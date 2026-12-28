@@ -28,8 +28,8 @@
   <link rel="stylesheet" href="./fonts/fonts.css?v=8778aa55">
 
   <style>.sidebar-nav{z-index:1000;flex-direction:column;gap:15px;width:160px;display:flex;position:fixed;top:40px;left:20px}.sidebar-nav .menu-label{color:#363636;letter-spacing:1px;border-bottom:1px solid #eee;align-items:center;margin-bottom:10px;padding:10px;font-weight:700;display:flex}.sidebar-nav a{color:#b5b5b5;border-left:2px solid #0000;padding-left:10px;font-size:.9rem;font-weight:600;text-decoration:none;transition:all .3s}.sidebar-nav a:hover,.sidebar-nav a.active{color:#363636;border-left:2px solid #363636;padding-left:15px}@media screen and (width<=1200px){.sidebar-nav{display:none}}html{scroll-behavior:smooth}.hero-authors .author-block{white-space:nowrap;display:inline-block}@media screen and (width<=768px){.hero-authors{padding:0 .5rem;font-size:.95rem!important}}.author-block sup{margin-left:2px;margin-right:3px;font-size:.65em}.no-bounce:hover{box-shadow:none!important;transform:none!important}</style>
-  <script type="module" crossorigin src="./assets/index-s5oF29an.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CD5yMxBS.css">
+  <script type="module" crossorigin src="./assets/index-CbK8gMQO.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-nCQKjko3.css">
 </head>
 
 <body>
@@ -38,6 +38,7 @@
     <a href="#Abstract">Overview</a>
     <a href="#Interactive-Viewer">3D Viewer</a>
     <a href="#Modules-Specs">Attachments & Specs</a>
+    <a href="#DataHive">Data</a>
     <a href="#Simulation-Compatibility">Simulators</a>
     <a href="#Videos">Videos</a>
     <a href="#Results">Results</a>
@@ -829,11 +830,89 @@
       </div>
     </section>
 
-        <section class="section has-background-light" id="Simulation-Compatibility"
-      style="border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+    <section class="section has-background-light" id="DataHive">
+      <span class="anchor-alias" id="Data-Collection" aria-hidden="true"></span>
       <div class="container is-max-desktop">
         <div class="sec-head">
-          <p class="sec-kicker"><span class="sec-num">&sect;4</span>Simulation</p>
+          <p class="sec-kicker"><span class="sec-num">&sect;4</span>Data</p>
+          <h2 class="sec-title">A dataset that grows with every lab</h2>
+        </div>
+        <div class="res dh">
+          <p class="res-intro">
+            Each episode pairs robot states and actions with camera video. <b>DataHive</b> is the toolkit that records,
+            checks, and uploads them.
+          </p>
+
+          <figure class="rx-card dh-card">
+            <div class="rx-head">
+              <p class="rx-title"><span class="tz-sec">&sect;</span>Collecting data with DataHive</p>
+              <span class="dh-install"><code><span aria-hidden="true">$ </span>pip install datahive-tools</code><button type="button" class="dh-copy" aria-label="Copy install command" title="Copy">Copy</button></span>
+            </div>
+
+            <ol class="dh-steps">
+              <li style="--i:0">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="14" height="11" rx="2.2" fill="#f8fafc" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 10.5l5-2.8v8.6l-5-2.8z" fill="#f8fafc" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="10.5" r="1.8" class="tz-acc"/></svg>
+                <b>Record</b><span>Robot trials and synced multi-camera video</span>
+              </li>
+              <li style="--i:1">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.2 8.2-7.5 9.8-4.3-1.6-7.5-5.2-7.5-9.8V5.8z" fill="#f8fafc" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.4 12.2l2.6 2.6 4.8-5.2" fill="none" stroke="#edaf19" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <b>Validate</b><span>Timestamps, rates, and stream sync checked</span>
+              </li>
+              <li style="--i:2">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1.4 1.4 0 0 1 0 2l-7 7a1.4 1.4 0 0 1-2 0z" fill="#f8fafc" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.9" class="tz-acc"/></svg>
+                <b>Annotate</b><span>Mark outcomes in a local web interface</span>
+              </li>
+              <li style="--i:3">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5H6a4 4 0 0 1-.6-7.95A6 6 0 0 1 17 8.6a4.5 4.5 0 0 1 .8 8.9" fill="#f8fafc" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 20.5v-8M9 15l3-3 3 3" fill="none" stroke="#edaf19" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <b>Upload</b><span>To <code>HiveBoard/&lt;lab_id&gt;</code> on Hugging Face</span>
+              </li>
+            </ol>
+
+            <div class="dh-foot">
+              <div class="dh-stats" aria-label="Recorded data, December 2026">
+                <div><b>11 h</b><span>real robot &middot; 1,010 episodes</span></div>
+                <div><b>26 h</b><span>simulation &middot; 1,950 episodes</span></div>
+                <em>recorded as of December 2026</em>
+              </div>
+              <div class="dh-links">
+                <a class="dh-btn is-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScfDJvfcweYjv8bLDEALWOJk1q4mW3xOeB52aUey1VWWp_pxQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Register lab</a>
+                <a class="dh-btn" href="https://huggingface.co/HiveBoard" target="_blank" rel="noopener noreferrer">Datasets</a>
+                <a class="dh-btn" href="./hivedocs/guides/datahive.html">Guide</a>
+                <a class="dh-btn" href="https://github.com/hiveboard-bench/DataHive" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+              </div>
+            </div>
+
+            <figcaption class="rx-cap">
+              Register your lab to receive a Lab ID and
+              upload token. For a starting point, see the
+              <a href="https://github.com/hiveboard-bench/fr3_datahive" target="_blank" rel="noopener noreferrer">fr3_datahive</a>
+              reference setup (Franka FR3, Docker, ROS, joystick teleoperation).
+            </figcaption>
+          </figure>
+        </div>
+        <script>
+          (() => {
+            const card = document.querySelector('.dh-card');
+            if (!card) return;
+            const copy = card.querySelector('.dh-copy');
+            copy.addEventListener('click', () => {
+              navigator.clipboard.writeText('pip install datahive-tools').then(() => {
+                copy.textContent = 'Copied';
+                setTimeout(() => { copy.textContent = 'Copy'; }, 1600);
+              }).catch(() => {});
+            });
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { card.classList.add('is-in'); return; }
+            const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { card.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.4 });
+            io.observe(card);
+          })();
+        </script>
+      </div>
+    </section>
+
+    <section class="section" id="Simulation-Compatibility">
+      <div class="container is-max-desktop">
+        <div class="sec-head">
+          <p class="sec-kicker"><span class="sec-num">&sect;5</span>Simulation</p>
           <h2 class="sec-title">The same tasks, in simulation</h2>
         </div>
         <div class="res">
@@ -1108,10 +1187,10 @@
       });
 
 </script>
-    <section class="section" id="Videos">
+    <section class="section has-background-light" id="Videos">
       <div class="container is-max-desktop">
         <div class="sec-head">
-          <p class="sec-kicker"><span class="sec-num">&sect;5</span>Videos</p>
+          <p class="sec-kicker"><span class="sec-num">&sect;6</span>Videos</p>
           <h2 class="sec-title">Watch every trial</h2>
         </div>
         <div class="res">
@@ -1572,10 +1651,10 @@
       })();
     </script>
 
-    <section class="section has-background-light" id="Results">
+    <section class="section" id="Results">
       <div class="container is-max-desktop">
         <div class="sec-head">
-          <p class="sec-kicker"><span class="sec-num">&sect;6</span>Results</p>
+          <p class="sec-kicker"><span class="sec-num">&sect;7</span>Results</p>
           <h2 class="sec-title">Torque is nearly solved; precision is not</h2>
         </div>
 
@@ -1997,12 +2076,11 @@
       </div>
     </section>
 
-    <section class="section" id="Contribute">
-      <span class="anchor-alias" id="Data-Collection" aria-hidden="true"></span>
+    <section class="section has-background-light" id="Contribute">
       <span class="anchor-alias" id="Open-Calls" aria-hidden="true"></span>
       <div class="container is-max-desktop">
         <div class="sec-head">
-          <p class="sec-kicker"><span class="sec-num">&sect;7</span>Contribute</p>
+          <p class="sec-kicker"><span class="sec-num">&sect;8</span>Contribute</p>
           <h2 class="sec-title">Add your data or your mechanism</h2>
         </div>
 
@@ -2048,69 +2126,7 @@
               </div>
             </div>
           </figure>
-
-          <figure class="rx-card dh-card">
-            <div class="rx-head">
-              <p class="rx-title"><span class="tz-sec">&sect;</span>Collecting data with DataHive</p>
-              <span class="dh-install"><code><span aria-hidden="true">$ </span>pip install datahive-tools</code><button type="button" class="dh-copy" aria-label="Copy install command" title="Copy">Copy</button></span>
-            </div>
-
-            <ol class="dh-steps">
-              <li style="--i:0">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="14" height="11" rx="2.2" fill="#f8fafc" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 10.5l5-2.8v8.6l-5-2.8z" fill="#f8fafc" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="10.5" r="1.8" class="tz-acc"/></svg>
-                <b>Record</b><span>Robot trials and synced multi-camera video</span>
-              </li>
-              <li style="--i:1">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.2 8.2-7.5 9.8-4.3-1.6-7.5-5.2-7.5-9.8V5.8z" fill="#f8fafc" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.4 12.2l2.6 2.6 4.8-5.2" fill="none" stroke="#edaf19" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <b>Validate</b><span>Timestamps, rates, and stream sync checked</span>
-              </li>
-              <li style="--i:2">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1.4 1.4 0 0 1 0 2l-7 7a1.4 1.4 0 0 1-2 0z" fill="#f8fafc" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.9" class="tz-acc"/></svg>
-                <b>Annotate</b><span>Mark outcomes in a local web interface</span>
-              </li>
-              <li style="--i:3">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5H6a4 4 0 0 1-.6-7.95A6 6 0 0 1 17 8.6a4.5 4.5 0 0 1 .8 8.9" fill="#f8fafc" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 20.5v-8M9 15l3-3 3 3" fill="none" stroke="#edaf19" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <b>Upload</b><span>To <code>HiveBoard/&lt;lab_id&gt;</code> on Hugging Face</span>
-              </li>
-            </ol>
-
-            <div class="dh-foot">
-              <div class="dh-stats" aria-label="Recorded data, December 2026">
-                <div><b>11 h</b><span>real robot &middot; 1,010 episodes</span></div>
-                <div><b>26 h</b><span>simulation &middot; 1,950 episodes</span></div>
-                <em>recorded as of December 2026</em>
-              </div>
-              <div class="dh-links">
-                <a class="dh-btn is-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScfDJvfcweYjv8bLDEALWOJk1q4mW3xOeB52aUey1VWWp_pxQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Register lab</a>
-                <a class="dh-btn" href="./hivedocs/guides/datahive.html">Guide</a>
-                <a class="dh-btn" href="https://github.com/hiveboard-bench/DataHive" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
-              </div>
-            </div>
-
-            <figcaption class="rx-cap">
-              <b>DataHive</b> records, checks, and uploads every episode. Register your lab to receive a Lab ID and
-              upload token. For a starting point, see the
-              <a href="https://github.com/hiveboard-bench/fr3_datahive" target="_blank" rel="noopener noreferrer">fr3_datahive</a>
-              reference setup (Franka FR3, Docker, ROS, joystick teleoperation).
-            </figcaption>
-          </figure>
         </div>
-        <script>
-          (() => {
-            const card = document.querySelector('.dh-card');
-            if (!card) return;
-            const copy = card.querySelector('.dh-copy');
-            copy.addEventListener('click', () => {
-              navigator.clipboard.writeText('pip install datahive-tools').then(() => {
-                copy.textContent = 'Copied';
-                setTimeout(() => { copy.textContent = 'Copy'; }, 1600);
-              }).catch(() => {});
-            });
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { card.classList.add('is-in'); return; }
-            const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { card.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.4 });
-            io.observe(card);
-          })();
-        </script>
       </div>
     </section>
 
