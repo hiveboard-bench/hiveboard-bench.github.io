@@ -678,50 +678,14 @@
       return new Uint8Array(await new Response(stream).arrayBuffer());
     }
 
+    // The file list and the robots go through the same versioned, uncached fetch as the models they
+    // name: an old list from the browser's cache leaves out new meshes and MuJoCo cannot open them.
     async function fetchJson(path) {
-      const response = await fetch(`${path}.gz`);
-
-      if (!response.ok) {
-        throw new Error(`${path}.gz → HTTP ${response.status}`);
-      }
-
-      const buffer = await response.arrayBuffer();
-      const bytes = new Uint8Array(buffer);
-
-      let decodedBytes = bytes;
-
-      const isGzip =
-        bytes.length >= 2 &&
-        bytes[0] === 0x1f &&
-        bytes[1] === 0x8b;
-
-      if (isGzip) {
-        if (typeof DecompressionStream === 'undefined') {
-          throw new Error('Este navegador não suporta DecompressionStream');
-        }
-
-        const stream = new Blob([buffer])
-          .stream()
-          .pipeThrough(new DecompressionStream('gzip'));
-
-        decodedBytes = new Uint8Array(
-          await new Response(stream).arrayBuffer()
-        );
-      }
-
-      const text = new TextDecoder().decode(decodedBytes);
-
+      const text = new TextDecoder().decode(await fetchGzip(path));
       try {
         return JSON.parse(text);
       } catch (error) {
-        console.error('Conteúdo recebido não é JSON:', {
-          path,
-          preview: text.slice(0, 200)
-        });
-
-        throw new Error(
-          `JSON inválido em ${path}. Primeiros caracteres: ${text.slice(0, 80)}`
-        );
+        throw new Error(`${path} is not valid JSON: ${text.slice(0, 80)}`);
       }
     }
 
@@ -761,7 +725,7 @@
       catalogue = await fetchJson(`${MODEL_BASE}robots.json`);
 
       try {
-        const resp = await fetch(`${MODEL_BASE}module_placement.json`);
+        const resp = await fetch(`${MODEL_BASE}module_placement.json`, { cache: 'no-store' });
         committedPlacement = resp.ok ? await resp.json() : {};
       } catch (_) { committedPlacement = {}; }
     }
