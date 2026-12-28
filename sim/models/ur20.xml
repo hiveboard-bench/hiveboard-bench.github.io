@@ -1,0 +1,398 @@
+<mujoco model="hiveboard ur20">
+  <compiler angle="radian" meshdir="assets" autolimits="true" />
+  <option integrator="implicitfast" timestep="0.002" />
+  <size memory="24M" />
+  <visual>
+    <global offwidth="1920" offheight="1080" />
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.35 0.35 0.35" specular="0 0 0" />
+  </visual>
+  <asset>
+    <material name="ur_silver" rgba="0.82 0.83 0.84 1" specular="0.25" shininess="0.15" />
+    <material name="ur_black" rgba="0.09 0.09 0.10 1" specular="0.25" shininess="0.15" />
+    <material name="ur_blue" rgba="0.45 0.68 0.82 1" specular="0.25" shininess="0.15" />
+    <material name="robotiq_dark_metal" rgba="0.09 0.09 0.10 1" />
+    <material name="hb_shell" rgba="0.925 0.933 0.945 1" specular="0.3" shininess="0.2" />
+    <material name="hb_panel" rgba="0.76 0.79 0.83 1" specular="0.25" shininess="0.15" />
+    <material name="hb_accent" rgba="0.929 0.686 0.098 1" specular="0.4" shininess="0.3" />
+    <mesh name="ur20_base_silver" file="ur20/ur20_base_silver.obj" inertia="shell" />
+    <mesh name="ur20_base_black" file="ur20/ur20_base_black.obj" inertia="shell" />
+    <mesh name="ur20_base_blue" file="ur20/ur20_base_blue.obj" inertia="shell" />
+    <mesh name="ur20_base_hull" file="ur20/ur20_base_hull.obj" inertia="shell" />
+    <mesh name="ur20_shoulder_silver" file="ur20/ur20_shoulder_silver.obj" inertia="shell" />
+    <mesh name="ur20_shoulder_black" file="ur20/ur20_shoulder_black.obj" inertia="shell" />
+    <mesh name="ur20_shoulder_hull" file="ur20/ur20_shoulder_hull.obj" inertia="shell" />
+    <mesh name="ur20_upperarm_silver" file="ur20/ur20_upperarm_silver.obj" inertia="shell" />
+    <mesh name="ur20_upperarm_black" file="ur20/ur20_upperarm_black.obj" inertia="shell" />
+    <mesh name="ur20_upperarm_blue" file="ur20/ur20_upperarm_blue.obj" inertia="shell" />
+    <mesh name="ur20_upperarm_hull" file="ur20/ur20_upperarm_hull.obj" inertia="shell" />
+    <mesh name="ur20_forearm_silver" file="ur20/ur20_forearm_silver.obj" inertia="shell" />
+    <mesh name="ur20_forearm_black" file="ur20/ur20_forearm_black.obj" inertia="shell" />
+    <mesh name="ur20_forearm_blue" file="ur20/ur20_forearm_blue.obj" inertia="shell" />
+    <mesh name="ur20_forearm_hull" file="ur20/ur20_forearm_hull.obj" inertia="shell" />
+    <mesh name="ur20_wrist1_silver" file="ur20/ur20_wrist1_silver.obj" inertia="shell" />
+    <mesh name="ur20_wrist1_black" file="ur20/ur20_wrist1_black.obj" inertia="shell" />
+    <mesh name="ur20_wrist1_blue" file="ur20/ur20_wrist1_blue.obj" inertia="shell" />
+    <mesh name="ur20_wrist1_hull" file="ur20/ur20_wrist1_hull.obj" inertia="shell" />
+    <mesh name="ur20_wrist2_silver" file="ur20/ur20_wrist2_silver.obj" inertia="shell" />
+    <mesh name="ur20_wrist2_black" file="ur20/ur20_wrist2_black.obj" inertia="shell" />
+    <mesh name="ur20_wrist2_hull" file="ur20/ur20_wrist2_hull.obj" inertia="shell" />
+    <mesh name="ur20_wrist3_silver" file="ur20/ur20_wrist3_silver.obj" inertia="shell" />
+    <mesh name="ur20_wrist3_black" file="ur20/ur20_wrist3_black.obj" inertia="shell" />
+    <mesh name="ur20_wrist3_hull" file="ur20/ur20_wrist3_hull.obj" inertia="shell" />
+    <mesh name="anymal_045_left_outer_knuckle" file="anymal/anymal_045_left_outer_knuckle.obj" />
+    <mesh name="anymal_046_left_outer_finger" file="anymal/anymal_046_left_outer_finger.obj" />
+    <mesh name="anymal_047_left_inner_finger" file="anymal/anymal_047_left_inner_finger.obj" />
+    <mesh name="anymal_048_left_inner_finger" file="anymal/anymal_048_left_inner_finger.obj" />
+    <mesh name="anymal_049_left_inner_knuckle" file="anymal/anymal_049_left_inner_knuckle.obj" />
+    <mesh name="anymal_050_right_outer_knuckle" file="anymal/anymal_050_right_outer_knuckle.obj" />
+    <mesh name="anymal_051_right_outer_finger" file="anymal/anymal_051_right_outer_finger.obj" />
+    <mesh name="anymal_052_right_inner_finger" file="anymal/anymal_052_right_inner_finger.obj" />
+    <mesh name="anymal_053_right_inner_finger" file="anymal/anymal_053_right_inner_finger.obj" />
+    <mesh name="anymal_054_right_inner_knuckle" file="anymal/anymal_054_right_inner_knuckle.obj" />
+    <mesh name="anymal_055_robotiq_base_link" file="anymal/anymal_055_robotiq_base_link.obj" />
+    <mesh name="panel_tn__Hexagono_Suporte1_bX0_Corpo1_Mesh" file="hb/panel_tn__Hexagono_Suporte1_bX0_Corpo1_Mesh.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="panel_tn__Hexagono_Suporte2_bX0_Corpo1_Mesh" file="hb/panel_tn__Hexagono_Suporte2_bX0_Corpo1_Mesh.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="panel_tn__Hexagono_Suporte3_bX0_Corpo1_Mesh" file="hb/panel_tn__Hexagono_Suporte3_bX0_Corpo1_Mesh.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="panel_tn__Hexagono_Suporte4_bX0_Corpo1_Mesh" file="hb/panel_tn__Hexagono_Suporte4_bX0_Corpo1_Mesh.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="panel_tn__Hexagono_Suporte5_bX0_Corpo1_Mesh" file="hb/panel_tn__Hexagono_Suporte5_bX0_Corpo1_Mesh.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="panel_tn__Hexagono_Suporte6_bX0_Corpo1_Mesh" file="hb/panel_tn__Hexagono_Suporte6_bX0_Corpo1_Mesh.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="panel_tn__Hexagono_Suporte7_bX0_Corpo1_Mesh" file="hb/panel_tn__Hexagono_Suporte7_bX0_Corpo1_Mesh.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="valve_Mesh" file="hb/valve_Mesh.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="valve_Mesh_1" file="hb/valve_Mesh_1.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="high-valve_Corpo1__2_" file="hb/high-valve_Corpo1__2_.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="high-valve_Corpo1__1_" file="hb/high-valve_Corpo1__1_.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="small-valve_Mesh_1" file="hb/small-valve_Mesh_1.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="small-valve_Mesh_22" file="hb/small-valve_Mesh_22.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="breaker_tn__corpo1_dC_Corpo1_Mesh" file="hb/breaker_tn__corpo1_dC_Corpo1_Mesh.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="breaker_tn__Alavanca1_zH_Corpo1_Mesh" file="hb/breaker_tn__Alavanca1_zH_Corpo1_Mesh.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="lamp_base_pivot_Mesh" file="hb/lamp_base_pivot_Mesh.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="lamp_Corpo1_Mesh" file="hb/lamp_Corpo1_Mesh.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="lamp_tn__Corpo11_j7m1J_Mesh" file="hb/lamp_tn__Corpo11_j7m1J_Mesh.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="lamp_tn__Corpo12_j7m1J_Mesh" file="hb/lamp_tn__Corpo12_j7m1J_Mesh.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="thread-m8_M8_Screw_Base_Corpo1_Mesh" file="hb/thread-m8_M8_Screw_Base_Corpo1_Mesh.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="thread-m8_M8_Nut_Corpo1_Mesh" file="hb/thread-m8_M8_Nut_Corpo1_Mesh.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="thread-m30_Base_Corpo1" file="hb/thread-m30_Base_Corpo1.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="thread-m30_Nut_Corpo1" file="hb/thread-m30_Nut_Corpo1.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="peg-insertion_Base_principal_Corpo1" file="hb/peg-insertion_Base_principal_Corpo1.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="peg-insertion_Al__a_Corpo1" file="hb/peg-insertion_Al__a_Corpo1.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="button-cover_tn__corpo1_dC_Corpo1_Mesh" file="hb/button-cover_tn__corpo1_dC_Corpo1_Mesh.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="button-cover_tn__botao1_dC_Corpo1_Mesh" file="hb/button-cover_tn__botao1_dC_Corpo1_Mesh.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="button-cover_tn__Tampa1_dC_Corpo1_Mesh" file="hb/button-cover_tn__Tampa1_dC_Corpo1_Mesh.obj" scale="1 1 1" inertia="shell" />
+    <mesh name="key-lock_Key_pivot_Corpo1_Mesh" file="hb/key-lock_Key_pivot_Corpo1_Mesh.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="key-lock_Key_Base_pivot_Corpo1_Mesh" file="hb/key-lock_Key_Base_pivot_Corpo1_Mesh.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="drawer_tn__Base1_gA_Corpo1_Mesh" file="hb/drawer_tn__Base1_gA_Corpo1_Mesh.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="drawer_left_Guide_Cube" file="hb/drawer_left_Guide_Cube.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="drawer_left_Guide_Cube_01" file="hb/drawer_left_Guide_Cube_01.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="drawer_left_Guide_Cube_02" file="hb/drawer_left_Guide_Cube_02.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="drawer_left_Guide_Cube_03" file="hb/drawer_left_Guide_Cube_03.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="drawer_left_Guide_Cube_04" file="hb/drawer_left_Guide_Cube_04.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="drawer_Cylinder" file="hb/drawer_Cylinder.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="drawer_right_Guide_Cube" file="hb/drawer_right_Guide_Cube.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="drawer_right_Guide_Cube_01" file="hb/drawer_right_Guide_Cube_01.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="drawer_right_Guide_Cube_02" file="hb/drawer_right_Guide_Cube_02.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="drawer_right_Guide_Cube_03" file="hb/drawer_right_Guide_Cube_03.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="drawer_right_Guide_Cube_04" file="hb/drawer_right_Guide_Cube_04.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="drawer_right_Guide_Cylinder_01" file="hb/drawer_right_Guide_Cylinder_01.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="drawer_tn__Gaveta1_aE_Corpo1_Mesh" file="hb/drawer_tn__Gaveta1_aE_Corpo1_Mesh.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="drawer_tn__Gaveta1_aE_Corpo1_Cylinder_01" file="hb/drawer_tn__Gaveta1_aE_Corpo1_Cylinder_01.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="drawer_Cylinder_02" file="hb/drawer_Cylinder_02.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="shock-absorber_Corpo3_seg0" file="hb/shock-absorber_Corpo3_seg0.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="shock-absorber_Corpo3_seg1" file="hb/shock-absorber_Corpo3_seg1.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="shock-absorber_Corpo3_seg2" file="hb/shock-absorber_Corpo3_seg2.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="shock-absorber_Corpo3_seg3" file="hb/shock-absorber_Corpo3_seg3.obj" scale="0.001 0.001 0.001" inertia="shell" />
+    <mesh name="shock-absorber_Corpo3_seg4" file="hb/shock-absorber_Corpo3_seg4.obj" scale="0.001 0.001 0.001" inertia="shell" />
+  </asset>
+  <worldbody>
+    <light pos="0 0 2.6" dir="0 0 -1" directional="true" />
+    <body name="base" pos="0 0 0.3">
+      <geom name="ur_stand" type="box" size="0.16 0.16 0.15" pos="0 0 -0.15" rgba="0.62 0.66 0.72 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <body name="arm_mount" quat="6.123234e-17 0 0 1">
+        <geom type="mesh" mesh="ur20_base_silver" material="ur_silver" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 0" quat="6.123234e-17 0 0 1" />
+        <geom type="mesh" mesh="ur20_base_black" material="ur_black" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 0" quat="6.123234e-17 0 0 1" />
+        <geom type="mesh" mesh="ur20_base_blue" material="ur_blue" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 0" quat="6.123234e-17 0 0 1" />
+        <geom type="mesh" mesh="ur20_base_hull" group="3" contype="0" conaffinity="0" mass="0" pos="0 0 0" quat="6.123234e-17 0 0 1" />
+        <body name="ur_shoulder" pos="0 0 0.2363" quat="1 0 0 0" gravcomp="1">
+          <inertial pos="0 0 0" mass="16.343" diaginertia="0.08866 0.07632 0.08418" />
+          <joint name="shoulder_pan" type="hinge" axis="0 0 1" range="-3.1 3.1" damping="1" armature="2.0" />
+          <geom type="mesh" mesh="ur20_shoulder_silver" material="ur_silver" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 0" quat="6.123234e-17 0 0 1" />
+          <geom type="mesh" mesh="ur20_shoulder_black" material="ur_black" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 0" quat="6.123234e-17 0 0 1" />
+          <geom type="mesh" mesh="ur20_shoulder_hull" group="3" contype="0" conaffinity="0" mass="0" pos="0 0 0" quat="6.123234e-17 0 0 1" />
+          <body name="ur_upperarm" pos="0 0 0" quat="0.7071068 0.7071068 0 0" gravcomp="1">
+            <inertial pos="-0.43 0 0.2" mass="29.632" diaginertia="0.1467 4.6659 4.6348" />
+            <joint name="shoulder_lift" type="hinge" axis="0 0 1" range="-3.1 0.1" damping="1" armature="2.0" />
+            <geom type="mesh" mesh="ur20_upperarm_silver" material="ur_silver" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 0.26" quat="0.5 0.5 -0.5 -0.5" />
+            <geom type="mesh" mesh="ur20_upperarm_black" material="ur_black" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 0.26" quat="0.5 0.5 -0.5 -0.5" />
+            <geom type="mesh" mesh="ur20_upperarm_blue" material="ur_blue" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 0.26" quat="0.5 0.5 -0.5 -0.5" />
+            <geom type="mesh" mesh="ur20_upperarm_hull" group="3" contype="0" conaffinity="0" mass="0" pos="0 0 0.26" quat="0.5 0.5 -0.5 -0.5" />
+            <body name="ur_forearm" pos="-0.862 0 0" quat="1 0 0 0" gravcomp="1">
+              <inertial pos="-0.33 0 0.05" mass="7.879" diaginertia="0.02612 0.75763 0.75327" />
+              <joint name="elbow" type="hinge" axis="0 0 1" range="-2.9 2.9" damping="1" armature="1.0" />
+              <geom type="mesh" mesh="ur20_forearm_silver" material="ur_silver" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 0.043" quat="0.5 0.5 -0.5 -0.5" />
+              <geom type="mesh" mesh="ur20_forearm_black" material="ur_black" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 0.043" quat="0.5 0.5 -0.5 -0.5" />
+              <geom type="mesh" mesh="ur20_forearm_blue" material="ur_blue" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 0.043" quat="0.5 0.5 -0.5 -0.5" />
+              <geom type="mesh" mesh="ur20_forearm_hull" group="3" contype="0" conaffinity="0" mass="0" pos="0 0 0.043" quat="0.5 0.5 -0.5 -0.5" />
+              <body name="ur_wrist_1" pos="-0.7287 0 0.201" quat="1 0 0 0" gravcomp="1">
+                <inertial pos="0 0 0" mass="3.054" diaginertia="0.00555 0.00537 0.00402" />
+                <joint name="wrist_1" type="hinge" axis="0 0 1" range="-4.7 4.7" damping="1" armature="0.3" />
+                <geom type="mesh" mesh="ur20_wrist1_silver" material="ur_silver" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 -0.0775" quat="0.7071068 0.7071068 0 0" />
+                <geom type="mesh" mesh="ur20_wrist1_black" material="ur_black" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 -0.0775" quat="0.7071068 0.7071068 0 0" />
+                <geom type="mesh" mesh="ur20_wrist1_blue" material="ur_blue" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 -0.0775" quat="0.7071068 0.7071068 0 0" />
+                <geom type="mesh" mesh="ur20_wrist1_hull" group="3" contype="0" conaffinity="0" mass="0" pos="0 0 -0.0775" quat="0.7071068 0.7071068 0 0" />
+                <body name="ur_wrist_2" pos="0 -0.1593 0" quat="0.7071068 0.7071068 0 0" gravcomp="1">
+                  <inertial pos="0 0 0" mass="3.126" diaginertia="0.00586 0.00578 0.00427" />
+                  <joint name="wrist_2" type="hinge" axis="0 0 1" range="-3.1 3.1" damping="1" armature="0.3" />
+                  <geom type="mesh" mesh="ur20_wrist2_silver" material="ur_silver" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 -0.0749" quat="1 0 0 0" />
+                  <geom type="mesh" mesh="ur20_wrist2_black" material="ur_black" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 -0.0749" quat="1 0 0 0" />
+                  <geom type="mesh" mesh="ur20_wrist2_hull" group="3" contype="0" conaffinity="0" mass="0" pos="0 0 -0.0749" quat="1 0 0 0" />
+                  <body name="ur_wrist_3" pos="0 0.1543 0" quat="0.7071068 -0.7071068 8.659561e-17 1.232595e-32" gravcomp="1">
+                    <inertial pos="0 0 -0.02" mass="0.926" diaginertia="0.00092 0.00091 0.00117" />
+                    <joint name="wrist_3" type="hinge" axis="0 0 1" range="-3.7 3.7" damping="1" armature="0.2" />
+                    <geom type="mesh" mesh="ur20_wrist3_silver" material="ur_silver" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 -0.07" quat="0.7071068 0.7071068 0 0" />
+                    <geom type="mesh" mesh="ur20_wrist3_black" material="ur_black" group="2" contype="0" conaffinity="0" mass="0" pos="0 0 -0.07" quat="0.7071068 0.7071068 0 0" />
+                    <geom type="mesh" mesh="ur20_wrist3_hull" group="3" contype="0" conaffinity="0" mass="0" pos="0 0 -0.07" quat="0.7071068 0.7071068 0 0" />
+                    <body name="robotiq_base_link" gravcomp="1">
+                      <body name="left_outer_knuckle" gravcomp="1" pos="-2.85001487e-17 -6.9388939e-18 -0.000241998583" quat="0.5 0.5 0.5 0.5">
+                        <inertial mass="0.009163293056190014" pos="-0.052893769 0.0531833768 -2.19358807e-18" quat="1 0 0 0" diaginertia="2.13106688e-07 6.73438819e-07 7.51600794e-07" />
+                        <joint name="finger_joint" type="hinge" pos="-0.0306011457 0.0549045168 -6.16297582e-32" axis="-1.22464685e-16 -1.22464685e-16 -1" damping="0.1" armature="0.002" range="0 0.785398163" />
+                        <geom material="robotiq_dark_metal" group="2" contype="0" conaffinity="0" mass="0" type="mesh" mesh="anymal_045_left_outer_knuckle" />
+                        <geom material="robotiq_dark_metal" group="3" contype="1" conaffinity="2" type="mesh" mesh="anymal_045_left_outer_knuckle" friction="2 0.05 0.0002" solref="0.005 1" solimp="0.95 0.99 0.001" />
+                        <body name="left_outer_finger" gravcomp="1" pos="0 0 -8.17210594e-30" quat="1 0 0 0">
+                          <inertial mass="0.07706425338983536" pos="-0.0767080188 0.0845726952 3.06424522e-06" quat="0.610674679 0.610674679 -0.356477827 -0.356477827" diaginertia="6.81568963e-06 5.35424406e-05 5.75693994e-05" />
+                          <joint name="left_outer_finger_joint" type="hinge" pos="-0.0620259978 0.0503722876 8.18443189e-30" axis="0 0 1" damping="0.1" armature="0.002" range="0 3.14159265" />
+                          <geom material="robotiq_dark_metal" group="2" contype="0" conaffinity="0" mass="0" type="mesh" mesh="anymal_046_left_outer_finger" />
+                          <geom material="robotiq_dark_metal" group="3" contype="1" conaffinity="2" type="mesh" mesh="anymal_046_left_outer_finger" friction="2 0.05 0.0002" solref="0.005 1" solimp="0.95 0.99 0.001" />
+                          <body name="left_inner_finger" gravcomp="1" pos="7.75226555e-09 0.000241987106 9.49485039e-17" quat="0.707106781 -3.8315474e-16 -6.22058978e-16 0.707106781">
+                            <inertial mass="0.04983438178896904" pos="0.160889998 0.0814799964 -1.47829735e-06" quat="0.994152308 -0.00084205647 0.000479106267 -0.107982397" diaginertia="3.05109756e-06 1.91144482e-05 1.7129656e-05" />
+                            <joint name="left_inner_finger_joint" type="hinge" pos="0.12902917 0.0974562317 0" axis="-1.62371128e-17 1.44550224e-15 -0.999999932" damping="0.1" armature="0.002" />
+                            <geom material="robotiq_dark_metal" group="2" contype="0" conaffinity="0" mass="0" type="mesh" mesh="anymal_047_left_inner_finger" />
+                            <geom material="robotiq_dark_metal" group="3" contype="1" conaffinity="2" type="mesh" mesh="anymal_047_left_inner_finger" friction="2 0.05 0.0002" solref="0.005 1" solimp="0.95 0.99 0.001" />
+                            <geom material="robotiq_dark_metal" group="2" contype="0" conaffinity="0" mass="0" type="mesh" mesh="anymal_048_left_inner_finger" />
+                            <geom material="robotiq_dark_metal" group="3" contype="1" conaffinity="2" type="mesh" mesh="anymal_048_left_inner_finger" friction="2 0.05 0.0002" solref="0.005 1" solimp="0.95 0.99 0.001" />
+                            <body name="left_inner_knuckle" gravcomp="1" pos="-0.00024200239 7.37425897e-09 9.97162101e-17" quat="-0.707106781 1.37667464e-17 -1.20120178e-15 0.707106781">
+                              <inertial mass="0.06811221688985825" pos="-0.0482579768 0.101011693 -4.59329508e-09" quat="0.638647258 -0.644041955 0.298778653 -0.296767384" diaginertia="7.31063301e-06 4.53842986e-05 5.10923091e-05" />
+                              <joint name="left_inner_finger_pad_joint" type="hinge" pos="-0.0795550868 0.135786653 0" axis="1.8568872e-16 1.65389218e-15 -1" damping="0.1" armature="0.002" range="-0.785398163 0.785398163" />
+                              <geom material="robotiq_dark_metal" group="2" contype="0" conaffinity="0" mass="0" type="mesh" mesh="anymal_049_left_inner_knuckle" />
+                              <geom material="robotiq_dark_metal" group="3" contype="1" conaffinity="2" type="mesh" mesh="anymal_049_left_inner_knuckle" friction="2 0.05 0.0002" solref="0.005 1" solimp="0.95 0.99 0.001" />
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                      <body name="right_outer_knuckle" gravcomp="1" pos="-2.28567305e-17 6.9388939e-18 -0.000241998583" quat="0.5 0.5 -0.5 -0.5">
+                        <inertial mass="0.009163293056190014" pos="-0.052893769 0.0531833768 -2.19358807e-18" quat="1 0 0 0" diaginertia="2.13106688e-07 6.73438819e-07 7.51600794e-07" />
+                        <joint name="right_outer_knuckle_joint" type="hinge" pos="-0.0306011457 0.0549045168 -2.56726525e-18" axis="-1.22464685e-16 -1.22464685e-16 -1" damping="0.1" armature="0.002" range="0 1.30899694" />
+                        <geom material="robotiq_dark_metal" group="2" contype="0" conaffinity="0" mass="0" type="mesh" mesh="anymal_050_right_outer_knuckle" />
+                        <geom material="robotiq_dark_metal" group="3" contype="1" conaffinity="2" type="mesh" mesh="anymal_050_right_outer_knuckle" friction="2 0.05 0.0002" solref="0.005 1" solimp="0.95 0.99 0.001" />
+                        <body name="right_outer_finger" gravcomp="1" pos="0 0 -2.55666638e-17" quat="1 0 0 0">
+                          <inertial mass="0.07706425338983536" pos="-0.0767080188 0.0845726952 3.06424522e-06" quat="0.610674679 0.610674679 -0.356477827 -0.356477827" diaginertia="6.81568963e-06 5.35424406e-05 5.75693994e-05" />
+                          <joint name="right_outer_finger_joint" type="hinge" pos="-0.0620259978 0.0503722876 2.55666638e-17" axis="0 0 1" damping="0.1" armature="0.002" range="0 3.14159265" />
+                          <geom material="robotiq_dark_metal" group="2" contype="0" conaffinity="0" mass="0" type="mesh" mesh="anymal_051_right_outer_finger" />
+                          <geom material="robotiq_dark_metal" group="3" contype="1" conaffinity="2" type="mesh" mesh="anymal_051_right_outer_finger" friction="2 0.05 0.0002" solref="0.005 1" solimp="0.95 0.99 0.001" />
+                          <body name="right_inner_finger" gravcomp="1" pos="-1.08069594e-09 0.000241987106 3.04538185e-16" quat="9.4941076e-16 0.707106793 0.707106769 1.93317663e-16">
+                            <inertial mass="0.04983438178896904" pos="0.16088824 -0.0814771429 -1.47829735e-06" quat="0.994152427 -0.000719804491 0.000645117951 0.107981525" diaginertia="3.05109756e-06 1.91144482e-05 1.7129656e-05" />
+                            <joint name="right_inner_finger_joint" type="hinge" pos="0.12902917 -0.0974562317 0" axis="1.43097011e-15 -1.68004595e-15 1" damping="0.1" armature="0.002" />
+                            <geom material="robotiq_dark_metal" group="2" contype="0" conaffinity="0" mass="0" type="mesh" mesh="anymal_052_right_inner_finger" />
+                            <geom material="robotiq_dark_metal" group="3" contype="1" conaffinity="2" type="mesh" mesh="anymal_052_right_inner_finger" friction="2 0.05 0.0002" solref="0.005 1" solimp="0.95 0.99 0.001" />
+                            <geom material="robotiq_dark_metal" group="2" contype="0" conaffinity="0" mass="0" type="mesh" mesh="anymal_053_right_inner_finger" />
+                            <geom material="robotiq_dark_metal" group="3" contype="1" conaffinity="2" type="mesh" mesh="anymal_053_right_inner_finger" friction="2 0.05 0.0002" solref="0.005 1" solimp="0.95 0.99 0.001" />
+                            <body name="right_inner_knuckle" gravcomp="1" pos="-0.00024200239 1.92130849e-09 4.07043509e-17" quat="-1.60812265e-16 0.707106793 0.707106769 -1.90000125e-16">
+                              <inertial mass="0.06811221688985825" pos="-0.0482579768 0.101011693 -4.59329508e-09" quat="0.638647258 -0.644041955 0.298778653 -0.296767384" diaginertia="7.31063301e-06 4.53842986e-05 5.10923091e-05" />
+                              <joint name="right_inner_finger_pad_joint" type="hinge" pos="-0.0795550868 0.135786653 0" axis="2.42842885e-15 7.65713761e-16 -1" damping="0.1" armature="0.002" range="-0.785398163 0.785398163" />
+                              <geom material="robotiq_dark_metal" group="2" contype="0" conaffinity="0" mass="0" type="mesh" mesh="anymal_054_right_inner_knuckle" />
+                              <geom material="robotiq_dark_metal" group="3" contype="1" conaffinity="2" type="mesh" mesh="anymal_054_right_inner_knuckle" friction="2 0.05 0.0002" solref="0.005 1" solimp="0.95 0.99 0.001" />
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                      <geom material="robotiq_dark_metal" group="2" contype="0" conaffinity="0" mass="0" type="mesh" mesh="anymal_055_robotiq_base_link" />
+                      <geom material="robotiq_dark_metal" group="3" contype="1" conaffinity="2" type="mesh" mesh="anymal_055_robotiq_base_link" friction="2 0.05 0.0002" solref="0.005 1" solimp="0.95 0.99 0.001" />
+                      <site name="tcp" pos="0 0 0.2" quat="1 0 0 0" size="0.005" group="4" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <geom name="bench_top" type="box" rgba="0.86 0.88 0.91 1" size="0.36 0.5 0.02" pos="1 0 0.74" contype="0" conaffinity="0" group="2" />
+    <geom name="bench_leg0" type="box" rgba="0.62 0.66 0.72 1" size="0.02 0.02 0.36" pos="0.68 -0.46 0.36" contype="0" conaffinity="0" group="2" />
+    <geom name="bench_leg1" type="box" rgba="0.62 0.66 0.72 1" size="0.02 0.02 0.36" pos="0.68 0.46 0.36" contype="0" conaffinity="0" group="2" />
+    <geom name="bench_leg2" type="box" rgba="0.62 0.66 0.72 1" size="0.02 0.02 0.36" pos="1.32 -0.46 0.36" contype="0" conaffinity="0" group="2" />
+    <geom name="bench_leg3" type="box" rgba="0.62 0.66 0.72 1" size="0.02 0.02 0.36" pos="1.32 0.46 0.36" contype="0" conaffinity="0" group="2" />
+    <body name="panel_board" pos="0.8 0 0.76" quat="0.707107 0 0 0.707107">
+      <geom type="mesh" mesh="panel_tn__Hexagono_Suporte1_bX0_Corpo1_Mesh" pos="0 0 0" quat="1 0 0 0" material="hb_panel" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="panel_tn__Hexagono_Suporte2_bX0_Corpo1_Mesh" pos="0 0.086603 0" quat="1 0 0 0" material="hb_panel" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="panel_tn__Hexagono_Suporte3_bX0_Corpo1_Mesh" pos="0.075 0.043301 0" quat="1 0 0 0" material="hb_panel" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="panel_tn__Hexagono_Suporte4_bX0_Corpo1_Mesh" pos="0.075 -0.043301 0" quat="1 0 0 0" material="hb_panel" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="panel_tn__Hexagono_Suporte5_bX0_Corpo1_Mesh" pos="0 -0.086603 0" quat="1 0 0 0" material="hb_panel" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="panel_tn__Hexagono_Suporte6_bX0_Corpo1_Mesh" pos="-0.075 -0.043301 0" quat="1 0 0 0" material="hb_panel" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="panel_tn__Hexagono_Suporte7_bX0_Corpo1_Mesh" pos="-0.075 0.043301 0" quat="1 0 0 0" material="hb_panel" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="valve_ball_valve_base" pos="0.8 0 0.8" quat="0.707107 -7.85046e-17 -0.707107 -2.98023e-08" gravcomp="1">
+      <geom type="mesh" mesh="valve_Mesh" pos="-0.0400277 0 0" quat="0.5 0.5 0.5 0.5" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="valve_ball_valve_lever" pos="0.8 1.86265e-09 0.8" quat="0.707107 -7.85046e-17 -0.707107 -2.98023e-08" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5" />
+      <freejoint name="valve_ball_valve_lever_free" />
+      <geom type="mesh" mesh="valve_Mesh_1" pos="-0.0468898 0.0175836 -0.0114654" quat="0.5 0.5 0.5 0.5" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="high-valve_gate_valve_base" pos="0.8 0 0.765" quat="0.707107 0 0 0.707107" gravcomp="1">
+      <geom type="mesh" mesh="high-valve_Corpo1__2_" pos="0 0 0" quat="1 0 0 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="high-valve_gate_valve_wheel" pos="0.8 0 0.765" quat="0.707107 -2.77541e-08 1.99184e-08 0.707107" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5" />
+      <freejoint name="high-valve_gate_valve_wheel_free" />
+      <geom type="mesh" mesh="high-valve_Corpo1__1_" pos="0 0 -0.0157571" quat="1 0 0 0" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="small-valve_gate_valve_base" pos="0.8 0 0.8441" quat="0.707107 0 0 0.707107" gravcomp="1">
+      <geom type="mesh" mesh="small-valve_Mesh_1" pos="0 0 -0.0740621" quat="1 0 0 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="small-valve_gate_valve_wheel" pos="0.8 0 0.8441" quat="0.707107 6.58544e-09 -2.18966e-08 0.707107" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5" />
+      <freejoint name="small-valve_gate_valve_wheel_free" />
+      <geom type="mesh" mesh="small-valve_Mesh_22" pos="0 1.87e-05 -0.0723285" quat="0.266963 3.45767e-05 0.000124655 -0.963707" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="breaker_circuit_breaker_base" pos="0.8 0 0.8" quat="-0.353553 0.612372 0.353553 0.612372" gravcomp="1">
+      <geom type="mesh" mesh="breaker_tn__corpo1_dC_Corpo1_Mesh" pos="-0.0350036 0 0" quat="0.5 -0.5 0.5 -0.5" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="breaker_circuit_breaker_toggle" pos="0.8 -9.31323e-09 0.8" quat="-0.25 0.75 0.433013 0.433013" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5" />
+      <freejoint name="breaker_circuit_breaker_toggle_free" />
+      <geom type="mesh" mesh="breaker_tn__Alavanca1_zH_Corpo1_Mesh" pos="0.0081193 0.0200116 0.0099949" quat="0.5 -0.5 0.5 -0.5" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="lamp_light_bulb_support" pos="0.756699 0.075 0.765" quat="0.707107 0 0 0.707107" gravcomp="1">
+      <geom type="mesh" mesh="lamp_base_pivot_Mesh" pos="-1.1986e-09 0 1.38778e-17" quat="1 0 5e-08 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="lamp_light_bulb_part" pos="0.78 0.21 0.759867" quat="-0.702258 0.000964053 -0.0011631 0.711921" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5" />
+      <freejoint name="lamp_light_bulb_part_free" />
+      <geom type="mesh" mesh="lamp_Corpo1_Mesh" pos="-0.000877351 0.0230715 0.0178186" quat="-0.0711631 0.0728331 0.769082 0.630987" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="lamp_tn__Corpo11_j7m1J_Mesh" pos="-0.000877351 0.0230715 0.0178186" quat="-0.0711631 0.0728331 0.769082 0.630987" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="lamp_tn__Corpo12_j7m1J_Mesh" pos="-0.000877351 0.0230715 0.0178186" quat="-0.0711631 0.0728331 0.769082 0.630987" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="thread-m8_thread_m8_support" pos="0.8 -5.55112e-17 0.765" quat="0.707107 0 0 0.707107" gravcomp="1">
+      <geom type="mesh" mesh="thread-m8_M8_Screw_Base_Corpo1_Mesh" pos="-6.79347e-10 0 6.93889e-18" quat="1 0 0 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="thread-m8_thread_m8_part" pos="0.78 0.21 0.759952" quat="1 -0.000624155 -0.000441242 -4.18684e-08" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5" />
+      <freejoint name="thread-m8_thread_m8_part_free" />
+      <geom type="mesh" mesh="thread-m8_M8_Nut_Corpo1_Mesh" pos="0 0 0" quat="1 0 0 0" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="thread-m30_thread_m30_support" pos="0.8 0 0.765" quat="0.707107 0 0 0.707107" gravcomp="1">
+      <geom type="mesh" mesh="thread-m30_Base_Corpo1" pos="0 0 0" quat="1 0 0 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="thread-m30_thread_m30_part" pos="0.78 0.21 0.759952" quat="1 7.39598e-05 0.00013571 -1.17775e-10" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5" />
+      <freejoint name="thread-m30_thread_m30_part_free" />
+      <geom type="mesh" mesh="thread-m30_Nut_Corpo1" pos="7.77545e-19 0 0" quat="0.97547 -1.10251e-25 -2.488e-26 -0.220133" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="peg-insertion_peg_insertion_support" pos="0.8 -5.55112e-17 0.765" quat="0.707107 0 0 0.707107" gravcomp="1">
+      <geom type="mesh" mesh="peg-insertion_Base_principal_Corpo1" pos="0 0 0" quat="1 0 0 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="peg-insertion_peg_insertion_part" pos="0.78 0.21 0.759951" quat="1 0.000142022 5.47617e-08 1.63033e-13" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5" />
+      <freejoint name="peg-insertion_peg_insertion_part_free" />
+      <geom type="mesh" mesh="peg-insertion_Al__a_Corpo1" pos="0 -3.55e-07 0" quat="1 0 0 0" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="button-cover_button_cover_base" pos="0.8 -1.73472e-18 0.765" quat="0.707107 -4.56957e-27 -4.56957e-27 0.707107" gravcomp="1">
+      <geom type="mesh" mesh="button-cover_tn__corpo1_dC_Corpo1_Mesh" pos="-5.61401e-10 0 4.82e-05" quat="1 0 5e-08 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="button-cover_button_cover_button" pos="0.8 -4.65661e-09 0.785297" quat="0.5 0.5 -0.5 0.5" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5" />
+      <freejoint name="button-cover_button_cover_button_free" />
+      <geom type="mesh" mesh="button-cover_tn__botao1_dC_Corpo1_Mesh" pos="0 0 0" quat="0.707107 0 0.707107 0" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="button-cover_button_cover_lid" pos="0.769537 4.79102e-10 0.782567" quat="0.707107 0.707107 1.10387e-06 -1.07407e-06" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5" />
+      <freejoint name="button-cover_button_cover_lid_free" />
+      <geom type="mesh" mesh="button-cover_tn__Tampa1_dC_Corpo1_Mesh" pos="0.0055156 0.0175212 -0.0249821" quat="-0.5 0.5 0.5 0.5" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="key-lock_key" pos="0.78 0.21 0.759965" quat="1 0 0 0" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5" />
+      <freejoint name="key-lock_key_free" />
+      <geom type="mesh" mesh="key-lock_Key_pivot_Corpo1_Mesh" pos="-0.005 0.0125 0" quat="0.707107 0.707107 0 0" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="key-lock_key_lock_base" pos="0.8 -5.55112e-17 0.765" quat="0.707107 0 0 0.707107" gravcomp="1">
+      <geom type="mesh" mesh="key-lock_Key_Base_pivot_Corpo1_Mesh" pos="0 0 0.015" quat="0 0 1 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="drawer_drawer_support" pos="0.8 0 0.765" quat="0.707107 0 0 0.707107" gravcomp="1">
+      <geom type="mesh" mesh="drawer_tn__Base1_gA_Corpo1_Mesh" pos="0 0 0" quat="1 0 0 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="drawer_left_Guide_Cube" pos="0.011011 -0.03699 0.013983" quat="0.707107 0 -0.707107 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="drawer_left_Guide_Cube_01" pos="-0.007061 -0.03699 0.024419" quat="0.707107 0 -0.707107 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="drawer_left_Guide_Cube_02" pos="0.023485 -0.03699 0.019104" quat="0.707107 0 -0.707107 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="drawer_left_Guide_Cube_03" pos="0.016197 -0.03699 0.03553" quat="0.707107 0 -0.707107 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="drawer_left_Guide_Cube_04" pos="0.019452 -0.03699 0.001747" quat="0.707107 0 -0.707107 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="drawer_Cylinder" pos="0.014515 -0.037173 0.025516" quat="0.5 0.5 -0.5 0.5" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="drawer_right_Guide_Cube" pos="0.011011 0.036913 0.013983" quat="0.707107 0 -0.707107 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="drawer_right_Guide_Cube_01" pos="-0.007061 0.036913 0.024419" quat="0.707107 0 -0.707107 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="drawer_right_Guide_Cube_02" pos="0.023485 0.036913 0.019104" quat="0.707107 0 -0.707107 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="drawer_right_Guide_Cube_03" pos="0.016197 0.036913 0.03553" quat="0.707107 0 -0.707107 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="drawer_right_Guide_Cube_04" pos="0.019452 0.036913 0.001747" quat="0.707107 0 -0.707107 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="drawer_right_Guide_Cylinder_01" pos="0.014515 0.03711 0.025516" quat="0.5 0.5 -0.5 0.5" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="drawer_drawer_part" pos="0.78 0.21 0.75995" quat="1 8.24768e-10 -2.14249e-12 -8.87739e-23" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5" />
+      <freejoint name="drawer_drawer_part_free" />
+      <geom type="mesh" mesh="drawer_tn__Gaveta1_aE_Corpo1_Mesh" pos="0.0195 -0.0349995 -1.30104e-18" quat="0.707107 0 -0.707107 0" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="drawer_tn__Gaveta1_aE_Corpo1_Cylinder_01" pos="0.017127 -0.0366355 0.002529" quat="0.5 0.5 -0.5 0.5" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="drawer_Cylinder_02" pos="0.017127 0.0366355 0.002529" quat="0.5 0.5 -0.5 0.5" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="shock-absorber_shock_absorber_peg_base" pos="0.886602 -2.15274e-07 0.765" quat="0.707107 1.93355e-12 1.88089e-13 -0.707107" gravcomp="1">
+      <geom type="mesh" mesh="peg-insertion_Base_principal_Corpo1" pos="0 0 0" quat="1 0 0 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="shock-absorber_shock_absorber_peg" pos="0.886222 0.0350198 0.765" quat="0.707107 1.93355e-12 1.88089e-13 -0.707107" gravcomp="1">
+      <geom type="mesh" mesh="peg-insertion_Al__a_Corpo1" pos="0 0 0" quat="1 0 0 0" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="shock-absorber_shock_absorber_clamp" pos="0.8 -5.55112e-17 0.765" quat="0.707107 -1.01035e-28 -9.38064e-31 0.707107" gravcomp="1">
+      <geom type="mesh" mesh="thread-m8_M8_Screw_Base_Corpo1_Mesh" pos="0 0 0" quat="1 0 0 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" size="0.008 0.0018" pos="0 0 0.0272" quat="1.11022e-16 0 1 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="thread-m8_M8_Nut_Corpo1_Mesh" pos="0 0 0.037" quat="1 0 0 0" material="hb_shell" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="shock-absorber_shock_absorber_segment0" pos="0.8 -9.90319e-14 0.798" quat="0.754109 -8.82357e-06 1.00751e-05 0.656749" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5" />
+      <freejoint name="shock-absorber_shock_absorber_segment0_free" />
+      <geom type="mesh" mesh="shock-absorber_Corpo3_seg0" pos="0.01016 -0 -0.002" quat="0 0.707107 0 0.707107" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="shock-absorber_shock_absorber_segment1" pos="0.8 2.60272e-08 0.798" quat="0.754109 -8.82357e-06 1.00751e-05 0.656749" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5" />
+      <freejoint name="shock-absorber_shock_absorber_segment1_free" />
+      <geom type="mesh" mesh="shock-absorber_Corpo3_seg1" pos="0.01016 -0 -0.002" quat="0 0.707107 0 0.707107" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="shock-absorber_shock_absorber_segment2" pos="0.8 4.55476e-08 0.798" quat="0.754109 -8.82357e-06 1.00751e-05 0.656749" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5" />
+      <freejoint name="shock-absorber_shock_absorber_segment2_free" />
+      <geom type="mesh" mesh="shock-absorber_Corpo3_seg2" pos="0.01016 -0 -0.002" quat="0 0.707107 0 0.707107" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="shock-absorber_shock_absorber_segment3" pos="0.8 5.85612e-08 0.798" quat="0.754109 -8.82357e-06 1.00751e-05 0.656749" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5" />
+      <freejoint name="shock-absorber_shock_absorber_segment3_free" />
+      <geom type="mesh" mesh="shock-absorber_Corpo3_seg3" pos="0.01016 -0 -0.002" quat="0 0.707107 0 0.707107" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="shock-absorber_shock_absorber_segment4" pos="0.8 6.50681e-08 0.798" quat="0.754109 -8.82357e-06 1.00751e-05 0.656749" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5" />
+      <freejoint name="shock-absorber_shock_absorber_segment4_free" />
+      <geom type="mesh" mesh="shock-absorber_Corpo3_seg4" pos="0.01016 -0 -0.002" quat="0 0.707107 0 0.707107" material="hb_accent" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="shoulder_pan" joint="shoulder_pan" kp="4000" kv="400" ctrlrange="-3.1 3.1" forcerange="-738 738" />
+    <position name="shoulder_lift" joint="shoulder_lift" kp="4000" kv="400" ctrlrange="-3.1 0.1" forcerange="-738 738" />
+    <position name="elbow" joint="elbow" kp="4000" kv="400" ctrlrange="-2.9 2.9" forcerange="-433 433" />
+    <position name="wrist_1" joint="wrist_1" kp="4000" kv="400" ctrlrange="-4.7 4.7" forcerange="-107 107" />
+    <position name="wrist_2" joint="wrist_2" kp="4000" kv="400" ctrlrange="-3.1 3.1" forcerange="-107 107" />
+    <position name="wrist_3" joint="wrist_3" kp="4000" kv="400" ctrlrange="-3.7 3.7" forcerange="-107 107" />
+    <position name="finger_joint" joint="finger_joint" kp="200" kv="20" ctrlrange="0 0.7" forcerange="-40 40" />
+  </actuator>
+  <equality>
+    <connect name="left_inner_knuckle_joint" body1="robotiq_base_link" body2="left_inner_knuckle" anchor="-2.81444795e-17 -0.0126999998 0.0611780025" solref="0.005 1" />
+    <connect name="right_inner_knuckle_joint" body1="robotiq_base_link" body2="right_inner_knuckle" anchor="-3.72336989e-17 0.0126999998 0.0611780025" solref="0.005 1" />
+    <joint joint1="right_outer_knuckle_joint" joint2="finger_joint" polycoef="0 1 0 0 0" solref="0.005 1" />
+    <joint joint1="left_inner_finger_joint" joint2="finger_joint" polycoef="0 -1 0 0 0" solref="0.005 1" />
+    <joint joint1="right_inner_finger_joint" joint2="finger_joint" polycoef="0 -1 0 0 0" solref="0.005 1" />
+  </equality>
+  <contact />
+  <keyframe>
+    <key name="home" qpos="-0.26763 -1.74778 1.65242 -1.47555 -1.5708 -0.00013 0.2 0 -0.2 0.19999 0.19999 0 -0.2 0.2 0.8 1.86265e-09 0.8 0.707107 -7.85046e-17 -0.707107 -2.98023e-08 0.8 0 0.765 0.707107 -2.77541e-08 1.99184e-08 0.707107 0.8 0 0.8441 0.707107 6.58544e-09 -2.18966e-08 0.707107 0.8 -9.31323e-09 0.8 -0.25 0.75 0.433013 0.433013 0.78 0.21 0.759867 -0.702258 0.000964053 -0.0011631 0.711921 0.78 0.21 0.759952 1 -0.000624155 -0.000441242 -4.18684e-08 0.78 0.21 0.759952 1 7.39598e-05 0.00013571 -1.17775e-10 0.78 0.21 0.759951 1 0.000142022 5.47617e-08 1.63033e-13 0.8 -4.65661e-09 0.785297 0.5 0.5 -0.5 0.5 0.769537 4.79102e-10 0.782567 0.707107 0.707107 1.10387e-06 -1.07407e-06 0.78 0.21 0.759965 1 0 0 0 0.78 0.21 0.75995 1 8.24768e-10 -2.14249e-12 -8.87739e-23 0.8 -9.90319e-14 0.798 0.754109 -8.82357e-06 1.00751e-05 0.656749 0.8 2.60272e-08 0.798 0.754109 -8.82357e-06 1.00751e-05 0.656749 0.8 4.55476e-08 0.798 0.754109 -8.82357e-06 1.00751e-05 0.656749 0.8 5.85612e-08 0.798 0.754109 -8.82357e-06 1.00751e-05 0.656749 0.8 6.50681e-08 0.798 0.754109 -8.82357e-06 1.00751e-05 0.656749" />
+  </keyframe>
+</mujoco>

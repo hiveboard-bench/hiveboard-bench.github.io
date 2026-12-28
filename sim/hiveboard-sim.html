@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HiveBoard · Live Simulation</title>
+  <link rel="stylesheet" href="../fonts/fonts.css">
   <style>
     :root {
       --font: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
@@ -13,6 +14,11 @@
       --line: rgba(15, 23, 42, 0.10);
       --accent: #edaf19;
       --bg: #f8fafc;
+      --edge: #e3e6ea;
+      --strong: #1c2530;
+      --muted: #5b6673;
+      --accent-d: #96690a;
+      --accent-l: #fbf3dc;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -21,7 +27,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: var(--bg);
+      background: #fff;
       font-family: var(--font);
     }
 
@@ -32,7 +38,9 @@
       display: flex;
       flex-direction: column;
     }
-    #stage { position: relative; flex: 1 1 auto; min-height: 0; order: 2; }
+    /* only the scene is framed: the robots stand above it and the timeline below */
+    #stage { position: relative; flex: 1 1 auto; min-height: 0; order: 2; overflow: hidden; border-radius: 10px; background: var(--bg); }
+    #stage::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--edge); pointer-events: none; }
     canvas { display: block; width: 100%; height: 100%; }
 
     #dock { display: contents; }
@@ -118,16 +126,30 @@
       color: #fff;
     }
 
-    #platforms {
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 6px 7px;
-      max-width: calc(100% - 20px);
-      overflow-x: auto;
+    #platforms, #motion {
+      position: static;
+      flex: 0 0 auto;
+      border-radius: 0;
+      background: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
-    #robot-list { display: flex; flex-direction: row; gap: 4px; }
-    #robot-list button { white-space: nowrap; text-align: center; padding: 5px 11px; }
+    #platforms { order: 1; padding: 2px 0 12px; overflow-x: auto; scrollbar-width: none; }
+    #platforms::-webkit-scrollbar { display: none; }
+    #robot-list { display: flex; flex-direction: row; gap: 6px; }
+    #robot-list button {
+      white-space: nowrap;
+      text-align: center;
+      padding: 7px 15px;
+      border-color: var(--edge);
+      border-radius: 999px;
+      background: #fff;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    #robot-list button:hover { border-color: #c9ced5; color: var(--strong); }
+    #robot-list button.active { border-color: var(--accent); background: var(--accent-l); color: var(--accent-d); }
+    #robot-list button:focus-visible, #motion button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     #robot-list button small {
       display: block;
       font-size: 8.5px;
@@ -136,23 +158,25 @@
       opacity: 0.65;
     }
 
-    #modules { top: 58px; left: 12px; width: 178px; }
+    #modules { top: 64px; left: 12px; width: 190px; }
     #task-select {
       width: 100%;
       font-family: var(--font);
-      font-size: 10px;
+      font-size: 12.5px;
       font-weight: 500;
-      padding: 5px 9px;
+      padding: 7px 34px 7px 12px;
       border: 1px solid var(--line);
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.7);
+      border-radius: 7px;
+      appearance: none;
+      -webkit-appearance: none;
+      background: rgba(255, 255, 255, 0.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236b7480' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E") no-repeat right 12px center / 13px;
       color: var(--ink);
       cursor: pointer;
     }
     #task-select:hover { border-color: rgba(15, 23, 42, 0.25); }
     #task-select option.pending { color: var(--ink-soft); }
 
-    #view-panel { top: 58px; left: 202px; width: 176px; z-index: 30; }
+    #view-panel { top: 64px; left: 214px; width: 176px; z-index: 30; }
     #view-row { display: flex; gap: 5px; margin-top: 7px; }
     #view-row button { flex: 1; font-family: var(--font); font-size: 9.5px;
       padding: 4px 5px; border: 1px solid var(--line); border-radius: 5px;
@@ -160,7 +184,7 @@
     #view-msg { margin-top: 6px; font-size: 9px; color: var(--ink-soft);
       overflow-wrap: anywhere; }
 
-    #place-panel { top: 58px; left: 202px; width: 176px; z-index: 30; }
+    #place-panel { top: 64px; left: 214px; width: 176px; z-index: 30; }
     #place-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 6px; }
     #place-grid label { display: flex; flex-direction: column; font-size: 9px;
       color: var(--ink-soft); gap: 2px; }
@@ -175,31 +199,98 @@
       min-height: 12px; word-break: break-word; }
     #task-readout {
       margin-top: 7px;
-      font-size: 10px;
+      font-size: 11.5px;
       line-height: 1.5;
-      color: var(--ink-soft);
+      color: var(--muted);
       min-height: 4.4em;
     }
     #task-readout b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-    #motion { bottom: 12px; right: 12px; width: 152px; text-align: right; }
-    #motion-row { display: flex; gap: 3px; justify-content: flex-end; }
-    #motion-row button { flex: 1; }
-    #progress {
-      margin-top: 5px;
-      height: 2px;
+    #motion { order: 3; padding: 12px 0 2px; }
+    #motion-row { display: flex; align-items: center; gap: 14px; }
+    #motion-row button { flex: 0 0 auto; padding: 7px 14px; border-color: var(--edge); border-radius: 999px; background: #fff; font-size: 12.5px; color: var(--muted); }
+    #motion-row button:hover { border-color: #c9ced5; color: var(--strong); }
+    #motion-row #play { width: 78px; border-color: transparent; background: var(--accent); font-weight: 600; color: var(--strong); }
+    #motion-row #play:hover { background: #e2a512; }
+    #clock { flex: 0 0 auto; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink-soft); white-space: nowrap; }
+    #clock b { font-weight: 600; color: var(--ink); }
+    #seek {
+      --done: 0%;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 18px;
+      margin: 0;
+      background: none;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      touch-action: none;
+    }
+    #seek:disabled { opacity: 0.4; cursor: default; }
+    #seek::-webkit-slider-runnable-track {
+      height: 4px;
       border-radius: 2px;
-      background: rgba(15, 23, 42, 0.08);
-      overflow: hidden;
+      background: linear-gradient(to right, var(--accent) var(--done), rgba(15, 23, 42, 0.13) var(--done));
     }
-    #progress span {
-      display: block;
-      height: 100%;
-      width: 0;
+    #seek::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      margin-top: -5px;
+      border: 2px solid #fff;
+      border-radius: 50%;
       background: var(--accent);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35);
     }
+    #seek::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(15, 23, 42, 0.13); }
+    #seek::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--accent); }
+    #seek::-moz-range-thumb { width: 10px; height: 10px; border: 2px solid #fff; border-radius: 50%; background: var(--accent); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35); }
+    #seek:focus { outline: none; }
+    #seek:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
     .panel button:disabled { opacity: 0.4; cursor: not-allowed; }
     .panel button:disabled:hover { color: var(--ink-soft); border-color: var(--line); }
+
+    /* Joint torque: folded away until asked for, then drawn as the clip plays */
+    #effort { order: 4; flex: 0 0 auto; margin-top: 8px; border-top: 1px solid #eef0f3; color: var(--muted); font-size: 12.5px; }
+    #effort[hidden] { display: none; }
+    #effort-toggle {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 11px 0 9px;
+      border: 0;
+      background: none;
+      font: inherit;
+      font-weight: 500;
+      color: var(--strong);
+      text-align: left;
+      cursor: pointer;
+    }
+    #effort-toggle svg { width: 15px; height: 15px; fill: none; stroke: var(--accent-d); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    #effort-toggle .chev { margin-left: auto; stroke: var(--ink-soft); transition: transform .25s; }
+    #effort-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+    #effort-toggle:hover .chev { stroke: var(--strong); }
+    #effort-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    #effort-time { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+    #effort-grid { --p: 0%; display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 16px 26px; padding: 6px 0 8px; }
+    #effort-grid[hidden] { display: none; }
+    .ef { min-width: 0; }
+    .ef-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; white-space: nowrap; }
+    .ef-name { overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+    .ef-value { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--strong); }
+    .ef-value small { margin-left: 3px; font-size: 10.5px; font-weight: 400; color: var(--muted); }
+    .ef-plot { position: relative; height: 58px; margin-top: 4px; cursor: crosshair; touch-action: pan-y; }
+    .ef-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; clip-path: inset(-4px calc(100% - var(--p)) -4px 0); }
+    .ef-plot path { vector-effect: non-scaling-stroke; }
+    .ef-line { fill: none; stroke: #b07a06; stroke-width: 1.8; stroke-linejoin: round; }
+    .ef-area { fill: var(--accent); opacity: .17; }
+    .ef-zero { position: absolute; left: 0; right: 0; height: 1px; background: #dfe3e8; }
+    .ef-dot { position: absolute; left: var(--p); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border: 2px solid #fff; border-radius: 50%; background: #b07a06; box-shadow: 0 0 0 4px rgba(237, 175, 25, .22); pointer-events: none; }
+    .ef-hair { position: absolute; top: 0; bottom: 0; left: var(--x, 0); width: 1px; background: #9aa3ae; opacity: 0; pointer-events: none; }
+    #effort-grid.reading .ef-hair { opacity: 1; }
+    .ef-peak { margin-top: 3px; font-size: 10.5px; font-variant-numeric: tabular-nums; color: #7a8490; }
+    #effort-note { align-self: end; font-size: 11.5px; line-height: 1.55; color: #7a8490; }
 
     #live {
       position: absolute;
@@ -228,14 +319,6 @@
       border-radius: 50%;
       background: #ef4444;
       animation: pulse 1.2s ease-in-out infinite;
-    }
-    #live .hint {
-      font-weight: 400;
-      font-size: 10px;
-      text-transform: none;
-      letter-spacing: 0;
-      color: var(--ink-soft);
-      margin-left: 3px;
     }
     @keyframes pulse {
       0%, 100% { opacity: 1; box-shadow: 0 0 5px 2px rgba(239, 68, 68, 0.55); }
@@ -282,21 +365,12 @@
       }
 
       #platforms {
-        order: 1;
-        flex: 0 0 auto;
-        transform: none;
-        max-width: none;
-        padding: 6px 8px;
-        border-bottom: 1px solid var(--line);
-
-        overflow-x: auto;
-        scrollbar-width: none;
+        padding: 2px 0 10px;
         -webkit-overflow-scrolling: touch;
         mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent);
         -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent);
       }
-      #platforms::-webkit-scrollbar { display: none; }
-      #robot-list button { padding: 6px 10px; font-size: 10px; }
+      #robot-list button { padding: 6px 12px; font-size: 12px; }
       #robot-list button small { display: none; }
 
       #dock {
@@ -306,41 +380,42 @@
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        border-top: 1px solid var(--line);
-        background: rgba(248, 250, 252, 0.94);
       }
 
-      #modules { width: auto; min-width: 0; padding: 7px 8px; }
-      #task-select { min-width: 160px; }
+      #modules { width: auto; min-width: 0; padding: 10px 0 0; background: none; }
+      #task-select { min-height: 36px; border-color: var(--edge); border-radius: 8px; font-size: 13px; }
       #task-readout { display: none; }
 
-      #motion { width: auto; text-align: left; padding: 0 8px 8px; }
-      #motion-row { gap: 6px; }
-      #motion-row button { flex: 1 1 0; min-height: 34px; text-align: center; }
+      #motion { padding: 8px 0 2px; }
+      #motion-row { gap: 9px; }
+      #motion-row button { min-height: 34px; text-align: center; }
+      #seek { height: 34px; }
+      #seek::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -7px; }
 
-      #progress {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        margin: 0;
-        border-radius: 0;
-      }
-
+      #effort-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+      #effort-note { grid-column: 1 / -1 !important; }
+      .ef-head { flex-direction: column; align-items: flex-start; gap: 0; }
       #live { bottom: 8px; left: 8px; padding: 4px 8px; }
-      #live .hint { display: none; }
       #hint { bottom: 10px; font-size: 9.5px; padding: 4px 10px; }
     }
 
+    @media (max-width: 290px) {          /* the smallest phones: give the timeline the room */
+      #motion-row { gap: 8px; }
+      #motion-row button { padding-left: 10px; padding-right: 10px; }
+      #clock { font-size: 0; }
+      #clock b { font-size: 12px; }
+    }
+
     @media (max-height: 430px) and (min-width: 561px) {
-      #platforms { top: 6px; padding: 4px 5px; }
+      #platforms { padding: 0 0 7px; }
+      #robot-list button { padding: 4px 11px; font-size: 11.5px; }
       #robot-list button small { display: none; }
-      #modules { top: 40px; left: 8px; width: 140px; }
+      #modules { top: 44px; left: 8px; width: 140px; }
       #task-readout { display: none; }
-      #motion { bottom: 8px; right: 8px; width: 130px; }
+      #motion { padding: 7px 0 0; }
+      #motion-row button { padding: 4px 11px; }
       #live { bottom: 8px; left: 8px; }
-      #hint { bottom: 52px; }
-      .panel button { padding: 4px 7px; }
+      #hint { bottom: 8px; }
     }
   </style>
 </head>
@@ -348,7 +423,7 @@
 <body>
   <div id="container">
     <div id="stage">
-      <div id="live"><span class="dot"></span>Live physics<span class="hint">MuJoCo · WebAssembly</span></div>
+      <div id="live"><span class="dot"></span><span id="live-label">Live physics</span></div>
       <div id="hint">Drag to orbit · scroll to zoom</div>
     </div>
 
@@ -364,14 +439,23 @@
       </div>
 
       <div class="panel" id="motion">
-        <div class="panel-title">Playback</div>
         <div id="motion-row">
           <button id="play">Play</button>
+          <input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="Position in the clip">
+          <span id="clock"><b>0:00</b> / 0:00</span>
           <button id="reset">Reset</button>
         </div>
-        <div id="progress"><span></span></div>
       </div>
     </div>
+
+    <section id="effort" hidden>
+      <button id="effort-toggle" type="button" aria-expanded="false" aria-controls="effort-grid">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 9.5h2.6l2-6 3.2 9 1.9-5h3.3"/></svg>
+        <span id="effort-title">Joint torque</span> <span id="effort-time"></span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>
+      </button>
+      <div id="effort-grid" hidden></div>
+    </section>
 
     <div id="loading">
       <div class="spinner"></div>
@@ -422,10 +506,11 @@
     let gripQposIndex = -1;
     let spinIndex = -1;
     let homeView = null;
-    const WITHHELD = { anymal: ['lamp'] };
+    const WITHHELD = {};
     let trajectories = {};
     let task = null;
     let demoStateQposAddrs = [];
+    let partQposAddrs = [];
     let demoCollisionState = null;
     let devObjectPose = null;
     let playing = false;
@@ -436,8 +521,6 @@
     let devHold = false;
     let devPose = null;
 
-    let pathLine = null;
-    let pathMarker = null;
     let boardCentre = null;
     let previewItem = null;
 
@@ -532,7 +615,8 @@
     const overlayEl = document.getElementById('loading');
     const hintEl = document.getElementById('hint');
     const readoutEl = document.getElementById('task-readout');
-    const progressEl = document.querySelector('#progress span');
+    const seekEl = document.getElementById('seek');
+    const clockEl = document.getElementById('clock');
     const playEl = document.getElementById('play');
     const stageEl = document.getElementById('stage');
 
@@ -751,8 +835,11 @@
         jointNames[j] = mujoco.mj_id2name(mjModel, MJ_OBJ_JOINT, j) || '';
       }
       gripCtrl = entry.gripIndex;
-      const gripJointId = jointNames.indexOf(entry.grip.actuator);
-      gripQposIndex = gripJointId >= 0 ? mjModel.jnt_qposadr[gripJointId] : -1;
+      // the joint the gripper motor drives; the two are not always named alike
+      const gripJointId = mjModel.actuator_trnid[2 * gripCtrl];
+      // a hand closed by a tendon has no such joint: its clip lists the first joint of the hand
+      const byTendon = mjModel.actuator_trntype[gripCtrl] === 3;
+      gripQposIndex = byTendon ? entry.gripIndex : gripJointId >= 0 ? mjModel.jnt_qposadr[gripJointId] : -1;
       spinIndex = entry.spinIndex ?? -1;
       restGrip = entry.grip.open;
 
@@ -807,6 +894,7 @@
       controls.minDistance = 0.25;
       controls.maxDistance = 3.5;
       controls.maxPolarAngle = Math.PI * 0.495;
+      controls.addEventListener('start', () => { orbited = true; });
 
       if (coarsePointer) {
 
@@ -844,7 +932,6 @@
       grid.position.y = 0.001;
       scene.add(grid);
 
-      buildPathVisual();
     }
 
     function lookAt(target, position) {
@@ -852,21 +939,6 @@
       controls.target.copy(target);
       camera.lookAt(target);
       controls.update();
-    }
-
-    function buildPathVisual() {
-      pathLine = new THREE.Line(
-        new THREE.BufferGeometry(),
-        new THREE.LineBasicMaterial({ color: 0xedaf19, transparent: true, opacity: 0.85 }));
-      pathLine.visible = false;
-      pathLine.frustumCulled = false;
-      scene.add(pathLine);
-
-      pathMarker = new THREE.Mesh(
-        new THREE.SphereGeometry(0.006, 16, 12),
-        new THREE.MeshBasicMaterial({ color: 0xd97706 }));
-      pathMarker.visible = false;
-      scene.add(pathMarker);
     }
 
     function getGripperGroups() {
@@ -1321,15 +1393,22 @@
     // holds whether or not the clip is running, so a paused module stays put
     // instead of sagging back under gravity.
     function applyDemoSample() {
-      if (!task || !task.demo || !task.stateQpos?.[sampleIndex]) return false;
-      const state = task.stateQpos[sampleIndex];
-      for (const adr of demoStateQposAddrs) {
-        if (adr < state.length) {
-          mjData.qpos[adr] = state[adr];
-          mjData.qvel[adr] = 0;
+      if (!task || !task.demo || !(task.parts || task.stateQpos)?.[sampleIndex]) return false;
+      if (task.parts) {
+        // free parts carry a full pose, so the clip lists its values joint by joint
+        const state = task.parts[sampleIndex];
+        for (let k = 0; k < partQposAddrs.length; k++) mjData.qpos[partQposAddrs[k]] = state[k];
+        mjData.qvel.fill(0);
+      } else {
+        const state = task.stateQpos[sampleIndex];
+        for (const adr of demoStateQposAddrs) {
+          if (adr < state.length) {
+            mjData.qpos[adr] = state[adr];
+            mjData.qvel[adr] = 0;
+          }
         }
       }
-      if (!playing) return true;
+      if (!playing && PLACE_EDIT) return true;
 
       const target = task.qpos[sampleIndex];
       for (let i = 0; i < robot.arm; i++) {
@@ -1364,7 +1443,7 @@
           }
         }
       }
-      if (task && task.demo && playing && task.stateQpos?.[sampleIndex]) {
+      if (task && task.demo && playing && (task.parts || task.stateQpos)?.[sampleIndex]) {
 
         applyDemoSample();
       }
@@ -1470,6 +1549,16 @@
           demoStateQposAddrs.push(mjModel.jnt_qposadr[jid]);
         }
       }
+      partQposAddrs = (task.joints || []).flatMap((name) => {
+        const jid = jointNames.indexOf(name);
+        return Array.from({ length: mjModel.jnt_type[jid] === 0 ? 7 : 1 }, (_, k) => mjModel.jnt_qposadr[jid] + k);
+      });
+      // a robot on wheels parks somewhere else for each task
+      if (task.base) {
+        const b = bodyNames.indexOf('base');
+        for (let i = 0; i < 3; i++) mjModel.body_pos[3 * b + i] = task.base[i];
+        for (let i = 0; i < 4; i++) mjModel.body_quat[4 * b + i] = task.base[3 + i];
+      }
       previewItem = null;
       clearModulePreview();
       const catItem = TASK_CATALOGUE.find((t) => t.traj === key);
@@ -1480,28 +1569,11 @@
       setModuleVisibility(modulePrefix());
       setDemoCollisions(!!task.demo);
       refreshViewPanel();
-      drawPath();
+      document.getElementById('live-label').textContent = task.demo ? 'Replay' : 'Live physics';
       if (dolly) frameTask();
       updateReadout();
       setPlaying(play);
       hintEl.style.opacity = '0';
-    }
-
-    function drawPath() {
-      if (!task) {
-        pathLine.visible = false;
-        pathMarker.visible = false;
-        return;
-      }
-      pathLine.geometry.dispose();
-      pathLine.geometry = new THREE.BufferGeometry().setFromPoints(task.tcp.map(toThree));
-      pathLine.visible = true;
-      pathMarker.visible = true;
-    }
-
-    function setTrajectoryPending(pending) {
-      if (pathLine) pathLine.visible = !pending && !!task;
-      if (pathMarker) pathMarker.visible = !pending && !!task;
     }
 
     function replaceTrajectory(name, replacement) {
@@ -1513,7 +1585,10 @@
       }
     }
 
+    let orbited = false;          // the visitor has turned or zoomed the view since it was last framed
+
     function frameTask() {
+      orbited = false;
       if (!task) {
         lookAt(homeView.target, homeView.position);
         return;
@@ -1521,8 +1596,12 @@
       // A view saved for this task in the editor beats the computed framing.
       const saved = taskView();
       if (saved) {
-        lookAt(new THREE.Vector3(...saved.target),
-               new THREE.Vector3(...saved.position));
+        // `side` is how far the scene reaches sideways: on a narrow screen, step back until it fits
+        const target = new THREE.Vector3(...saved.target), eye = new THREE.Vector3(...saved.position).sub(target);
+        const room = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect * 0.95;
+        // and leave more air around it the narrower the screen, so that the arm and the board read as a whole
+        const air = 1 + 0.42 * THREE.MathUtils.clamp((1.78 - camera.aspect) / 0.25, 0, 1);
+        lookAt(target, eye.multiplyScalar(Math.max(1, (saved.side || 0) / room) * air).add(target));
         return;
       }
       const prefix = modulePrefix();
@@ -1930,7 +2009,6 @@
       setPlaying(false);
       task = null;
       previewItem = item;
-      drawPath();
       const select = document.getElementById('task-select');
       if (select) select.value = item.key;
       resetScene();
@@ -1962,6 +2040,12 @@
           + `<br><b>${seconds}s</b> path · no attachment or physics check`;
         return;
       }
+      if (task.measure) {
+        const seconds = (task.qpos.length / task.rate).toFixed(1);
+        readoutEl.innerHTML =
+          `<b>${task.measure.values[sampleIndex]}${task.measure.unit}</b> · <b>${seconds}s</b> clip`;
+        return;
+      }
       const jid = mujoco.mj_name2id(mjModel, MJ_OBJ_JOINT, task.watch);
       const value = mjData.qpos[mjModel.jnt_qposadr[jid]];
       const slide = mjModel.jnt_type[jid] === MJ_JNT_SLIDE;
@@ -1974,7 +2058,7 @@
       // show; say so rather than let it read as a solved task.
       const short = task.ok === false ? ' · falls short of the goal' : '';
       readoutEl.innerHTML =
-        `${task.caption}<br>joint <b>${shown}</b> · <b>${seconds}s</b> path${short}`;
+        `joint <b>${shown}</b> · <b>${seconds}s</b> path${short}`;
     }
 
     function buildTaskList() {
@@ -1983,7 +2067,6 @@
       task = null;
       previewItem = null;
       clearModulePreview();
-      drawPath();
       // A platform with nothing published would otherwise render as thirteen
       // "— soon" rows, which says less than one honest line. Outside edit mode,
       // where the whole list is needed to author against, say it once.
@@ -2036,7 +2119,7 @@
         // only for the ones deliberately held back.
         const isSoon = !!entry.soon;
         const btn = document.createElement('button');
-        btn.innerHTML = `${entry.label}<small>${isSoon ? 'coming soon' : entry.note}</small>`;
+        btn.innerHTML = `${entry.label}${isSoon ? '<small>coming soon</small>' : ''}`;
         btn.dataset.robot = entry.name;
         btn.disabled = isSoon;
         if (!isSoon || PLACE_EDIT) {
@@ -2070,10 +2153,156 @@
       syncControls();
     }
 
+    const clockText = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+
+    // Move the clip to one sample.  A replay is posed from its own numbers; a
+    // live clip restarts from the full state recorded there, so letting it run
+    // on carries the same grasp.
+    function seekTo(index) {
+      if (!task) return;
+      sampleIndex = Math.max(0, Math.min(Math.round(index), task.qpos.length - 1));
+      subStep = 0;
+      devPose = null;
+      devObjectPose = null;
+      if (applyDemoSample()) mujoco.mj_forward(mjModel, mjData);
+      else teleportSample();
+      updateReadout();
+      syncControls();
+    }
+
+    // ---- joint torque -------------------------------------------------------
+    const JOINTS = {
+      spot: ['Shoulder yaw', 'Shoulder pitch', 'Elbow pitch', 'Forearm roll', 'Wrist pitch', 'Wrist roll'],
+      so101: ['Shoulder pan', 'Shoulder lift', 'Elbow flex', 'Wrist flex', 'Wrist roll'],
+      anymal: ['Shoulder rotation', 'Shoulder flexion', 'Elbow flexion', 'Forearm rotation', 'Wrist flexion', 'Wrist rotation'],
+      fr3: ['Joint 1', 'Joint 2', 'Joint 3', 'Joint 4', 'Joint 5', 'Joint 6', 'Joint 7'],
+      yubi: ['Force forward', 'Force sideways', 'Force up', 'Torque, tilt', 'Torque, lean', 'Torque, turn'],
+      alterego: ['Shoulder', 'Upper arm', 'Elbow', 'Forearm', 'Wrist roll', 'Wrist flexion'],
+      softhand: ['Force forward', 'Force sideways', 'Force up', 'Torque, turn', 'Torque, tilt', 'Torque, lean'],
+      ur20: ['Base', 'Shoulder', 'Elbow', 'Wrist 1', 'Wrist 2', 'Wrist 3'],
+      macao: ['Force forward', 'Force sideways', 'Force up', 'Torque, turn', 'Torque, tilt', 'Torque, lean'],
+    };
+    const HELD = ['yubi', 'softhand', 'macao'];      // no arm of their own
+    // a hand without an arm: its six values are the push and twist that hold the hand
+    const isForce = (j) => HELD.includes(robot.name) && j < 3;
+    const TORQUE_NOTE = {
+      hand: 'What it takes to hold and move the hand in the simulation, its weight and every touch included.',
+      simulation: 'Torque each motor supplied in the simulation, holding the arm’s weight and touching the board included.',
+      motion: 'Torque each motor needs for the arm’s own motion and weight. Contact with the board is not included.',
+    };
+    const effortEl = document.getElementById('effort');
+    const effortToggle = document.getElementById('effort-toggle');
+    const effortGrid = document.getElementById('effort-grid');
+    const effortTime = document.getElementById('effort-time');
+    let effortOpen = false;
+    let effortFor = null;      // the clip the plots were built from
+    let effortPlots = [];
+    let effortHover = null;    // share of the clip under the pointer
+
+    function buildEffort() {
+      effortFor = task;
+      effortPlots = [];
+      effortGrid.replaceChildren();
+      const torque = task.torque, joints = torque[0].length, last = torque.length - 1;
+      const cols = { 5: 5, 6: 3, 7: 4 }[joints] || 3;
+      effortGrid.style.setProperty('--cols', cols);
+      let strongest = 0;
+      for (let j = 0; j < joints; j++) {
+        strongest = 0;
+        for (const row of torque) row.forEach((t, i) => { if (isForce(i) === isForce(j)) strongest = Math.max(strongest, Math.abs(t)); });
+        let low = 0, high = 0, peak = 0;
+        const peaks = torque.map((row) => {
+          low = Math.min(low, row[j]); high = Math.max(high, row[j]);
+          return (peak = Math.max(peak, Math.abs(row[j])));
+        });
+        // an idle joint stays a flat line instead of having its noise blown up
+        const span = Math.max(high - low, strongest * 0.12), pad = (span - (high - low)) / 2;
+        const top = high + pad, y = (t) => 4 + 92 * (top - t) / span;
+        // long clips have more samples than pixels: keep the extremes of each step
+        const bins = Math.min(420, last), points = [];
+        for (let b = 0; b < bins; b++) {
+          const from = Math.floor(b * last / bins), to = Math.max(from + 1, Math.floor((b + 1) * last / bins));
+          let lo = from, hi = from;
+          for (let i = from; i < to; i++) { if (torque[i][j] < torque[lo][j]) lo = i; if (torque[i][j] > torque[hi][j]) hi = i; }
+          for (const i of lo === hi ? [lo] : [Math.min(lo, hi), Math.max(lo, hi)]) points.push(`${(1000 * i / last).toFixed(1)} ${y(torque[i][j]).toFixed(2)}`);
+        }
+        points.push(`1000 ${y(torque[last][j]).toFixed(2)}`);
+        const line = `M${points.join('L')}`, zero = y(0).toFixed(2);
+        const el = document.createElement('div');
+        el.className = 'ef';
+        el.innerHTML = `<div class="ef-head"><span class="ef-name"></span><span class="ef-value"><b></b><small>${isForce(j) ? 'N' : 'N·m'}</small></span></div>
+          <div class="ef-plot"><i class="ef-zero" style="top:${zero}%"></i>
+            <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="ef-area" d="${line}L1000 ${zero}L0 ${zero}Z"/><path class="ef-line" d="${line}"/></svg>
+            <i class="ef-hair"></i><i class="ef-dot"></i></div>
+          <div class="ef-peak"></div>`;
+        el.querySelector('.ef-name').textContent = (JOINTS[robot.name] || [])[j] || `Joint ${j + 1}`;
+        effortGrid.append(el);
+        effortPlots.push({ j, y, peaks, value: el.querySelector('.ef-value b'), dot: el.querySelector('.ef-dot'), peak: el.querySelector('.ef-peak') });
+      }
+      const note = document.createElement('p');
+      note.id = 'effort-note';
+      note.textContent = TORQUE_NOTE[HELD.includes(robot.name) ? 'hand' : task.torqueFrom] || '';
+      note.style.gridColumn = joints % cols ? `span ${cols - joints % cols}` : '1 / -1';
+      effortGrid.append(note);
+    }
+
+    function drawEffort() {
+      const has = !!task?.torque;
+      effortEl.hidden = !has;
+      document.getElementById('effort-title').textContent = HELD.includes(robot?.name) ? 'Force on the hand' : 'Joint torque';
+      if (!has || !effortOpen) return;
+      if (effortFor !== task) { effortHover = null; buildEffort(); }
+      const last = task.torque.length - 1, share = sampleIndex / last;
+      // only what has already happened can be read off
+      const reading = effortHover !== null && effortHover <= share;
+      const at = reading ? Math.round(effortHover * last) : sampleIndex;
+      effortGrid.style.setProperty('--p', `${(100 * share).toFixed(3)}%`);
+      effortGrid.classList.toggle('reading', reading);
+      if (reading) effortGrid.style.setProperty('--x', `${(100 * at / last).toFixed(3)}%`);
+      effortTime.textContent = reading ? `at ${(at / (task.rate || 50)).toFixed(1)} s` : '';
+      for (const p of effortPlots) {
+        const digits = robot.name === 'so101' || (HELD.includes(robot.name) && !isForce(p.j)) ? 2 : 1;
+        const t = task.torque[at][p.j];
+        p.value.textContent = t.toFixed(digits).replace(/^-(0\.?0*)$/, '$1').replace('-', '−');
+        p.dot.style.top = `${p.y(task.torque[sampleIndex][p.j])}%`;
+        p.peak.textContent = `peak so far ${p.peaks[sampleIndex].toFixed(digits)}`;
+      }
+    }
+
+    const effortShare = (e) => {
+      const plot = e.target.closest?.('.ef-plot');
+      if (!plot) return null;
+      const box = plot.getBoundingClientRect();
+      return Math.max(0, Math.min(1, (e.clientX - box.left) / box.width));
+    };
+    effortGrid.addEventListener('pointermove', (e) => { effortHover = effortShare(e); drawEffort(); });
+    effortGrid.addEventListener('pointerleave', () => { effortHover = null; drawEffort(); });
+    effortToggle.addEventListener('click', () => {
+      effortOpen = !effortOpen;
+      effortToggle.setAttribute('aria-expanded', String(effortOpen));
+      effortGrid.hidden = !effortOpen;
+      effortHover = null;
+      effortTime.textContent = '';
+      drawEffort();
+    });
+    // The page around the player makes room, so opening this never squeezes the scene.
+    new ResizeObserver(() => {
+      const extra = effortEl.hidden ? 0 : effortEl.offsetHeight + 8;
+      window.parent.postMessage({ type: 'hiveboard-sim-extra', height: extra }, '*');
+    }).observe(effortEl);
+
     function syncControls() {
+      drawEffort();
       playEl.disabled = !task;
+      seekEl.disabled = !task;
       const total = task ? task.qpos.length - 1 : 1;
-      progressEl.style.width = task ? `${(100 * sampleIndex / total).toFixed(1)}%` : '0%';
+      const rate = task?.rate || 50;
+      seekEl.max = total;
+      seekEl.value = task ? sampleIndex : 0;
+      seekEl.style.setProperty('--done', task ? `${(100 * sampleIndex / total).toFixed(2)}%` : '0%');
+      const now = clockText(task ? sampleIndex / rate : 0), end = clockText(task ? total / rate : 0);
+      seekEl.setAttribute('aria-valuetext', `${now} of ${end}`);
+      clockEl.innerHTML = `<b>${now}</b> / ${end}`;
     }
 
     function advance() {
@@ -2111,7 +2340,10 @@
 
       const dt = Math.min(time - lastTime, 50);
       lastTime = time;
-      const steps = Math.min(Math.floor(dt / (mjModel.opt.timestep * 1000)), 30);
+      // Pause freezes everything where it is, hand and part together, whether
+      // the clip is a replay or live physics.
+      const frozen = task && !playing && !PLACE_EDIT;
+      const steps = frozen ? 0 : Math.min(Math.floor(dt / (mjModel.opt.timestep * 1000)), 30);
 
       for (let i = 0; i < steps; i++) {
         mujoco.mj_step1(mjModel, mjData);
@@ -2123,9 +2355,6 @@
       if (applyDemoSample()) mujoco.mj_forward(mjModel, mjData);
 
       syncBodies();
-      if (task) {
-        pathMarker.position.copy(toThree(task.tcp[sampleIndex]));
-      }
       if (++uiSkip >= 6) { uiSkip = 0; updateReadout(); syncControls(); }
       previewDemoStep(time);
       controls.update();
@@ -2138,8 +2367,10 @@
       const h = stageEl.clientHeight;
       if (!w || !h) return;
       renderer.setSize(w, h);
+      const before = camera.aspect;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      if (task && !orbited && Math.abs(camera.aspect - before) > 0.01) frameTask();     // unless the visitor has moved the camera
     }
 
     playEl.addEventListener('click', () => {
@@ -2147,6 +2378,27 @@
       if (!playing && sampleIndex >= task.qpos.length - 1) resetScene();
       setPlaying(!playing);
       hintEl.style.opacity = '0';
+    });
+
+    // Dragging holds the clip under the pointer; letting go carries on if it was running.
+    let resumeAfterSeek = false;
+    seekEl.addEventListener('pointerdown', () => {
+      resumeAfterSeek = playing;
+      setPlaying(false);
+      hintEl.style.opacity = '0';
+    });
+    seekEl.addEventListener('input', () => seekTo(+seekEl.value));
+    const endSeek = () => {
+      if (resumeAfterSeek && sampleIndex < task.qpos.length - 1) setPlaying(true);
+      resumeAfterSeek = false;
+    };
+    seekEl.addEventListener('pointerup', endSeek);
+    seekEl.addEventListener('pointercancel', endSeek);
+    seekEl.addEventListener('keydown', (e) => {
+      const by = { ArrowLeft: -0.5, ArrowDown: -0.5, ArrowRight: 0.5, ArrowUp: 0.5, PageDown: -5, PageUp: 5 }[e.key];
+      if (!by || !task) return;
+      e.preventDefault();
+      seekTo(sampleIndex + by * task.rate);
     });
 
     document.getElementById('reset').addEventListener('click', () => {
@@ -2199,7 +2451,7 @@
         if (new URLSearchParams(location.search).has('edit')) {
           import('./edit.js').then((editor) => editor.attach({
             THREE, scene, camera, renderer, controls, toThree,
-            resetScene, drawPath, setPlaying, setTrajectoryPending, replaceTrajectory,
+            resetScene, setPlaying, replaceTrajectory,
             getGripperGroups, createGripperPreview, hideGripperPreview, captureGripperPreviewPose,
             applyGripperPreviewPose,
             setSample(i,afterSolve = false) {
@@ -2253,7 +2505,6 @@
               demoStateQposAddrs = [];
               setDemoCollisions(true);
               resetScene();
-              drawPath();
               updateReadout();
             },
             get robot() { return robot; },

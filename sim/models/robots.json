@@ -1,8 +1,7 @@
 [
  {
   "name": "spot",
-  "label": "Spot + Spot Arm",
-  "note": "Platform A",
+  "label": "Spot",
   "scene": "spot.xml",
   "traj": "spot.traj.json",
   "arm": 6,
@@ -14,11 +13,11 @@
   },
   "home": [
    0.0,
-   -1.9,
-   2.0,
+   -1.89979,
+   2.00001,
    0.0,
-   -0.6,
-   0.0
+   0.59928,
+   -0.00091
   ],
   "gripIndex": 6,
   "spinIndex": -1,
@@ -43,14 +42,22 @@
   ],
   "tasks": [
    "valve",
+   "high-valve",
+   "small-valve",
+   "breaker",
    "lamp",
-   "breaker"
+   "thread-m8",
+   "thread-m30",
+   "peg-insertion",
+   "button-cover",
+   "key-lock",
+   "drawer",
+   "shock-absorber"
   ]
  },
  {
   "name": "so101",
   "label": "LeRobot SO-101",
-  "note": "Platform B",
   "scene": "so101.xml",
   "traj": "so101.traj.json",
   "arm": 5,
@@ -62,25 +69,25 @@
   },
   "home": [
    0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
+   -1.2,
+   1.0,
+   1.4,
+   -0.0
   ],
   "gripIndex": 5,
-  "spinIndex": 6,
+  "spinIndex": -1,
   "board": [
-   0.29,
+   0.205,
    0.0,
-   0.01
+   0.03
   ],
   "view": {
    "centre": [
-    0.2197,
-    0.0003,
-    0.1676
+    0.15,
+    0.0,
+    0.17
    ],
-   "span": 0.6596
+   "span": 0.62
   },
   "framing": "over",
   "boardNormal": [
@@ -90,13 +97,22 @@
   ],
   "tasks": [
    "valve",
-   "breaker"
+   "high-valve",
+   "small-valve",
+   "breaker",
+   "lamp",
+   "thread-m8",
+   "thread-m30",
+   "peg-insertion",
+   "button-cover",
+   "key-lock",
+   "drawer",
+   "shock-absorber"
   ]
  },
  {
   "name": "anymal",
-  "label": "ANYmal-D + DynaArm + 2F-140",
-  "note": "Platform C",
+  "label": "ANYmal",
   "scene": "anymal.xml",
   "traj": "anymal.traj.json",
   "arm": 6,
@@ -107,19 +123,19 @@
    "fist": 0.7
   },
   "home": [
-   0.0,
-   -0.7,
-   1.4,
-   0.0,
-   0.0,
-   0.0
+   -0.0,
+   -0.38082,
+   2.00106,
+   -0.0,
+   0.45032,
+   -0.0
   ],
   "gripIndex": 6,
   "spinIndex": -1,
   "board": [
-   0.82,
+   0.92,
    0.0,
-   0.9
+   0.95
   ],
   "view": {
    "centre": [
@@ -137,19 +153,22 @@
   ],
   "tasks": [
    "valve",
-   "lamp",
-   "breaker",
    "high-valve",
    "small-valve",
-   "thread-m30",
+   "breaker",
+   "lamp",
    "thread-m8",
-   "key-lock"
+   "thread-m30",
+   "peg-insertion",
+   "button-cover",
+   "key-lock",
+   "drawer",
+   "shock-absorber"
   ]
  },
  {
   "name": "fr3",
   "label": "Franka FR3",
-  "note": "Platform E",
   "scene": "fr3.xml",
   "traj": "fr3.traj.json",
   "arm": 7,
@@ -160,28 +179,28 @@
    "fist": 0.0
   },
   "home": [
-   0.0,
-   -0.0881,
-   0.0,
-   -2.1491,
-   0.0,
-   2.0611,
-   0.79
+   -0.17533,
+   -0.12919,
+   -0.06012,
+   -2.18278,
+   0.1475,
+   2.11572,
+   0.26222
   ],
   "gripIndex": 7,
   "spinIndex": -1,
   "board": [
-   0.52,
-   0.0,
-   0.2
+   0.536,
+   -0.008,
+   0.03
   ],
   "view": {
    "centre": [
-    0.2731,
-    0.0003,
-    0.3752
+    0.34,
+    0.0,
+    0.3
    ],
-   "span": 1.1666
+   "span": 1.05
   },
   "framing": "over",
   "boardNormal": [
@@ -191,14 +210,297 @@
   ],
   "tasks": [
    "valve",
-   "lamp",
-   "breaker",
    "high-valve",
    "small-valve",
-   "thread-m30",
+   "breaker",
+   "lamp",
    "thread-m8",
+   "thread-m30",
    "peg-insertion",
-   "key-lock"
+   "button-cover",
+   "key-lock",
+   "drawer",
+   "shock-absorber"
+  ]
+ },
+ {
+  "name": "yubi",
+  "label": "YUBI",
+  "scene": "yubi.xml",
+  "traj": "yubi.traj.json",
+  "arm": 6,
+  "grip": {
+   "actuator": "finger_r",
+   "open": 0.3,
+   "grasp": -0.1,
+   "fist": -0.12
+  },
+  "home": [
+   0.24007,
+   9e-05,
+   0.29993,
+   0.0,
+   -0.0,
+   0.00226
+  ],
+  "gripIndex": 6,
+  "spinIndex": -1,
+  "board": [
+   0.3,
+   0.0,
+   0.03
+  ],
+  "view": {
+   "centre": [
+    0.3,
+    0.0,
+    0.17
+   ],
+   "span": 0.62
+  },
+  "framing": "over",
+  "boardNormal": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "tasks": [
+   "valve",
+   "high-valve",
+   "small-valve",
+   "breaker",
+   "lamp",
+   "thread-m8",
+   "thread-m30",
+   "peg-insertion",
+   "button-cover",
+   "key-lock",
+   "drawer",
+   "shock-absorber"
+  ]
+ },
+ {
+  "name": "softhand",
+  "label": "SoftHand Pro",
+  "scene": "softhand.xml",
+  "traj": "softhand.traj.json",
+  "arm": 6,
+  "grip": {
+   "actuator": "tendon",
+   "open": 0.0,
+   "grasp": 3.0,
+   "fist": 5.0
+  },
+  "home": [
+   0.20015,
+   0.00018,
+   0.3299,
+   0.00231,
+   -1e-05,
+   0.00012
+  ],
+  "gripIndex": 6,
+  "spinIndex": -1,
+  "board": [
+   0.3,
+   0.0,
+   0.03
+  ],
+  "view": {
+   "centre": [
+    0.3,
+    0.0,
+    0.17
+   ],
+   "span": 0.62
+  },
+  "framing": "over",
+  "boardNormal": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "tasks": [
+   "valve",
+   "high-valve",
+   "small-valve",
+   "breaker",
+   "lamp",
+   "thread-m8",
+   "thread-m30",
+   "peg-insertion",
+   "button-cover",
+   "key-lock",
+   "drawer",
+   "shock-absorber"
+  ]
+ },
+ {
+  "name": "alterego",
+  "label": "Alter-Ego",
+  "scene": "alterego.xml",
+  "traj": "alterego.traj.json",
+  "arm": 6,
+  "grip": {
+   "actuator": "tendon",
+   "open": 0.0,
+   "grasp": 3.0,
+   "fist": 5.0
+  },
+  "home": [
+   0.89921,
+   -0.49966,
+   -0.00027,
+   1.19945,
+   -4e-05,
+   9e-05
+  ],
+  "gripIndex": 6,
+  "spinIndex": -1,
+  "board": [
+   0.3,
+   0.0,
+   0.7
+  ],
+  "view": {
+   "centre": [
+    0.3,
+    0.0,
+    0.85
+   ],
+   "span": 0.9
+  },
+  "framing": "over",
+  "boardNormal": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "tasks": [
+   "valve",
+   "high-valve",
+   "small-valve",
+   "breaker",
+   "lamp",
+   "thread-m8",
+   "thread-m30",
+   "peg-insertion",
+   "button-cover",
+   "key-lock",
+   "drawer",
+   "shock-absorber"
+  ]
+ },
+ {
+  "name": "macao",
+  "label": "Macao hand",
+  "scene": "macao.xml",
+  "traj": "macao.traj.json",
+  "arm": 6,
+  "grip": {
+   "actuator": "index_tendon",
+   "open": 0.0,
+   "grasp": 2.4,
+   "fist": 4.2
+  },
+  "home": [
+   0.2,
+   -0.0,
+   0.35,
+   0.0,
+   -0.0,
+   0.0
+  ],
+  "gripIndex": 6,
+  "spinIndex": -1,
+  "board": [
+   0.3,
+   0.0,
+   0.03
+  ],
+  "view": {
+   "centre": [
+    0.3,
+    0.0,
+    0.17
+   ],
+   "span": 0.62
+  },
+  "framing": "over",
+  "boardNormal": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "tasks": [
+   "valve",
+   "high-valve",
+   "small-valve",
+   "breaker",
+   "lamp",
+   "thread-m8",
+   "thread-m30",
+   "peg-insertion",
+   "button-cover",
+   "key-lock",
+   "drawer",
+   "shock-absorber"
+  ]
+ },
+ {
+  "name": "ur20",
+  "label": "UR20",
+  "scene": "ur20.xml",
+  "traj": "ur20.traj.json",
+  "arm": 6,
+  "grip": {
+   "actuator": "finger_joint",
+   "open": 0.0,
+   "grasp": 0.65,
+   "fist": 0.7
+  },
+  "home": [
+   -0.26763,
+   -1.74778,
+   1.65242,
+   -1.47555,
+   -1.5708,
+   -0.00013
+  ],
+  "gripIndex": 6,
+  "spinIndex": -1,
+  "board": [
+   0.8,
+   0.0,
+   0.76
+  ],
+  "view": {
+   "centre": [
+    0.55,
+    0.0,
+    1.0
+   ],
+   "span": 1.5
+  },
+  "framing": "over",
+  "boardNormal": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "tasks": [
+   "valve",
+   "high-valve",
+   "small-valve",
+   "breaker",
+   "lamp",
+   "thread-m8",
+   "thread-m30",
+   "peg-insertion",
+   "button-cover",
+   "key-lock",
+   "drawer",
+   "shock-absorber"
   ]
  }
 ]

@@ -346,7 +346,6 @@ export function attach(sim) {
     // if (manual) state.manualMode = true;
     // if (manual) {
     //   sim.setPlaying(false);
-    //   sim.setTrajectoryPending(true);
     // }
     status('solving…');
     try {
@@ -376,9 +375,7 @@ export function attach(sim) {
         const previousKeys = state.keys;
         state.keys = preserveLocalKeyState(previousKeys, result.keys || []);
         if (result.traj) {
-          sim.setTrajectoryPending(false);
           sim.resetScene();
-          sim.drawPath();
           const selected = state.keys.find((k) => String(k.index) === String(state.selected));
           if (state.holdAfterSolve && selected && selected.sample !== undefined) {
             sim.setPlaying(false);
@@ -394,7 +391,6 @@ export function attach(sim) {
       if (err.name === 'AbortError') return;
       if (mySeq === solveSeq) {
         status(err.message, false);
-        if (manual) sim.setTrajectoryPending(false);
       }
     } finally {
       if (mySeq === solveSeq) {
@@ -428,9 +424,7 @@ export function attach(sim) {
       // if (state.module === 'lamp' && state.keys.length) state.manualMode = true;
       if (result.trajectory && state.module === 'lamp') {
         sim.replaceTrajectory('lamp', result.trajectory);
-        sim.setTrajectoryPending(false);
         sim.resetScene();
-        sim.drawPath();
       }
       const missed = result.report.filter((r) => !r.ok).map((r) => r.module);
       status(missed.length
