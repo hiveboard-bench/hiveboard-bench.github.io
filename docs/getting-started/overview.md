@@ -27,7 +27,7 @@ The physical validation covers nine platforms: six teleoperated robots, two pros
 
 ### Simulation models
 
-The repository includes articulated assets with visual and collision meshes, joint limits, and nominal physical properties. These assets support inspection and integration in common robotics simulators; a separate repository contains the Isaac Lab implementation.
+The repository includes articulated assets with visual and collision meshes, joint limits, and nominal physical properties. These assets support inspection and integration in common robotics simulators; separate repositories contain the Isaac Lab and [ManiSkill](https://github.com/hiveboard-bench/maniskill-hiveboard) implementations.
 
 ## Task categories {#task-families}
 

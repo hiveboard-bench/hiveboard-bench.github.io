@@ -42,7 +42,7 @@ Confirm that the cover opens freely and that the button returns after it is pres
 
 ### Drawer
 
-Check the full pull-and-push travel. The drawer must not disengage unintentionally from its base during normal use.
+Check by hand that the drawer slides fully into its housing and can be removed completely. It starts each trial outside the housing.
 
 ### Lock and key
 

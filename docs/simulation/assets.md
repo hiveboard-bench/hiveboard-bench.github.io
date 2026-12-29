@@ -41,6 +41,7 @@ Threaded motion is represented by coupled rotational and translational joints wh
 | Load or visualize a mechanism in an existing stack | URDF or USD assets in the main repository |
 | Inspect kinematics or create a custom environment | Articulated asset plus your simulator's loader |
 | Run HiveBoard tasks with Isaac Lab and Newton | [Isaac Lab installation and task reference](/simulation/isaac-lab) |
+| Run all 13 conditions with the Franka FR3 in ManiSkill | [`maniskill-hiveboard`](https://github.com/hiveboard-bench/maniskill-hiveboard) repository |
 | Edit commands, record episodes, or find learning workflows | [Simulation workflows](/simulation/workflows) |
 | Compare simulation with the printed board | Record model commit and locally identified physical parameters |
 

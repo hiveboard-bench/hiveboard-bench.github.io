@@ -18,7 +18,7 @@ The physical validation covers nine platforms: six teleoperated robots, two pros
 - [Data collection with DataHive](/guides/datahive)
 - [Simulation assets](/simulation/assets)
 
-The printable parts, CAD models, articulated assets, protocol, and trial templates are maintained in the [HiveBoard repository](https://github.com/hiveboard-bench/HiveBoard). The Isaac Lab environments are maintained in a [separate repository](https://github.com/hiveboard-bench/isaaclab-hiveboard).
+The printable parts, CAD models, articulated assets, protocol, and trial templates are maintained in the [HiveBoard repository](https://github.com/hiveboard-bench/HiveBoard). The [Isaac Lab](https://github.com/hiveboard-bench/isaaclab-hiveboard) and [ManiSkill](https://github.com/hiveboard-bench/maniskill-hiveboard) environments are maintained in separate repositories.
 
 ## Open calls for contributions
 
