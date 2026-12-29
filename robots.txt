@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://hiveboard-bench.github.io/sitemap.xml
+Sitemap: https://hiveboard-bench.github.io/hivedocs/sitemap.xml

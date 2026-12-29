@@ -4,21 +4,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HiveBoard</title>
-  <meta name="description" content="An open, modular, 3D-printed benchmark of industrial mechanisms for robotic and prosthetic manipulation." />
+  <title>HiveBoard | Open 3D-Printed Benchmark for Robotic and Prosthetic Manipulation</title>
+  <meta name="description" content="HiveBoard is an open, modular, fully 3D-printed benchmark of 12 industrial mechanisms for robotic and prosthetic manipulation, with URDF/USD simulation assets and policy-learning datasets." />
   <link rel="canonical" href="https://hiveboard-bench.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="HiveBoard" />
-  <meta property="og:title" content="HiveBoard" />
-  <meta property="og:description" content="An open, modular, 3D-printed benchmark of industrial mechanisms for robotic and prosthetic manipulation." />
+  <meta property="og:title" content="HiveBoard | Open 3D-Printed Benchmark for Robotic and Prosthetic Manipulation" />
+  <meta property="og:description" content="An open, modular, 3D-printed benchmark of 12 industrial mechanisms for robotic and prosthetic manipulation, with real-robot datasets and simulation environments in ManiSkill and Isaac Lab." />
   <meta property="og:url" content="https://hiveboard-bench.github.io/" />
   <meta property="og:image" content="https://hiveboard-bench.github.io/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="HiveBoard: hexagonal modular benchmark board" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="HiveBoard" />
-  <meta name="twitter:description" content="An open, modular, 3D-printed benchmark of industrial mechanisms for robotic and prosthetic manipulation." />
+  <meta name="twitter:title" content="HiveBoard | Open 3D-Printed Benchmark for Robotic and Prosthetic Manipulation" />
+  <meta name="twitter:description" content="An open, modular, 3D-printed benchmark of 12 industrial mechanisms for robotic and prosthetic manipulation." />
   <meta name="twitter:image" content="https://hiveboard-bench.github.io/assets/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=e082e175">
   <link rel="icon" type="image/x-icon" href="./favicon.ico?v=b15f1574" sizes="any">
@@ -101,8 +101,69 @@
     }
 
 </style>
-  <script type="module" crossorigin src="./assets/index-BmuyXuPH.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-nCQKjko3.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "HiveBoard",
+        "alternateName": "HiveBoard Benchmark",
+        "url": "https://hiveboard-bench.github.io/"
+      },
+      {
+        "@type": "Dataset",
+        "name": "HiveBoard: Open 3D-Printed Benchmark and Datasets for Robotic and Prosthetic Manipulation",
+        "description": "Cross-laboratory benchmark of robotic and prosthetic manipulation with 12 3D-printed industrial mechanisms evaluated in 13 conditions. It includes 585 evaluation trials on nine platforms, 650 human reference trials, 1,010 real-robot learning episodes (11 h), and 1,950 simulated episodes (26 h). URDF and USD models are available, with environments in ManiSkill and Isaac Lab.",
+        "url": "https://hiveboard-bench.github.io/",
+        "sameAs": [
+          "https://github.com/hiveboard-bench/HiveBoard",
+          "https://huggingface.co/HiveBoard"
+        ],
+        "keywords": [
+          "robotics benchmark",
+          "robotic manipulation",
+          "prosthetic manipulation",
+          "3D-printed benchmark",
+          "industrial mechanisms",
+          "Isaac Lab",
+          "ManiSkill",
+          "imitation learning dataset"
+        ],
+        "creator": [
+          { "@type": "Person", "name": "Ricardo V. Godoy" },
+          { "@type": "Person", "name": "Enzo F. de Souza" },
+          { "@type": "Person", "name": "Matheus P. Angarola" },
+          { "@type": "Person", "name": "Juliano Negri" },
+          { "@type": "Person", "name": "João H. Aléssio" },
+          { "@type": "Person", "name": "Victor van Halst" },
+          { "@type": "Person", "name": "Giuseppe Milazzo" },
+          { "@type": "Person", "name": "Gianluca Capezzuto" },
+          { "@type": "Person", "name": "Felipe Tommaselli" },
+          { "@type": "Person", "name": "Francisco Affonso" },
+          { "@type": "Person", "name": "João A. Marsicano" },
+          { "@type": "Person", "name": "Rudy De-Xin de Lange" },
+          { "@type": "Person", "name": "Aravind Elanjimattathil Vijayan" },
+          { "@type": "Person", "name": "Amy M. Ramírez Sánchez" },
+          { "@type": "Person", "name": "Shifei Duan" },
+          { "@type": "Person", "name": "Rafael R. Baptista" },
+          { "@type": "Person", "name": "Girish Chowdhary" },
+          { "@type": "Person", "name": "Ranulfo Bezerra" },
+          { "@type": "Person", "name": "Gustavo J. G. Lahr" },
+          { "@type": "Person", "name": "Lucas Ferrari Gerez" },
+          { "@type": "Person", "name": "Antonio Bicchi" },
+          { "@type": "Person", "name": "Marcelo Becker" }
+        ],
+        "maintainer": {
+          "@type": "Organization",
+          "name": "Mobile Robotics Group, University of São Paulo"
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="module" crossorigin src="./assets/index-LqEHNMR6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CrQyamQt.css">
 </head>
 
 <body>
@@ -122,43 +183,43 @@
     <section class="showcase" id="Showcase" aria-label="HiveBoard tasks performed by different robots">
       <div class="showcase-grid">
         <figure class="showcase-tile is-big">
-          <video muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback
+          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
             poster="./assets/showcase/spot-big-valve.webp" src="./assets/showcase/spot-big-valve.mp4" aria-label="Spot opening the large gate valve"></video>
         </figure>
         <figure class="showcase-tile">
-          <video muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback
+          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
             poster="./assets/showcase/so101-button.webp" src="./assets/showcase/so101-button.mp4" aria-label="SO-101 pressing the button"></video>
         </figure>
         <figure class="showcase-tile">
-          <video muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback
+          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
             poster="./assets/showcase/anymal-key.webp" src="./assets/showcase/anymal-key.mp4" aria-label="ANYmal turning the key lock"></video>
         </figure>
         <figure class="showcase-tile">
-          <video muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback
+          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
             poster="./assets/showcase/fr3-ball-valve.webp" src="./assets/showcase/fr3-ball-valve.mp4" aria-label="Franka FR3 turning the ball valve"></video>
         </figure>
         <figure class="showcase-tile">
-          <video muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback
+          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
             poster="./assets/showcase/ur20-ball-valve-ring.webp" src="./assets/showcase/ur20-ball-valve-ring.mp4" aria-label="UR20 turning the ring ball valve"></video>
         </figure>
         <figure class="showcase-tile">
-          <video muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback
+          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
             poster="./assets/showcase/alterego-breaker.webp" src="./assets/showcase/alterego-breaker.mp4" aria-label="Alter-Ego flipping the circuit breaker"></video>
         </figure>
         <figure class="showcase-tile">
-          <video muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback
+          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
             poster="./assets/showcase/spot-key.webp" src="./assets/showcase/spot-key.mp4" aria-label="Spot turning the key lock"></video>
         </figure>
         <figure class="showcase-tile is-big">
-          <video muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback
+          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
             poster="./assets/showcase/anymal-light-bulb.webp" src="./assets/showcase/anymal-light-bulb.mp4" aria-label="ANYmal screwing in the light bulb"></video>
         </figure>
         <figure class="showcase-tile">
-          <video muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback
+          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
             poster="./assets/showcase/so101-valve.webp" src="./assets/showcase/so101-valve.mp4" aria-label="SO-101 turning the ball valve"></video>
         </figure>
         <figure class="showcase-tile">
-          <video muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback
+          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
             poster="./assets/showcase/fr3-breaker.webp" src="./assets/showcase/fr3-breaker.mp4" aria-label="Franka FR3 flipping the circuit breaker"></video>
         </figure>
       </div>
@@ -178,7 +239,12 @@
         }, { once: true }));
         const sync = (visible) => videos.forEach((v) => {
           const shown = visible && !still.matches && v.offsetParent !== null;
-          if (shown) v.play().catch(() => {}); else v.pause();
+          if (shown) {
+            if (v.preload === 'none') v.preload = 'metadata';
+            v.play().catch(() => {});
+          } else {
+            v.pause();
+          }
         });
         let visible = false;
         new IntersectionObserver(([e]) => {
@@ -604,7 +670,7 @@
         <div class="interactive-image-container platform-board-canvas"
           style="position: relative; width: 100%; max-width: 860px; height: 600px; margin: 0 auto;">
           <img src="./assets/Hiveboard4.webp" alt="HiveBoard surrounded by the nine platforms" width="500" height="518"
-            fetchpriority="high" decoding="async"
+            loading="lazy" decoding="async"
             style="position: absolute; top: 160px; left: 50%; transform: translateX(-50%); width: 250px; height: auto; display: block;">
 
                     <div class="validation-container is-hidden-mobile"
@@ -612,7 +678,7 @@
             <picture style="display: block;">
               <source media="(min-width: 769px)" srcset="./assets/hand.webp" type="image/webp">
               <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                alt="Validation Hand" class="validation-img" width="560" height="268"
+                alt="Macao wearable anthropomorphic prosthetic hand" class="validation-img" width="560" height="268"
                 loading="lazy" decoding="async"
                 style="width: 100%; height: auto; opacity: 0.4; transition: all 0.3s ease; object-fit: contain;">
             </picture>
@@ -629,7 +695,7 @@
             <picture style="display: block;">
               <source media="(min-width: 769px)" srcset="./assets/s010.webp" type="image/webp">
               <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                alt="Validation s010" class="validation-img" width="460" height="437"
+                alt="LeRobot SO-101 fixed-base robotic arm" class="validation-img" width="460" height="437"
                 loading="lazy" decoding="async"
                 style="width: 100%; height: auto; opacity: 0.4; transition: all 0.3s ease; object-fit: contain; transform: scaleX(-1);">
             </picture>
@@ -646,7 +712,7 @@
             <picture style="display: block;">
               <source media="(min-width: 769px)" srcset="./assets/spot.webp" type="image/webp">
               <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                alt="Validation Quadruped" class="validation-img" width="600" height="386"
+                alt="Boston Dynamics Spot quadruped with Spot Arm" class="validation-img" width="600" height="386"
                 loading="lazy" decoding="async"
                 style="width: 100%; height: auto; opacity: 0.4; transition: all 0.3s ease; object-fit: contain;">
             </picture>
@@ -663,7 +729,7 @@
             <picture style="display: block;">
               <source media="(min-width: 769px)" srcset="./assets/anymal.webp" type="image/webp">
               <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                alt="Validation ANYmal" class="validation-img" width="600" height="451"
+                alt="ANYbotics ANYmal quadruped with DynaArm" class="validation-img" width="600" height="451"
                 loading="lazy" decoding="async"
                 style="width: 100%; height: auto; opacity: 0.4; transition: all 0.3s ease; object-fit: contain;">
             </picture>
@@ -939,7 +1005,7 @@
               <div class="dh-links">
                 <a class="dh-btn is-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScfDJvfcweYjv8bLDEALWOJk1q4mW3xOeB52aUey1VWWp_pxQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Register lab</a>
                 <a class="dh-btn" href="https://huggingface.co/HiveBoard" target="_blank" rel="noopener noreferrer">Datasets</a>
-                <a class="dh-btn" href="./hivedocs/guides/datahive.html">Guide</a>
+                <a class="dh-btn" href="./hivedocs/guides/datahive">Guide</a>
                 <a class="dh-btn" href="https://github.com/hiveboard-bench/DataHive" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
               </div>
             </div>
@@ -2153,21 +2219,21 @@
                 <p class="cb-kind">Dataset call</p>
                 <p class="cb-title">Learning datasets</p>
                 <p class="cb-text">Demonstrations and rollouts with synchronized states, actions, camera video, and outcomes. There is no fixed number of episodes.</p>
-                <a class="cb-link" href="./hivedocs/contribute/evaluations.html">Dataset guide &rarr;</a>
+                <a class="cb-link" href="./hivedocs/contribute/evaluations">Dataset guide &rarr;</a>
               </div>
               <div class="cb-call">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12.5" rx="2" fill="#f8fafc" stroke="currentColor" stroke-width="1.8"/><path d="M3 8h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="7.5" y="3.5" width="9" height="4.5" rx="1.2" class="tz-acc" stroke="currentColor" stroke-width="1.6"/><path d="M10 13h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                 <p class="cb-kind">Hardware call</p>
                 <p class="cb-title">Activities of daily living (ADL)</p>
                 <p class="cb-text">Everyday mechanisms such as lids, latches, and dispensers, with a repeatable starting state and an observable success condition.</p>
-                <a class="cb-link" href="./hivedocs/contribute/adl.html">ADL call &rarr;</a>
+                <a class="cb-link" href="./hivedocs/contribute/adl">ADL call &rarr;</a>
               </div>
               <div class="cb-call">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13.5l4-4.5h3l2 2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 13.5l-4-4.5h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="16.5" r="3.2" class="tz-acc" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 13.5l2 2.5M20.5 13.5l-2 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                 <p class="cb-kind">Hardware call</p>
                 <p class="cb-title">Bimanual tasks</p>
                 <p class="cb-text">Attachments that require two coordinated hands, for example to hold one part while turning another.</p>
-                <a class="cb-link" href="./hivedocs/contribute/bimanual.html">Bimanual call &rarr;</a>
+                <a class="cb-link" href="./hivedocs/contribute/bimanual">Bimanual call &rarr;</a>
               </div>
             </div>
             <div class="cb-foot">
@@ -2234,7 +2300,7 @@
       <header>
         <div class="header-content">
           <div>
-            <h1>HiveBoard <span>Interactive 3D</span></h1>
+            <h2>HiveBoard <span>Interactive 3D</span></h2>
             <p>Add and arrange attachments on the board</p>
           </div>
           <button id="back-to-presentation-btn" class="back-btn" title="Back to Presentation">
