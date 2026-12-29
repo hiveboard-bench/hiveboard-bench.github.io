@@ -1,3 +1,9 @@
+---
+title: HiveBoard Documentation
+titleTemplate: false
+description: Documentation for HiveBoard, an open 3D-printed manipulation benchmark, covering printing, assembly, evaluation, simulation, and dataset collection.
+---
+
 # HiveBoard
 
 HiveBoard is an open, modular, fully 3D-printable benchmark for manipulation of functional mechanisms. Its interchangeable attachments cover rotational, threaded, insertion, linear, and multi-stage tasks. The same board and protocol can be used with robot grippers, dexterous hands, teleoperated systems, and worn prosthetic hands.

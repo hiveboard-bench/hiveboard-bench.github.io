@@ -1,3 +1,7 @@
+---
+description: Solutions for common HiveBoard problems with printed parts, trial records, simulation assets, and Isaac Lab tasks.
+---
+
 # Troubleshooting
 
 ## An attachment does not fit

@@ -1,3 +1,7 @@
+---
+description: Instructions to assemble the HiveBoard base and attachments, check each mechanism, and mount the board.
+---
+
 # Assemble and mount
 
 Check that each mechanism moves through its full range and remains seated during manipulation.

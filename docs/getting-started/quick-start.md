@@ -1,3 +1,7 @@
+---
+description: Steps to print and evaluate the HiveBoard benchmark, collect learning data, or run the tasks in simulation.
+---
+
 # Getting started
 
 Build and evaluate the printed board, or load the articulated models in a simulator.

@@ -1,3 +1,7 @@
+---
+description: Overview of the HiveBoard repositories for benchmark assets, simulation, policy learning, and data collection.
+---
+
 # Repository map
 
 HiveBoard maintains separate repositories for benchmark assets, simulation, policy learning, data collection, and the website.

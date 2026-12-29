@@ -1,3 +1,7 @@
+---
+description: Technical guide for adding a HiveBoard attachment, including the mounting interface, printable files, simulation model, and task definition.
+---
+
 # Add a new attachment
 
 An attachment is part of the benchmark only when its physical geometry, simulation model, task definition, and evaluation metadata agree.

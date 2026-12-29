@@ -1,3 +1,7 @@
+---
+description: How to record HiveBoard trials with the CSV and XLSX templates, including column definitions, timing, and counting conventions.
+---
+
 # Record trials
 
 Use the supplied spreadsheet during experiments and the CSV for scripts or data exchange.

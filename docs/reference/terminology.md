@@ -1,3 +1,7 @@
+---
+description: HiveBoard task names, trial identifiers, categories, and evaluation terms used in the paper and trial records.
+---
+
 # Terminology
 
 Use the task names from Table 2 of the HiveBoard paper in instructions, figures, result tables, and interfaces. The table below maps those names to the identifiers used in trial records.

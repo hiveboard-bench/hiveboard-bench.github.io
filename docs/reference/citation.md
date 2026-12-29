@@ -1,3 +1,7 @@
+---
+description: BibTeX entry for the HiveBoard paper and guidance on reporting the benchmark version.
+---
+
 # Citation
 
 If you use HiveBoard in research or a publication, cite the project paper. The current repository entry is:

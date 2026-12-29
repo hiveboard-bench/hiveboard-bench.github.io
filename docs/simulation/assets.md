@@ -1,3 +1,7 @@
+---
+description: HiveBoard URDF and USD models, their physical parameters, and how to align the simulated and printed boards.
+---
+
 # Simulation assets
 
 The main HiveBoard repository includes articulated digital assets for the physical mechanisms. Use these files when integrating HiveBoard into an existing simulator or robotics stack.

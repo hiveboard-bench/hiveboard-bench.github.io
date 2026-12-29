@@ -1,3 +1,7 @@
+---
+description: Overview of the HiveBoard hardware, supported platforms, task categories, and reported metrics.
+---
+
 # Benchmark overview
 
 HiveBoard evaluates manipulation of mechanisms with constrained motion. A platform may need to rotate a valve about a fixed axis, keep a screw engaged with its thread, align and insert a key, or complete a sequence of dependent actions.
