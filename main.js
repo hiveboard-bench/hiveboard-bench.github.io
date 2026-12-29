@@ -68,4 +68,58 @@ if (simFrame && 'IntersectionObserver' in window) {
     });
 }
 
+// Section menu: marks the section being read, and keeps it in view on the mobile bar
+const sectionNav = document.querySelector('.sidebar-nav');
+if (sectionNav && presentationSite) {
+    const entries = [...sectionNav.querySelectorAll('a[href^="#"]')]
+        .map((link) => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+        .filter((entry) => entry.section);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = null;
+    let queued = false;
 
+    const centerInBar = (link) => {
+        if (sectionNav.scrollWidth <= sectionNav.clientWidth) return;
+        sectionNav.scrollTo({
+            left: link.offsetLeft - (sectionNav.clientWidth - link.offsetWidth) / 2,
+            behavior: reducedMotion.matches ? 'auto' : 'smooth'
+        });
+    };
+
+    const update = () => {
+        queued = false;
+        if (!presentationSite.offsetHeight) return; // the 3D builder is open
+
+        const line = window.innerHeight * 0.35;
+        const page = document.documentElement;
+        const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= page.scrollHeight - 2;
+        let next = entries[0];
+        for (const entry of entries) {
+            if (entry.section.getBoundingClientRect().top <= line) next = entry;
+        }
+        if (atEnd) next = entries[entries.length - 1];
+        if (next === current) return;
+
+        current?.link.classList.remove('active');
+        current?.link.removeAttribute('aria-current');
+        current = next;
+        current.link.classList.add('active');
+        current.link.setAttribute('aria-current', 'true');
+        centerInBar(current.link);
+    };
+
+    const queueUpdate = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', queueUpdate, { passive: true });
+    window.addEventListener('resize', () => {
+        queueUpdate();
+        if (current) centerInBar(current.link);
+    });
+    // Images and panels change section positions after load
+    if ('ResizeObserver' in window) new ResizeObserver(queueUpdate).observe(presentationSite);
+    queueUpdate();
+}

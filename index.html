@@ -40,37 +40,83 @@
       width: 160px;
     }
 
-    .sidebar-nav .menu-label {
-      display: flex;
-      align-items: center;
-      padding: 10px;
-      font-weight: bold;
-      border-bottom: 1px solid #eee;
-      margin-bottom: 10px;
-      color: #363636;
-      letter-spacing: 1px;
-    }
-
     .sidebar-nav a {
-      color: #b5b5b5;
+      color: #8b95a3;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 500;
       font-size: 0.9rem;
+      line-height: 1.5;
+      white-space: nowrap;
       padding-left: 10px;
       border-left: 2px solid transparent;
-      transition: all 0.3s ease;
+      transition: color 0.2s ease, border-color 0.2s ease, padding-left 0.2s ease;
     }
 
-    .sidebar-nav a:hover,
-    .sidebar-nav a.active {
+    /* Reserves the bold width, so labels do not shift when they become active */
+    .sidebar-nav a::after {
+      content: attr(data-label);
+      display: block;
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      font-weight: 700;
+    }
+
+    .sidebar-nav a:hover {
       color: #363636;
-      border-left: 2px solid #363636;
+    }
+
+    .sidebar-nav a.active {
+      color: #1c2530;
+      font-weight: 700;
+      border-left-color: #23527c;
       padding-left: 15px;
     }
 
-    @media screen and (max-width: 1200px) {
+    /* Small laptops, tablets, and phones: the menu becomes a bar at the top that scrolls sideways */
+    @media screen and (max-width: 1279px) {
       .sidebar-nav {
+        left: 0;
+        right: 0;
+        top: 0;
+        width: auto;
+        flex-direction: row;
+        gap: 8px;
+        padding: 8px 12px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        background: rgba(248, 250, 252, 0.96);
+        border-bottom: 1px solid #dbe2ea;
+      }
+
+      .sidebar-nav::-webkit-scrollbar {
         display: none;
+      }
+
+      .sidebar-nav a,
+      .sidebar-nav a.active {
+        flex: none;
+        padding: 6px 14px;
+        border: 1px solid #dbe2ea;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        text-align: center;
+      }
+
+      .sidebar-nav a {
+        color: #475569;
+      }
+
+      .sidebar-nav a.active {
+        color: #1c2530;
+        background: #fff;
+        border-color: #23527c;
+      }
+
+      /* Keeps section headings clear of the bar after a jump */
+      html {
+        scroll-padding-top: 52px;
       }
     }
 
@@ -166,16 +212,18 @@
 </head>
 
 <body>
-  <nav class="sidebar-nav is-hidden-touch">
-    <a href="#Home">Home</a>
-    <a href="#Abstract">Overview</a>
-    <a href="#Interactive-Viewer">3D Viewer</a>
-    <a href="#Modules-Specs">Attachments & Specs</a>
-    <a href="#DataHive">Data</a>
-    <a href="#Simulation-Compatibility">Simulators</a>
-    <a href="#Videos">Videos</a>
-    <a href="#Results">Results</a>
-    <a href="#Contribute">Contribute</a>
+  <nav class="sidebar-nav" aria-label="Page sections">
+    <a href="#Home" data-label="Home">Home</a>
+    <a href="#Abstract" data-label="Overview">Overview</a>
+    <a href="#Interactive-Image" data-label="Platforms">Platforms</a>
+    <a href="#Interactive-Viewer" data-label="3D Viewer">3D Viewer</a>
+    <a href="#Modules-Specs" data-label="Attachments">Attachments</a>
+    <a href="#DataHive" data-label="Data">Data</a>
+    <a href="#Simulation-Compatibility" data-label="Simulators">Simulators</a>
+    <a href="#Videos" data-label="Videos">Videos</a>
+    <a href="#Results" data-label="Results">Results</a>
+    <a href="#Contribute" data-label="Contribute">Contribute</a>
+    <a href="#Citation" data-label="Citation">Citation</a>
   </nav>
 
   <div id="presentation-site">

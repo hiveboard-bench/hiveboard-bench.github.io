@@ -1079,13 +1079,20 @@ video::-webkit-media-controls-picture-in-picture-button {
 
 /* The fixed sidebar would sit on top of the mosaic: keep it out of the way until the page scrolls past */
 .sidebar-nav {
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
 }
 
 body.showcase-in-view .sidebar-nav {
   opacity: 0;
+  visibility: hidden;
   transform: translateX(-8px);
   pointer-events: none;
+}
+
+@media screen and (max-width: 1279px) {
+  body.showcase-in-view .sidebar-nav {
+    transform: translateY(-100%);
+  }
 }
 
 /* Phone: two columns of 16:9 tiles, large tiles full width, six clips in all */
