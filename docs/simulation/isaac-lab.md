@@ -1,3 +1,7 @@
+---
+description: Installation and use of the HiveBoard environments in Isaac Lab with Newton for Spot, Franka FR3, and ANYmal.
+---
+
 # Isaac Lab integration
 
 The [`hiveboard-bench/isaaclab-hiveboard`](https://github.com/hiveboard-bench/isaaclab-hiveboard) repository provides HiveBoard environments for Spot with arm, Franka FR3, and ANYmal with DynaArm. The current implementation uses Isaac Lab with **Newton MJWarp**. The standard simulation and recording workflows run without Isaac Sim.

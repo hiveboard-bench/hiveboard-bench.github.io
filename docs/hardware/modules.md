@@ -1,3 +1,7 @@
+---
+description: Reference for the 12 HiveBoard attachments and 13 evaluation conditions, with required outcomes and timeouts.
+---
+
 # Attachment reference {#module-reference}
 
 HiveBoard has 12 attachment designs evaluated in 13 conditions. The ball valve is evaluated without and with a friction ring, giving two conditions for the same attachment design. The conditions belong to three task categories.

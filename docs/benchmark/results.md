@@ -1,3 +1,7 @@
+---
+description: Recommended metrics and files for reporting HiveBoard results per condition and submitting them for review.
+---
+
 # Report results
 
 Report performance per condition and preserve the trial-level data. Aggregate values alone hide the failure modes and stage progression that make the benchmark informative.

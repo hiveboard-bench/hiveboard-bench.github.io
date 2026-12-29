@@ -2,13 +2,45 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: 'HiveBoard Documentation',
-  description: 'Documentation for the HiveBoard manipulation benchmark.',
+  description: 'Documentation for the HiveBoard 3D-printed robotic and prosthetic manipulation benchmark.',
   lang: 'en-US',
   base: '/hivedocs/',
   outDir: '../dist/hivedocs',
   cleanUrls: true,
   lastUpdated: true,
   appearance: false,
+  sitemap: {
+    hostname: 'https://hiveboard-bench.github.io/hivedocs/'
+  },
+  transformPageData(pageData) {
+    if (pageData.isNotFound) return
+
+    const canonicalUrl = `https://hiveboard-bench.github.io/hivedocs/${pageData.relativePath}`
+      .replace(/index\.md$/, '')
+      .replace(/\.md$/, '')
+
+    const pageTitle = pageData.title && pageData.title !== 'HiveBoard Documentation'
+      ? `${pageData.title} | HiveBoard Documentation`
+      : 'HiveBoard Documentation'
+    const pageDesc =
+      pageData.description ||
+      'Documentation for the HiveBoard 3D-printed robotic and prosthetic manipulation benchmark.'
+
+    pageData.frontmatter.head ??= []
+    pageData.frontmatter.head.push(
+      ['link', { rel: 'canonical', href: canonicalUrl }],
+      ['meta', { property: 'og:type', content: 'article' }],
+      ['meta', { property: 'og:site_name', content: 'HiveBoard' }],
+      ['meta', { property: 'og:title', content: pageTitle }],
+      ['meta', { property: 'og:description', content: pageDesc }],
+      ['meta', { property: 'og:url', content: canonicalUrl }],
+      ['meta', { property: 'og:image', content: 'https://hiveboard-bench.github.io/assets/og-image.png' }],
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+      ['meta', { name: 'twitter:title', content: pageTitle }],
+      ['meta', { name: 'twitter:description', content: pageDesc }],
+      ['meta', { name: 'twitter:image', content: 'https://hiveboard-bench.github.io/assets/og-image.png' }]
+    )
+  },
   head: [
     ['meta', { name: 'theme-color', content: '#23527c' }],
     ['link', { rel: 'icon', href: '/hivedocs/images/hiveboard-mark.svg' }]
@@ -19,7 +51,7 @@ export default defineConfig({
     search: { provider: 'local' },
     nav: [
       { text: 'Contribute', link: '/contribute/' },
-      { text: 'Project website', link: 'https://hiveboard-bench.github.io' },
+      { text: 'Project website', link: 'https://hiveboard-bench.github.io/' },
       { text: 'GitHub', link: 'https://github.com/hiveboard-bench/HiveBoard' }
     ],
     sidebar: [

@@ -1,3 +1,7 @@
+---
+description: HiveBoard evaluation protocol for 13 conditions with five trials each, including setup, familiarization, outcomes, and failure causes.
+---
+
 # Evaluation protocol
 
 This protocol characterizes robot-side performance across HiveBoard attachments. It is suitable for teleoperated arms, wearable interfaces, exoskeletons, and autonomous policies, provided that the control mode is held constant across the recorded trials being compared.

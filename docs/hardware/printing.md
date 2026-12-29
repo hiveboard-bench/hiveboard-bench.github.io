@@ -1,3 +1,7 @@
+---
+description: Printer requirements, infill, part orientation, print order, and files for 3D printing the HiveBoard benchmark in PLA.
+---
+
 # Print the parts
 
 The printable files are stored in the [`STL/` directory](https://github.com/hiveboard-bench/HiveBoard/tree/main/STL). Source geometry and mesh exports are available separately in [`CAD/`](https://github.com/hiveboard-bench/HiveBoard/tree/main/CAD).
