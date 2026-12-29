@@ -27,8 +27,81 @@
   <link rel="preload" href="./fonts/poppins-600-latin.woff2?v=f4e80d9d" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./fonts/fonts.css?v=8778aa55">
 
-  <style>.sidebar-nav{z-index:1000;flex-direction:column;gap:15px;width:160px;display:flex;position:fixed;top:40px;left:20px}.sidebar-nav .menu-label{color:#363636;letter-spacing:1px;border-bottom:1px solid #eee;align-items:center;margin-bottom:10px;padding:10px;font-weight:700;display:flex}.sidebar-nav a{color:#b5b5b5;border-left:2px solid #0000;padding-left:10px;font-size:.9rem;font-weight:600;text-decoration:none;transition:all .3s}.sidebar-nav a:hover,.sidebar-nav a.active{color:#363636;border-left:2px solid #363636;padding-left:15px}@media screen and (width<=1200px){.sidebar-nav{display:none}}html{scroll-behavior:smooth}.hero-authors .author-block{white-space:nowrap;display:inline-block}@media screen and (width<=768px){.hero-authors{padding:0 .5rem;font-size:.95rem!important}}.author-block sup{margin-left:2px;margin-right:3px;font-size:.65em}.no-bounce:hover{box-shadow:none!important;transform:none!important}</style>
-  <script type="module" crossorigin src="./assets/index-CbK8gMQO.js"></script>
+  <style>
+    .sidebar-nav {
+      position: fixed;
+      left: 20px;
+      top: 40px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 160px;
+    }
+
+    .sidebar-nav .menu-label {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      font-weight: bold;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 10px;
+      color: #363636;
+      letter-spacing: 1px;
+    }
+
+    .sidebar-nav a {
+      color: #b5b5b5;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding-left: 10px;
+      border-left: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar-nav a:hover,
+    .sidebar-nav a.active {
+      color: #363636;
+      border-left: 2px solid #363636;
+      padding-left: 15px;
+    }
+
+    @media screen and (max-width: 1200px) {
+      .sidebar-nav {
+        display: none;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .hero-authors .author-block {
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    @media screen and (max-width: 768px) {
+      .hero-authors {
+        font-size: 0.95rem !important;
+        padding: 0 0.5rem;
+      }
+    }
+
+    .author-block sup {
+      font-size: 0.65em;
+      margin-left: 2px;
+      margin-right: 3px;
+    }
+
+    .no-bounce:hover {
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+</style>
+  <script type="module" crossorigin src="./assets/index-BmuyXuPH.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-nCQKjko3.css">
 </head>
 
@@ -323,10 +396,11 @@
 
         <div class="ov-summary">
           <p>
-            Manipulation is mostly benchmarked on free objects. Useful manipulation means operating <b>mechanisms</b>:
-            a valve resists rotation, a screw only advances along its thread, a lock opens only after its key turns.
-            HiveBoard is a fully <b>3D-printed</b> board with <b>12 functional attachments</b> that any lab can print,
-            run with the same protocol, and load into <em>simulation</em>.
+            Manipulation is mostly benchmarked on free objects. Useful manipulation means operating <b>mechanisms</b>
+            with constrained motion, such as a valve that resists rotation or a screw that only advances along its thread.
+            HiveBoard is a fully <b>3D-printed</b> board with <b>12 functional attachments</b> that any lab can print.
+            <b>Nine platforms</b>, from legged robots to prosthetic hands, have been evaluated on it with the same protocol.
+            The release also includes <em>simulation</em> models of every attachment and recorded episodes for policy learning.
             <a class="ov-jump" href="#Interactive-Image">The board&nbsp;&darr;</a>
           </p>
           <figure class="rec" id="data" tabindex="0" aria-label="Recordings by task. Use the arrow keys to go through the tasks.">
@@ -422,13 +496,13 @@
               new IntersectionObserver((es, io) => { if (es.at(-1).isIntersecting) { io.disconnect(); root.classList.add('is-in'); } }, { threshold: 0.3 }).observe(root);
             })();
           </script>
-          <p class="ov-head">What we find</p>
+          <p class="ov-head">Main results</p>
           <ul class="ov-findings">
-            <li><b>Torque is nearly solved.</b> 217 of 225 trials succeeded, and the ring-fitted ball valve succeeded in every trial on every platform. <a class="ov-jump" href="#Videos">Videos&nbsp;&darr;</a></li>
-            <li><b>Precision is open.</b> Only 60 of 180 trials succeeded; peg insertion was completed 7 times in 45 attempts. <a class="ov-jump" href="#Results">Results&nbsp;&darr;</a></li>
-            <li><b>People set the pace.</b> Ten people ran the same trials with their own hand, so every platform&rsquo;s time can be read against a human one. <a class="ov-jump" href="#human">Comparison&nbsp;&darr;</a></li>
-            <li><b>Policies can learn it.</b> A &pi;<sub>0.5</sub> policy fine-tuned on 359 demonstrations succeeded in 35 of 50 rollouts. <a class="ov-jump" href="#policy">Policy&nbsp;&darr;</a></li>
-            <li><b>The same tasks run in simulation.</b> Every attachment ships as articulated URDF and USD models for direct import into common simulators. <a class="ov-jump" href="#Simulation-Compatibility">Simulators&nbsp;&darr;</a></li>
+            <li>The nine platforms completed <b>217 of 225 torque trials</b>, including all 45 with the friction ring fitted to the ball valve. <a class="ov-jump" href="#Videos">Videos&nbsp;&darr;</a></li>
+            <li><b>Only 60 of 180 precision trials</b> succeeded, and peg insertion succeeded in 7 of 45. <a class="ov-jump" href="#Results">Results&nbsp;&darr;</a></li>
+            <li>Ten people performed the same trials with their own hand, which gives a <b>human reference time</b> for every condition. <a class="ov-jump" href="#human">Comparison&nbsp;&darr;</a></li>
+            <li>A <b>&pi;<sub>0.5</sub> policy</b> fine-tuned on 359 demonstrations succeeded in <b>35 of 50 rollouts</b>, covering three torque and two composed assembly conditions on the Franka FR3. <a class="ov-jump" href="#policy">Policy&nbsp;&darr;</a></li>
+            <li>All 13 conditions are implemented in <b>ManiSkill</b> with the Franka FR3, and <b>Isaac Lab</b> environments are available for ANYmal, the Franka FR3, and Spot. <a class="ov-jump" href="#Simulation-Compatibility">Simulators&nbsp;&darr;</a></li>
           </ul>
         </div>
 
@@ -519,12 +593,12 @@
       <div class="container is-max-desktop">
         <div class="sec-head">
           <p class="sec-kicker"><span class="sec-num">&sect;1</span>Platforms</p>
-          <h2 class="sec-title">One board, nine platforms</h2>
+          <h2 class="sec-title">Evaluated on nine platforms</h2>
         </div>
         <div class="res">
           <p class="res-intro">
-            Each lab printed its own board and ran it on very different hardware.
-            <span class="pf-hover">Hover a robot to see how it was operated.</span>
+            Each lab printed its own board and evaluated it with its own hardware, from legged robots to prosthetic hands.
+            <span class="pf-hover">Hover over a platform to see how it was operated.</span>
           </p>
         </div>
         <div class="interactive-image-container platform-board-canvas"
@@ -678,9 +752,7 @@
             <div class="hotspot-pulse"></div>
             <div class="hotspot-tooltip">
               <h4 class="is-size-6" style="font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">Torque-based tasks</h4>
-              <p style="font-size: 0.85rem; color: #475569; margin: 0; line-height: 1.4;">A ball valve, two gate valves,
-                and a circuit breaker. A four-piece snap-on friction ring set modulates the breakaway torque of the ball
-                valve without printing a second one.</p>
+              <p style="font-size: 0.85rem; color: #475569; margin: 0; line-height: 1.4;">A ball valve, two gate valves, and a circuit breaker. Four snap-on friction rings change the breakaway torque of the ball valve, so one printed valve covers several resistance levels.</p>
             </div>
           </div>
 
@@ -690,10 +762,7 @@
             <div class="hotspot-tooltip">
               <h4 class="is-size-6" style="font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">Precision-based tasks
               </h4>
-              <p style="font-size: 0.85rem; color: #475569; margin: 0; line-height: 1.4;">A light bulb socket, M8 and
-                M30 threaded fasteners, and a peg-insertion plate with 8&nbsp;mm threaded pins that demand
-                tight-clearance
-                alignment followed by sustained axial rotation.</p>
+              <p style="font-size: 0.85rem; color: #475569; margin: 0; line-height: 1.4;">A light bulb, M8 and M30 threaded fasteners, and a plate with an 8&nbsp;mm threaded peg. Each loose part has to be aligned with its thread and then threaded by sustained rotation.</p>
             </div>
           </div>
 
@@ -703,9 +772,7 @@
             <div class="hotspot-tooltip">
               <h4 class="is-size-6" style="font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">Composed assembly
               </h4>
-              <p style="font-size: 0.85rem; color: #475569; margin: 0; line-height: 1.4;">A covered push button, a
-                key-and-lock mechanism, a sliding drawer, and a two-cell shock absorber. Each requires several
-                sub-actions and is scored stage by stage, so partial competence is visible in the data.</p>
+              <p style="font-size: 0.85rem; color: #475569; margin: 0; line-height: 1.4;">A covered button, a lock and key, a drawer, and a shock absorber that occupies two cells. Each task has two or three stages that are scored separately, so the data show how far an unsuccessful trial progressed.</p>
             </div>
           </div>
         </div>
@@ -725,14 +792,14 @@
             </div>
             <div class="res">
               <p class="res-intro">
-                Rotate the board, snap in attachments, and compose the scene you want to print.
+                Try different arrangements of the attachments before you print them.
               </p>
             </div>
             <div class="res">
               <div class="rx-card viewer-block" id="open-viewer-btn" role="button" tabindex="0" aria-label="Open the 3D board builder">
                 <div class="vb-text">
                   <p class="rd-kicker">3D builder</p>
-                  <p class="vb-title">Compose a board, then print it</p>
+                  <p class="vb-title">Plan your board before printing</p>
                   <ul class="vb-points">
                     <li><b>Rotate</b> and zoom around the honeycomb</li>
                     <li><b>Snap</b> any attachment into a free cell</li>
@@ -752,12 +819,11 @@
       <div class="container is-max-desktop">
         <div class="sec-head">
           <p class="sec-kicker"><span class="sec-num">&sect;3</span>Attachments</p>
-          <h2 class="sec-title">Twelve mechanisms to print</h2>
+          <h2 class="sec-title">Twelve printable attachments</h2>
         </div>
         <div class="res">
           <p class="res-intro">
-            Three skill categories, all printable. Pick one and drag the slider to compare the printed part with its
-            digital twin.
+            The attachments cover torque, precision, and composed assembly tasks. Select one and drag the slider to compare the printed part with its 3D model.
           </p>
 
           <figure class="rx-card at-card">
@@ -794,9 +860,7 @@
               </div>
             </div>
             <figcaption class="rx-cap">
-              <b>Optional hardware:</b> <a href="/hivedocs/hardware/aruco-cell">ArUco cells</a> (IDs 0 and 1) for
-              board localization, and a <a href="/hivedocs/hardware/ball-valve-360">360&deg; ball valve</a> for training
-              that tolerates overshoot. The benchmark ball valve remains a 90&deg; turn.
+              Two optional parts are also available, <a href="/hivedocs/hardware/aruco-cell">ArUco cells</a> (IDs 0 and 1) for locating the board in camera images and a <a href="/hivedocs/hardware/ball-valve-360">360&deg; ball valve</a> that tolerates overshoot during training. The benchmark task remains a 90&deg; turn.
             </figcaption>
           </figure>
         </div>
@@ -822,8 +886,7 @@
               </figure>
             </div>
             <figcaption class="rx-cap">
-              <b>Every part is printed.</b> Reproducing the board needs no purchased parts, metal inserts, or
-              post-machining steps.
+              Every part is printed, so the board needs <b>no purchased parts or post-machining</b>.
             </figcaption>
           </figure>
         </div>
@@ -835,12 +898,11 @@
       <div class="container is-max-desktop">
         <div class="sec-head">
           <p class="sec-kicker"><span class="sec-num">&sect;4</span>Data</p>
-          <h2 class="sec-title">A dataset that grows with every lab</h2>
+          <h2 class="sec-title">Datasets recorded on HiveBoard</h2>
         </div>
         <div class="res dh">
           <p class="res-intro">
-            Each episode pairs robot states and actions with camera video. <b>DataHive</b> is the toolkit that records,
-            checks, and uploads them.
+            Each episode contains robot states, actions, and synchronized camera video. <b>DataHive</b> is our toolkit for collecting these episodes and sharing them on Hugging Face.
           </p>
 
           <figure class="rx-card dh-card">
@@ -852,15 +914,15 @@
             <ol class="dh-steps">
               <li style="--i:0">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="14" height="11" rx="2.2" fill="#f8fafc" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 10.5l5-2.8v8.6l-5-2.8z" fill="#f8fafc" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="10.5" r="1.8" class="tz-acc"/></svg>
-                <b>Record</b><span>Robot trials and synced multi-camera video</span>
+                <b>Record</b><span>Robot states, actions, and camera video</span>
               </li>
               <li style="--i:1">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.2 8.2-7.5 9.8-4.3-1.6-7.5-5.2-7.5-9.8V5.8z" fill="#f8fafc" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.4 12.2l2.6 2.6 4.8-5.2" fill="none" stroke="#edaf19" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <b>Validate</b><span>Timestamps, rates, and stream sync checked</span>
+                <b>Check</b><span>Timestamps, sampling rates, and synchronization</span>
               </li>
               <li style="--i:2">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1.4 1.4 0 0 1 0 2l-7 7a1.4 1.4 0 0 1-2 0z" fill="#f8fafc" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.9" class="tz-acc"/></svg>
-                <b>Annotate</b><span>Mark outcomes in a local web interface</span>
+                <b>Annotate</b><span>Trial outcomes, in a local web interface</span>
               </li>
               <li style="--i:3">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5H6a4 4 0 0 1-.6-7.95A6 6 0 0 1 17 8.6a4.5 4.5 0 0 1 .8 8.9" fill="#f8fafc" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 20.5v-8M9 15l3-3 3 3" fill="none" stroke="#edaf19" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -883,10 +945,7 @@
             </div>
 
             <figcaption class="rx-cap">
-              Register your lab to receive a Lab ID and
-              upload token. For a starting point, see the
-              <a href="https://github.com/hiveboard-bench/fr3_datahive" target="_blank" rel="noopener noreferrer">fr3_datahive</a>
-              reference setup (Franka FR3, Docker, ROS, joystick teleoperation).
+              Register your lab to receive a Lab ID and an upload token. The <a href="https://github.com/hiveboard-bench/fr3_datahive" target="_blank" rel="noopener noreferrer">fr3_datahive</a> repository provides a reference setup for the Franka FR3 with Docker, ROS, and joystick teleoperation.
             </figcaption>
           </figure>
         </div>
@@ -913,12 +972,11 @@
       <div class="container is-max-desktop">
         <div class="sec-head">
           <p class="sec-kicker"><span class="sec-num">&sect;5</span>Simulation</p>
-          <h2 class="sec-title">The same tasks, in simulation</h2>
+          <h2 class="sec-title">The benchmark in simulation</h2>
         </div>
         <div class="res">
           <p class="res-intro">
-            The base and every attachment ship as URDF, USD, and OBJ models, so each task runs on hardware or in
-            simulation.
+            The base and every attachment are available as URDF, USD, and OBJ models, with environments in ManiSkill and Isaac Lab.
           </p>
 
           <figure class="rx-card">
@@ -930,7 +988,7 @@
               <div class="cb-call">
                 <p class="cb-kind">Physics engine</p>
                 <p class="cb-title">Newton</p>
-                <p class="cb-text">GPU-accelerated physics. The URDF and USD assets are a starting point for Newton scenes.</p>
+                <p class="cb-text">GPU-accelerated physics engine used by the Isaac Lab environments. The URDF and USD models can also be used to build Newton scenes.</p>
                 <a class="cb-link" href="https://github.com/hiveboard-bench/isaaclab-hiveboard" target="_blank" rel="noopener noreferrer">Repository &rarr;</a>
               </div>
               <div class="cb-call">
@@ -942,13 +1000,13 @@
               <div class="cb-call">
                 <p class="cb-kind">Assets</p>
                 <p class="cb-title">Isaac Sim</p>
-                <p class="cb-text">USD assemblies and the honeycomb base, ready to compose and simulate scenes.</p>
+                <p class="cb-text">USD assemblies of the attachments and the honeycomb base for building scenes.</p>
                 <span class="cb-soon">Coming soon</span>
               </div>
               <div class="cb-call">
-                <p class="cb-kind">Framework</p>
+                <p class="cb-kind">Environments</p>
                 <p class="cb-title">ManiSkill</p>
-                <p class="cb-text">SAPIEN-based learning framework. Build custom tasks from the URDF and mesh release.</p>
+                <p class="cb-text">All 13 conditions with the Franka FR3, including success checks and scripted demonstrations.</p>
                 <a class="cb-link" href="https://github.com/hiveboard-bench/maniskill-hiveboard" target="_blank" rel="noopener noreferrer">Repository &rarr;</a>
               </div>
             </div>
@@ -960,8 +1018,7 @@
                 <p class="rx-title"><span class="tz-sec">&sect;</span>Try it in the browser</p>
                 <button class="sim-info" type="button" aria-label="About these demonstrations" aria-describedby="sim-info-text">!</button>
                 <div class="sim-info-text" id="sim-info-text" role="tooltip">
-                  <b>Demonstrations, not benchmark runs.</b> Pick a platform and a task; the robot replays a fixed trajectory
-                  against the board. Robot models from
+                  These are demonstrations and not benchmark runs. Pick a platform and a task, and the robot replays a fixed trajectory on the board. Robot models from
                   <a href="https://github.com/google-deepmind/mujoco_menagerie" target="_blank" rel="noopener">mujoco_menagerie</a>
                   (Apache-2.0); the YUBI is simplified from Toyota&rsquo;s
                   <a href="https://github.com/toyota/yubi-hw" target="_blank" rel="noopener">yubi-hw</a> (CERN-OHL-W-2.0); the SoftHand Pro is the
@@ -999,13 +1056,13 @@
         {
           id: 'high-valve', pieceType: 'high_torque_valve', name: 'Gate valve (large)', category: 'Torque', realImg: './assets/modules/big_valve_setup.webp',
           modelImg: './assets/modules/big_valve_3d.webp',
-          desc: 'The larger of the two gate valves. Its handwheel geometry and diameter set a higher required torque than the small valve, so the same motion has to be sustained against greater resistance. In simulation the stem is modeled as a pair of coupled joints, continuous rotation about the thread axis and prismatic translation along it.',
+          desc: 'The larger of the two gate valves, with a higher required torque than the small one. In simulation the stem is modeled as two coupled joints, one for rotation about the thread axis and one for translation along it.',
           params: [['Success criterion', 'Stem rotated one full turn from the closed position'], ['Timeout', '120 s'], ['Trials per platform', '5'], ['Material', 'PLA, printed handle up'], ['Infill', '30% (torque component)']]
         },
         {
           id: 'small-valve', pieceType: 'small_valve', name: 'Gate valve (small)', category: 'Torque', realImg: './assets/modules/small_valve_setup.webp',
           modelImg: './assets/modules/small_valve_3d.webp',
-          desc: 'A gate valve printed as a separate part with a smaller handwheel, which requires several turns of the stem to travel from closed to open. It rewards a grasp that can be maintained across repeated regrasp cycles rather than a single strong pull.',
+          desc: 'A gate valve with a smaller handwheel, printed as a separate part. Moving from closed to open takes several turns of the stem, but a trial requires only one full turn.',
           params: [['Success criterion', 'Stem rotated one full turn from the closed position'], ['Timeout', '90 s'], ['Trials per platform', '5'], ['Material', 'PLA, printed handle up'], ['Infill', '30% (torque component)']]
         },
         {
@@ -1030,35 +1087,35 @@
         {
           id: 'circuit-breaker', pieceType: 'circuit_breaker', name: 'Circuit breaker', category: 'Torque', realImg: './assets/modules/switch_setup.webp',
           modelImg: './assets/modules/switch_3d.webp',
-          desc: 'A single-pole circuit breaker. The toggle exposes a revolute joint with its physical angular range, and the task can be solved either by grasping the toggle or by driving it with a closed hand structure, which makes it the fastest attachment for several platforms.',
+          desc: 'A single-pole circuit breaker. The task can be solved by grasping the toggle or by pushing it. It was the fastest condition on six of the nine platforms.',
           params: [['Success criterion', 'Toggle moved from one state to the other and held'], ['Timeout', '60 s'], ['Trials per platform', '5'], ['Material', 'PLA'], ['Infill', '25% (mechanical part)']]
         },
         {
           id: 'button-cover', pieceType: 'button_composed', name: 'Button', category: 'Composed assembly', realImg: './assets/modules/button_setup.webp',
           modelImg: './assets/modules/button_3d.webp',
           scale: 2.13,
-          desc: 'A push button hidden by a hinged cover. The cover must be opened before the button can be reached, so the attachment is scored stage by stage and partial completion is visible in the data. The digital twin combines a revolute joint for the cover with a prismatic joint for the press.',
+          desc: 'A push button hidden by a hinged cover. The cover must be opened before the button can be reached, and the two stages are scored separately. The digital twin has a revolute joint for the cover and a prismatic joint for the button.',
           params: [['Success criterion', 'All stages completed within the timeout'], ['Stages', '(1) Open the cover, (2) press the button until actuation'], ['Timeout', '60 s'], ['Trials per platform', '5'], ['Material', 'PLA, 15% infill on the cover']]
         },
         {
           id: 'ball-valve', pieceType: 'ball_valve', name: 'Ball valve', category: 'Torque', realImg: './assets/modules/torque_valve_noFriction_setup.webp',
           modelImg: './assets/modules/torque_valve_noFriction_3d.webp',
           scale: 2.4,
-          desc: 'A quarter-turn ball valve driven by a lever, run as two separate trial sets, without and with a snap-on friction ring fitted. The four-piece ring set fits over the valve body and each ring sets a different rotational friction level, so the same physical valve can be tested at multiple torque settings without printing a second one.',
+          desc: 'A quarter-turn ball valve driven by a lever. It is evaluated in two conditions, without and with a snap-on friction ring. Each of the four rings sets a different friction level, so one printed valve covers several torque settings.',
           params: [['Success criterion', 'Handle rotated 90° from closed to open'], ['Timeout', '60 s bare / 90 s with friction ring'], ['Trials per platform', '5 per configuration'], ['Accessory', 'Four-piece friction ring set'], ['Wrist force', '0.48 N bare, 6.16 N with the thickest ring tested'], ['Material', 'PLA, printed handle up']]
         },
         {
           id: 'key-lock', pieceType: 'key', name: 'Lock and key', category: 'Composed assembly', realImg: './assets/modules/key_setup.webp',
           modelImg: './assets/modules/key_3d.webp',
           scale: 2.15,
-          desc: 'A key-and-lock mechanism that requires grasp, vertical insertion, and rotation. The grasp has to withstand the torque applied at the end of the sequence, which is exactly the demand that grasping scores on loose objects do not capture. Key insertion and rotation are defined in the released USD assets.',
+          desc: 'A lock and key that requires grasping, vertical insertion, and rotation. The grasp has to withstand the torque applied when the key is turned. Key insertion and rotation are defined in the released USD assets.',
           params: [['Success criterion', 'All stages completed within the timeout'], ['Stages', '(1) Grasp the key, (2) insert vertically, (3) rotate to unlock'], ['Timeout', '180 s'], ['Trials per platform', '5'], ['Material', 'PLA, 25% infill']]
         },
         {
           id: 'lamp-bulb', pieceType: 'lamp', name: 'Light bulb', category: 'Precision', realImg: './assets/modules/lamp_setup.webp',
           modelImg: './assets/modules/lamp_3d.webp',
           scale: 2.4,
-          desc: 'A standard light bulb socket. The bulb has to be threaded until it seats, which means continuous rotation about the thread axis combined with translation along it. Platforms with limited wrist rotation solve it through repeated grasp-rotate-release cycles, so the attempt count is informative here.',
+          desc: 'A fully printed light bulb and socket. The bulb has to be threaded until it seats. Platforms with limited wrist rotation do this through repeated grasp, rotate, and release cycles, so the number of regrasps is also informative.',
           params: [['Success criterion', 'Bulb fully threaded until seated'], ['Timeout', '120 s'], ['Trials per platform', '5'], ['Material', 'PLA, printed vertically'], ['Infill', '25% (threads)']]
         },
         {
@@ -1071,7 +1128,7 @@
         {
           id: 'shock-absorber', pieceType: 'shock_absorber', name: 'Shock absorber', category: 'Composed assembly', realImg: './assets/modules/spring_setup.webp',
           modelImg: './assets/modules/spring_3d.webp',
-          desc: 'A two-cell shock-absorber model in which two hexagonal end pieces are joined by a coil spring. A loose part is inserted onto a fixed pin that runs along the spring axis. It is the only attachment that occupies two adjacent cells of the honeycomb, and it combines grasping, alignment, and insertion.',
+          desc: 'Two hexagonal end pieces joined by a coil spring. The loose part has to be grasped, aligned with a fixed pin along the spring axis, and inserted fully onto it. It is the only attachment that occupies two adjacent cells.',
           params: [['Success criterion', 'All stages completed within the timeout'], ['Stages', '(1) Grasp the loose part, (2) align its hole with the pin, (3) insert fully onto the pin'], ['Timeout', '180 s'], ['Trials per platform', '5'], ['Cells occupied', '2 adjacent cells'], ['Material', 'PLA, parts printed sideways']]
         }
       ];
@@ -1191,13 +1248,13 @@
       <div class="container is-max-desktop">
         <div class="sec-head">
           <p class="sec-kicker"><span class="sec-num">&sect;6</span>Videos</p>
-          <h2 class="sec-title">Watch every trial</h2>
+          <h2 class="sec-title">Compare the platforms on video</h2>
         </div>
         <div class="res">
           <p class="res-intro">
             Every lab printed the same board and followed the same
             <a class="protocol-link" href="https://hiveboard-bench.github.io/hivedocs/benchmark/protocol">protocol</a>.
-            Compare them side by side, or pick a task and a platform below.
+            Compare the platforms side by side on two tasks, or select any task and platform below.
           </p>
 
           <figure class="race" id="race" aria-label="The platforms doing the same task, started together">
@@ -1214,7 +1271,7 @@
               </div>
             </div>
             <div class="race-grid"></div>
-            <figcaption class="race-cap">One trial per platform, at real speed, from the first movement until the mechanism is in place. Medians over all trials are in <a href="#Results">Results</a>.</figcaption>
+            <figcaption class="race-cap">One trial per platform at real speed, from the first movement until the task is complete. Median times of the successful trials are in <a href="#Results">Results</a>.</figcaption>
           </figure>
           <script type="application/json" id="race-data">{"breaker":{"spot":28.1,"so101":5.7,"anymal":5.0,"macao":2.0,"fr3":20.1,"alterego":8.5,"softhandpro":1.4,"ur20":26.4,"yubi":2.9},"ball-valve":{"spot":17.4,"so101":8.3,"anymal":4.8,"macao":2.8,"fr3":11.2,"alterego":37.3,"softhandpro":1.4,"ur20":5.2,"yubi":4.1}}</script>
           <figure class="rx-card ro-card">
@@ -1423,7 +1480,7 @@
           for (let i = 0; i < 5; i += 1) dots.append(el('i', i < cell.s ? 'is-hit' : ''));
           const row = el('div', 'rollouts-fact-row');
           row.append(fact('Success', dots, document.createTextNode(`${cell.s}/5 trials`)));
-          if (cell.t != null) row.append(fact('Median time', `${cell.t} s (a person: ${att.h.toFixed(1)} s)`));
+          if (cell.t != null) row.append(fact('Median time', `${cell.t} s (human reference: ${att.h.toFixed(1)} s)`));
           if (cell.causes) {
             const causes = Object.entries(cell.causes).map(([k, n]) => `${k.toLowerCase()} ×${n}`).join(', ');
             row.append(fact('Failures', causes));
@@ -1655,14 +1712,12 @@
       <div class="container is-max-desktop">
         <div class="sec-head">
           <p class="sec-kicker"><span class="sec-num">&sect;7</span>Results</p>
-          <h2 class="sec-title">Torque is nearly solved; precision is not</h2>
+          <h2 class="sec-title">Most failures occurred on precision tasks</h2>
         </div>
 
         <div class="res" id="res">
           <p class="res-intro">
-            Nine platforms, five trials per condition, one
-            <a class="protocol-link" href="https://hiveboard-bench.github.io/hivedocs/benchmark/protocol">protocol</a>.
-            Click any square for its trials.
+            Each platform ran five trials on each of the 13 conditions, following the same <a class="protocol-link" href="https://hiveboard-bench.github.io/hivedocs/benchmark/protocol">protocol</a>. Click a square to see its trials.
           </p>
 
           <!-- Figure: success by condition and platform, with a detail panel for the selection. -->
@@ -1676,18 +1731,16 @@
               <div class="rx-detail" aria-live="polite"></div>
             </div>
             <figcaption class="rx-cap">
-              <b>Each square is five recorded trials.</b> Their 95% Wilson intervals are wide by design: this is a
-              per-laboratory reproducibility check, not a high-resolution ranking. Each platform had a single operator,
-              so operator skill and platform capability are not separable in these data.
+              Each square shows five trials, which gives wide 95% Wilson intervals, so the results are not a ranking of the platforms. Each platform had a <b>single operator</b>, and its results depend on both the operator&rsquo;s skill and the platform&rsquo;s capability.
             </figcaption>
           </figure>
 
           <div class="ov-summary rx-summary">
-            <p class="ov-head">What we find</p>
+            <p class="ov-head">Differences between platforms</p>
             <ul class="ov-findings rx-findings">
-              <li tabindex="0" data-highlight="5:D,6:D,7:D,8:D,5:G,6:G,7:G,8:G,5:I,6:I,7:I,8:I"><b>A human arm helps.</b> The three devices positioned by a person&rsquo;s arm completed 44 of 60 precision trials; the six teleoperated robots, 16 of 120. They also differ in gripper and control, so the arm alone does not explain it.</li>
-              <li tabindex="0" data-highlight="5:A,6:A,7:A,8:A,11:A,12:A,5:C,6:C,7:C,8:C,11:C,12:C"><b>Same seven, same six.</b> Spot and ANYmal complete the same seven conditions and fail the same six, for different reasons: on the drawer and shock absorber, Spot never grasped the part, while ANYmal always did but never inserted it.</li>
-              <li tabindex="0" data-highlight="0:I,1:I,2:I,3:I,4:I,5:I,6:I,7:I,8:I,9:I,10:I,11:I,12:I"><b>One clean sweep.</b> The hand-held YUBI gripper completed all 65 trials and is the only platform to finish all four precision conditions.</li>
+              <li tabindex="0" data-highlight="5:D,6:D,7:D,8:D,5:G,6:G,7:G,8:G,5:I,6:I,7:I,8:I">The three devices positioned by a person&rsquo;s arm completed <b>44 of 60 precision trials</b>, and the six teleoperated robots completed <b>16 of 120</b>. The two groups also differ in gripper and control interface, so the difference cannot be attributed to the arm alone.</li>
+              <li tabindex="0" data-highlight="5:A,6:A,7:A,8:A,11:A,12:A,5:C,6:C,7:C,8:C,11:C,12:C"><b>Spot and ANYmal</b> completed the same seven conditions and failed the same six. On the drawer and shock absorber, Spot never grasped the part, while ANYmal grasped it in every trial but never aligned it.</li>
+              <li tabindex="0" data-highlight="0:I,1:I,2:I,3:I,4:I,5:I,6:I,7:I,8:I,9:I,10:I,11:I,12:I">The hand-held YUBI gripper completed <b>all 65 trials</b> and was the only platform to succeed on all four precision conditions.</li>
             </ul>
             <p class="tz-hint rx-hint"><span class="tz-hint-hover">Hover a finding to see its squares.</span><span class="tz-hint-tap">Tap a finding to see its squares.</span></p>
           </div>
@@ -1695,28 +1748,28 @@
           <!-- Figure: completion times against the human reference. -->
           <figure class="rx-card" id="human">
             <div class="rx-head">
-              <p class="rx-title"><span class="tz-sec">&sect;</span>How many times slower than a person</p>
+              <p class="rx-title"><span class="tz-sec">&sect;</span>Completion time relative to the human reference</p>
               <span class="hm-key"><span><i class="rx--torque"></i>Torque</span><span><i class="rx--precision"></i>Precision</span><span><i class="rx--assembly"></i>Composed assembly</span></span>
             </div>
             <div class="hm"></div>
-            <figcaption class="rx-cap"><b>Each dot is one completed condition.</b> It is the platform&rsquo;s median time divided by the median of ten people using their own hand; the bar marks the middle of each row. Conditions with no success have no dot, so rows cover different tasks.</figcaption>
+            <figcaption class="rx-cap">Each dot is the platform&rsquo;s median time on one condition divided by the median of ten people using their own hand, and the bar marks the median of each row. Conditions with no success have no dot, so rows cover different tasks.</figcaption>
           </figure>
 
           <!-- Figure: a learned policy on the Franka setup. -->
           <figure class="rx-card" id="policy">
             <div class="rx-head">
-              <p class="rx-title"><span class="tz-sec">&sect;</span>A learned policy on the same board</p>
+              <p class="rx-title"><span class="tz-sec">&sect;</span>&pi;<sub>0.5</sub> policy on the Franka FR3</p>
               <span class="rx-aside">35 of 50 rollouts succeeded</span>
             </div>
             <div class="pi"></div>
-            <figcaption class="rx-cap"><b>One &pi;<sub>0.5</sub> policy, five conditions.</b> Fine-tuned on 359 demonstrations and run on the Franka FR3, next to the same robot driven by a person with a gamepad. Times are medians of the successful runs. <a href="https://github.com/hiveboard-bench/hiveboard_pi" target="_blank" rel="noopener">Training code</a></figcaption>
+            <figcaption class="rx-cap">One &pi;<sub>0.5</sub> policy was fine-tuned on 359 demonstrations and evaluated with ten rollouts on each of five conditions. The teleoperated results are from the same robot controlled with a gamepad, with five trials per condition. Times are medians of the successful runs. <a href="https://github.com/hiveboard-bench/hiveboard_pi" target="_blank" rel="noopener">Training code</a></figcaption>
           </figure>
 
           <div class="rx-stats">
             <div><b>13</b><span>conditions across 12 attachments in three categories</span></div>
             <div><b>585</b><span>recorded trials on nine platforms, and 650 by ten people</span></div>
             <div><b>1.6&ndash;103&nbsp;s</b><span>median times, circuit breaker to M30 thread</span></div>
-            <div><b>0</b><span>purchased parts or post-machining steps</span></div>
+            <div><b>418</b><span>successful trials of 585 on the nine platforms</span></div>
           </div>
         </div>
 
@@ -1737,54 +1790,54 @@
             const attachments = [
               {
                 n: 'Ball valve', cat: 'Torque', timeout: 60, h: 1.40, crit: 'Handle rotated 90° from closed to open',
-                A: { s: 5, t: 10.5, a: 1.0, note: 'The lever was pushed with the end-effector as non-prehensile manipulation, converting the task into a planar push the wrist can execute.' },
-                B: { s: 5, t: 9.0, a: 2.2, note: 'Driven by pushing with the closed gripper rather than grasping, the same strategy Spot adopted.' },
+                A: { s: 5, t: 10.5, a: 1.0, note: 'The lever was pushed without a grasp, so the wrist only had to follow a planar motion.' },
+                B: { s: 5, t: 9.0, a: 2.2, note: 'The lever was pushed with the closed gripper, as on Spot.' },
                 C: { s: 5, t: 7.8, a: 1.0, note: 'Completed with a different arm, gripper, and control interface than Spot, in comparable time.' },
-                D: { s: 5, t: 2.1, a: 1.0, note: 'Driven with the closed hand structure: the lever needs no grasp actuation at all, which makes this the hand&rsquo;s fastest class of task.' },
+                D: { s: 5, t: 2.1, a: 1.0, note: 'The lever was pushed with the closed hand, without a grasp.' },
                 E: { s: 5, t: 14.1, a: 1.0 },
-                F: { s: 4, t: 17.5, a: 1.0, causes: { 'Control precision': 1 }, note: 'Four successes split evenly between pushing and grasping the lever; one trial reached the timeout.' },
+                F: { s: 4, t: 17.5, a: 1.0, causes: { 'Control precision': 1 }, note: 'Two successful trials pushed the lever and two grasped it. The other trial reached the timeout.' },
                 G: { s: 5, t: 2.1, a: 1.0 }, H: { s: 5, t: 6.5, a: 1.0 },
                 I: { s: 5, t: 6.4, a: 1.0, note: 'Pushed with closed jaws.' }
               },
               {
                 n: 'Ball valve + ring', cat: 'Torque', timeout: 90, h: 1.70, crit: 'Handle rotated 90° from closed to open with the ring fitted',
-                A: { s: 5, t: 16.9, a: 1.0, note: 'The ring adds 6.4 s of median time over the bare valve, confirming that the snap-on accessories modulate difficulty as designed.' },
+                A: { s: 5, t: 16.9, a: 1.0, note: 'The ring adds 6.4 s to the median time of the bare valve.' },
                 B: { s: 5, t: 9.0, a: 1.6, note: 'Same median time as the bare valve.' },
-                C: { s: 5, t: 9.2, a: 1.0, note: 'The ring adds 1.4 s here, a smaller increment than the 6.4 s the same accessory costs Spot.' },
-                D: { s: 5, t: 2.2, a: 1.0, note: 'Essentially unaffected by the friction ring: the added breakaway torque is absorbed by the operator&rsquo;s own arm.' },
+                C: { s: 5, t: 9.2, a: 1.0, note: 'The ring adds 1.4 s to the median time, compared with 6.4 s on Spot.' },
+                D: { s: 5, t: 2.2, a: 1.0, note: 'The ring adds 0.1 s to the median time.' },
                 E: { s: 5, t: 14.7, a: 1.0 },
-                F: { s: 5, t: 22.5, a: 1.0, note: 'The friction ring adds 5.1 s to the median time.' },
+                F: { s: 5, t: 22.5, a: 1.0, note: 'The ring adds about 5 s to the median time.' },
                 G: { s: 5, t: 2.1, a: 1.0 }, H: { s: 5, t: 8.5, a: 1.0 },
                 I: { s: 5, t: 5.9, a: 1.0 }
               },
               {
                 n: 'Gate valve (small)', cat: 'Torque', timeout: 90, h: 2.15, crit: 'Stem rotated one full turn from the closed position',
                 A: { s: 5, t: 19.9, a: 1.0 },
-                B: { s: 0, causes: { 'Kinematic limit': 5 }, note: 'The only condition that one platform failed and every other platform completed. The stem moved without completing a full turn inside the 90 s timeout.' },
-                C: { s: 5, t: 23.1, a: 1.4, note: 'The longest completed task on this platform: the handwheel needs a full turn of the stem, held steady while the torso frame itself moves under the whole-body policy.' },
-                D: { s: 5, t: 2.7, a: 1.0, note: 'Operated with a tripod grasp on the handwheel &mdash; one of the few torque tasks where the hand actually closes on the part.' },
+                B: { s: 0, causes: { 'Kinematic limit': 5 }, note: 'The stem moved but did not complete a full turn within the 90 s timeout. Every other platform completed this condition.' },
+                C: { s: 5, t: 23.1, a: 1.4, note: 'The slowest condition completed by this platform. The handwheel has to be held steady through a full turn while the whole-body policy moves the torso.' },
+                D: { s: 5, t: 2.7, a: 1.0, note: 'The handwheel was turned with a tripod grasp. Most other torque tasks were completed without closing the hand on the part.' },
                 E: { s: 5, t: 34.2, a: 1.0 },
-                F: { s: 5, t: 65.7, a: 1.0, note: 'Completed without an enclosing grip in all five trials; the median is about 31 times the human reference.' },
+                F: { s: 5, t: 65.7, a: 1.0, note: 'Completed without an enclosing grip in all five trials. The median is about 31 times the human reference.' },
                 G: { s: 5, t: 3.3, a: 1.0 }, H: { s: 5, t: 22.7, a: 1.0 },
                 I: { s: 5, t: 13.1, a: 1.0 }
               },
               {
                 n: 'Gate valve (large)', cat: 'Torque', timeout: 120, h: 2.50, crit: 'Stem rotated one full turn from the closed position',
                 A: { s: 5, t: 17.4, a: 1.0 },
-                B: { s: 5, t: 10.0, a: 4.4, note: 'The wider rim is exactly what the small valve lacks: completed on all five trials at a mean of 4.4 attempts, where the small gate valve failed on all five.' },
+                B: { s: 5, t: 10.0, a: 4.4, note: 'Completed in all five trials with a mean of 4.4 attempts, while the small gate valve failed in all five. The larger handwheel has a wider rim.' },
                 C: { s: 5, t: 16.8, a: 1.0, note: 'Completed by driving one jaw between the spokes of the handwheel instead of grasping around its rim as on Spot.' },
-                D: { s: 5, t: 2.3, a: 1.0, note: 'Again required no grasp actuation: the larger handwheel can be turned by the closed hand structure.' },
+                D: { s: 5, t: 2.3, a: 1.0, note: 'The handwheel was turned with the closed hand, without a grasp.' },
                 E: { s: 5, t: 21.8, a: 1.0 },
-                F: { s: 4, t: 59.6, a: 1.0, causes: { 'Control precision': 1 }, note: 'Driven without an enclosing grip on successful trials; one trial failed at the timeout.' },
+                F: { s: 4, t: 59.6, a: 1.0, causes: { 'Control precision': 1 }, note: 'Completed without an enclosing grip in four trials. The other trial reached the timeout.' },
                 G: { s: 5, t: 3.3, a: 1.0 }, H: { s: 5, t: 19.7, a: 1.0 },
                 I: { s: 5, t: 10.7, a: 1.0 }
               },
               {
                 n: 'Circuit breaker', cat: 'Torque', timeout: 60, h: 1.45, crit: 'Toggle moved from one state to the other and held',
-                A: { s: 5, t: 15.6, a: 1.0, note: 'The toggle was grasped and thrown rather than pushed.' },
-                B: { s: 4, t: 8.5, a: 2.8, causes: { 'Other': 1 }, note: 'The single failure came when the movable part of the breaker broke at the end of the motion &mdash; the only failure on this platform not attributed to a kinematic limit.' },
+                A: { s: 5, t: 15.6, a: 1.0, note: 'The toggle was moved with a grasp.' },
+                B: { s: 4, t: 8.5, a: 2.8, causes: { 'Other': 1 }, note: 'In the one failed trial, the movable part of the breaker broke at the end of the motion.' },
                 C: { s: 5, t: 6.7, a: 1.0, note: 'The fastest attachment on this platform.' },
-                D: { s: 5, t: 1.6, a: 1.0, note: 'The fastest cell in the entire study: the toggle is driven by the closed hand.' },
+                D: { s: 5, t: 1.6, a: 1.0, note: 'The fastest result in the study. The toggle was pushed with the closed hand.' },
                 E: { s: 5, t: 13.8, a: 1.0 },
                 F: { s: 5, t: 8.7, a: 1.0, note: 'The fastest condition completed by this platform, driven without an enclosing grip.' },
                 G: { s: 5, t: 1.8, a: 1.0 }, H: { s: 5, t: 30.1, a: 2.2 },
@@ -1793,83 +1846,83 @@
               {
                 n: 'Light bulb', cat: 'Precision', timeout: 120, h: 4.49, crit: 'Bulb fully threaded until seated',
                 A: { s: 0, causes: { 'Kinematic limit': 5 }, note: 'All five trials timed out without the bulb seated.' },
-                B: { s: 5, t: 83.0, a: 13.8, note: '13.8 attempts and 13.6 grasps per trial, the highest counts recorded anywhere in the study: accumulating rotation on this arm means releasing the bulb and reacquiring it, over and over.' },
+                B: { s: 5, t: 83.0, a: 13.8, note: 'The bulb was released and grasped again many times to accumulate rotation. The means of 13.8 attempts and 13.6 grasps per trial are the highest in the study.' },
                 C: { s: 0, causes: { 'Control precision': 5 }, note: 'All five trials timed out without aligning the bulb with its socket.' },
-                D: { s: 5, t: 52.1, a: 1.0, note: 'Completed on every trial with a power grasp, at a mean of 7.0 regrasps: limited wrist rotation on a worn device forces repeated grasp&ndash;rotate&ndash;release cycles.' },
+                D: { s: 5, t: 52.1, a: 1.0, note: 'Completed in every trial with a power grasp. The worn device has limited wrist rotation, which led to a mean of 7.0 regrasps.' },
                 E: { s: 0, causes: { 'Kinematic limit': 5 }, note: 'The gripper did not bring the bulb into alignment with the socket before timeout.' },
-                F: { s: 0, causes: { 'Kinematic limit': 4, 'Control precision': 1 }, note: 'No trial seated the bulb; three skipped trials are counted as unsuccessful.' },
+                F: { s: 0, causes: { 'Kinematic limit': 4, 'Control precision': 1 }, note: 'No trial seated the bulb. Three skipped trials are counted as unsuccessful.' },
                 G: { s: 5, t: 51.0, a: 1.0, note: 'Completed all trials, with a mean of 3.8 regrasps while accumulating rotation.' },
-                H: { s: 0, causes: { 'Control precision': 5 }, note: 'All five trials timed out; the bulb could not be seated reliably, and one was fitted tilted.' },
+                H: { s: 0, causes: { 'Control precision': 5 }, note: 'All five trials timed out. The bulb could not be seated reliably and was tilted in one trial.' },
                 I: { s: 5, t: 22.9, a: 1.0 }
               },
               {
                 n: 'Thread (M8)', cat: 'Precision', timeout: 120, h: 8.88, crit: 'Nut threaded onto the fixed screw along the available length',
-                A: { s: 0, causes: { 'Kinematic limit': 5 }, note: 'Turning the nut requires sustained axial rotation, which this wrist cannot produce; it sweeps along an arc instead of rotating in place.' },
+                A: { s: 0, causes: { 'Kinematic limit': 5 }, note: 'The wrist cannot produce the sustained axial rotation needed to turn the nut and sweeps along an arc instead.' },
                 B: { s: 0, causes: { 'Kinematic limit': 5 }, note: 'Reached the timeout on all five trials.' },
-                C: { s: 0, causes: { 'Control precision': 5 }, note: 'The operator notes record that the nut could not be aligned with the screw before the timeout, so no trial ever reached the sustained rotation that ended the corresponding trials on Spot.' },
-                D: { s: 0, causes: { 'Force limit': 4, 'Other': 1 }, note: 'The achievable grip force on the small nut is insufficient to hold it against thread friction, in the power, tripod, and fine pinch configurations alike (9.2 regrasps per trial). The fifth trial started the nut on the thread but did not seat it before the timeout.' },
+                C: { s: 0, causes: { 'Control precision': 5 }, note: 'The nut could not be aligned with the screw before the timeout, so no trial reached the threading motion.' },
+                D: { s: 0, causes: { 'Force limit': 4, 'Other': 1 }, note: 'In four trials the grip force was too low to hold the small nut against thread friction, with power, tripod, and fine pinch grasps. In the fifth, the nut started on the thread but was not fully threaded before the timeout. The mean was 9.2 regrasps per trial.' },
                 E: { s: 0, causes: { 'Kinematic limit': 5 }, note: 'The gripper could not align the nut with the screw before the timeout.' },
-                F: { s: 3, t: 98.4, a: 1.4, causes: { 'Kinematic limit': 1, 'Perception': 1 }, note: 'Completed in three of five trials; one success used a non-prehensile strategy.' },
+                F: { s: 3, t: 98.4, a: 1.4, causes: { 'Kinematic limit': 1, 'Perception': 1 }, note: 'Completed in three of five trials, one of them with a non-prehensile strategy.' },
                 G: { s: 5, t: 7.5, a: 1.0, note: 'The user started each nut on the screw by grasping it, then turned it without an enclosing grip.' },
                 H: { s: 1, t: 55.2, a: 1.0, causes: { 'Other': 2, 'Slip': 2 } },
                 I: { s: 5, t: 18.2, a: 1.0 }
               },
               {
                 n: 'Thread (M30)', cat: 'Precision', timeout: 120, h: 11.91, crit: 'Nut threaded onto the fixed screw along the available length',
-                A: { s: 0, causes: { 'Kinematic limit': 5 }, note: 'Same wrist limitation as the M8 fastener: no workaround exists once sustained rotation is required.' },
+                A: { s: 0, causes: { 'Kinematic limit': 5 }, note: 'As with the M8 nut, the wrist could not produce the sustained rotation.' },
                 B: { s: 0, causes: { 'Kinematic limit': 5 } },
                 C: { s: 0, causes: { 'Control precision': 5 } },
                 D: { s: 4, t: 102.6, a: 2.2, causes: { 'Force limit': 1 }, note: 'The larger nut gives the hand something to hold: two successful trials threaded about three quarters of the length one-handed before friction stalled further advance, and the other two used two-handed operation.' },
                 E: { s: 0, causes: { 'Kinematic limit': 5 }, note: 'The gripper could not align the nut with the screw before the timeout.' },
-                F: { s: 0, causes: { 'Control precision': 4, 'Kinematic limit': 1 }, note: 'All five trials failed; three skipped trials are counted as unsuccessful.' },
+                F: { s: 0, causes: { 'Control precision': 4, 'Kinematic limit': 1 }, note: 'All five trials failed. Three skipped trials are counted as unsuccessful.' },
                 G: { s: 5, t: 14.5, a: 1.0 }, H: { s: 5, t: 52.6, a: 1.0 },
                 I: { s: 5, t: 28.3, a: 1.0 }
               },
               {
                 n: 'Peg insertion', cat: 'Precision', timeout: 120, h: 8.18, crit: 'Free peg threaded into the empty socket until it seats',
-                A: { s: 0, causes: { 'Kinematic limit': 5 }, note: 'Seating the peg demands the same sustained axial rotation that ended the two threaded-fastener trials.' },
+                A: { s: 0, causes: { 'Kinematic limit': 5 }, note: 'As with the two nuts, the wrist could not produce the sustained rotation needed to seat the peg.' },
                 B: { s: 0, causes: { 'Kinematic limit': 5 } },
                 C: { s: 0, causes: { 'Control precision': 5 } },
-                D: { s: 0, causes: { 'Control precision': 5 }, note: 'On three trials the hand never acquired the free peg; on the other two the peg started into the socket but could not be rotated further before the timeout. At 8 mm the pin is narrower than the M8 nut, so it places the same demand on the hand.' },
+                D: { s: 0, causes: { 'Control precision': 5 }, note: 'The hand could not pick up the free peg in three trials. In the other two, the peg started into the socket but could not be rotated further before the timeout.' },
                 E: { s: 0, causes: { 'Kinematic limit': 5 }, note: 'The gripper could not align the peg with the empty socket before the timeout.' },
-                F: { s: 0, causes: { 'Kinematic limit': 5 }, note: 'No trial seated the peg; all five were marked skipped and counted as unsuccessful.' },
-                G: { s: 0, causes: { 'Force limit': 5 }, note: 'All five trials failed under force limits; the notes also mention the hand&rsquo;s kinematic range and grasp geometry.' },
+                F: { s: 0, causes: { 'Kinematic limit': 5 }, note: 'No trial seated the peg. All five were marked as skipped and are counted as unsuccessful.' },
+                G: { s: 0, causes: { 'Force limit': 5 }, note: 'All five trials failed because of force limits. The notes also mention the hand&rsquo;s kinematic range and grasp geometry.' },
                 H: { s: 2, t: 52.3, a: 1.0, causes: { 'Other': 3 }, note: 'The only teleoperated robot to seat the peg, in two of five trials.' },
                 I: { s: 5, t: 30.3, a: 1.0, note: 'The only platform to seat the peg in all five trials.' }
               },
               {
                 n: 'Button', cat: 'Composed assembly', timeout: 60, h: 2.08, crit: 'All stages completed within the timeout',
                 stages: ['Open the cover', 'Press the button until actuation'],
-                A: { s: 5, t: 23.9, a: 1.0, st: [5, 5], note: 'Operated non-prehensilely, like the ball valve.' },
-                B: { s: 5, t: 10.0, a: 3.2, st: [5, 5], note: 'Pushed with the closed gripper rather than grasped.' },
+                A: { s: 5, t: 23.9, a: 1.0, st: [5, 5], note: 'Completed without a grasp, as on the ball valve.' },
+                B: { s: 5, t: 10.0, a: 3.2, st: [5, 5], note: 'Pushed with the closed gripper.' },
                 C: { s: 5, t: 13.3, a: 1.0, st: [5, 5] },
                 D: { s: 5, t: 3.0, a: 1.0, st: [5, 5], note: 'Completed without grasp actuation.' },
                 E: { s: 5, t: 23.1, a: 1.0, st: [5, 5] },
-                F: { s: 4, t: 38.2, a: 1.4, st: [5, 4], causes: { 'Force limit': 1 }, note: 'Two successful trials pushed the cover and two lifted it; the failure stopped after stage 1.' },
+                F: { s: 4, t: 38.2, a: 1.4, st: [5, 4], causes: { 'Force limit': 1 }, note: 'Two successful trials pushed the cover and two lifted it. The failed trial opened the cover but did not press the button.' },
                 G: { s: 5, t: 4.3, a: 1.0, st: [5, 5] }, H: { s: 5, t: 29.2, a: 1.0, st: [5, 5] },
                 I: { s: 5, t: 9.6, a: 1.0, st: [5, 5] }
               },
               {
                 n: 'Lock and key', cat: 'Composed assembly', timeout: 180, h: 2.97, crit: 'All stages completed within the timeout',
                 stages: ['Grasp the key', 'Insert vertically', 'Rotate to unlock'],
-                A: { s: 5, t: 40.4, a: 1.0, st: [5, 5, 5], note: 'The slowest task this platform completed &mdash; completion times grow with task complexity, from ~10 s on the ball valve to 40 s here.' },
+                A: { s: 5, t: 40.4, a: 1.0, st: [5, 5, 5], note: 'The slowest condition completed by this platform.' },
                 B: { s: 5, t: 15.0, a: 4.2, st: [5, 5, 5] },
                 C: { s: 5, t: 21.4, a: 1.0, st: [5, 5, 5] },
                 D: { s: 5, t: 15.1, a: 1.0, st: [5, 5, 5] },
-                E: { s: 4, t: 60.2, a: 1.0, st: [5, 5, 4], causes: { 'Slip': 1 }, note: 'Four trials reached the unlock state. One trial lost the key after insertion.' },
-                F: { s: 3, t: 80.6, a: 1.4, st: [5, 3, 3], causes: { 'Grasp geometry': 1, 'Control precision': 1 }, note: 'Three trials completed the lock; both failures stopped at stage 1.' },
+                E: { s: 4, t: 60.2, a: 1.0, st: [5, 5, 4], causes: { 'Slip': 1 }, note: 'Four trials unlocked the mechanism. In the other, the key slipped after insertion.' },
+                F: { s: 3, t: 80.6, a: 1.4, st: [5, 3, 3], causes: { 'Grasp geometry': 1, 'Control precision': 1 }, note: 'Three trials unlocked the mechanism. The other two grasped the key but did not insert it.' },
                 G: { s: 5, t: 8.8, a: 1.0, st: [5, 5, 5] }, H: { s: 5, t: 43.3, a: 1.0, st: [5, 5, 5] },
                 I: { s: 5, t: 8.6, a: 1.0, st: [5, 5, 5] }
               },
               {
                 n: 'Drawer', cat: 'Composed assembly', timeout: 120, h: 3.74, crit: 'All stages completed within the timeout',
                 stages: ['Grasp the drawer', 'Align it with the housing', 'Insert it fully'],
-                A: { s: 0, st: [0, 0, 0], causes: { 'Grasp geometry': 5 }, note: 'The parallel-jaw gripper could not engage the recessed handle in a stable grasp, so no trial reached even the first stage. The wide jaws also occlude the contact point from the operator.' },
+                A: { s: 0, st: [0, 0, 0], causes: { 'Grasp geometry': 5 }, note: 'The gripper could not hold the recessed handle in any trial, so none completed the first stage. The wide jaws also hid the contact point from the operator.' },
                 B: { s: 5, t: 23.0, a: 5.4, st: [5, 5, 5], note: 'The narrow printed fingertips close around the recessed handle.' },
                 C: { s: 0, st: [5, 0, 0], causes: { 'Control precision': 5 }, note: 'The drawer was grasped in all five trials but never aligned with its housing. Jitter in the commanded motion damaged the printed drawer, which was replaced mid-session.' },
                 D: { s: 5, t: 39.9, a: 1.6, st: [5, 5, 5], note: 'The fingers hold the drawer through its recessed handle, at a mean of 3.4 regrasps.' },
-                E: { s: 1, t: 57.1, a: 1.0, st: [1, 1, 1], causes: { 'Grasp geometry': 4 }, note: 'One trial completed all three stages; four trials could not grasp the drawer.' },
-                F: { s: 1, t: 81.4, a: 1.0, st: [3, 1, 1], causes: { 'Kinematic limit': 3, 'Control precision': 1 }, note: 'One trial completed all three stages; three failures were kinematic limits.' },
+                E: { s: 1, t: 57.1, a: 1.0, st: [1, 1, 1], causes: { 'Grasp geometry': 4 }, note: 'One trial completed all three stages. In the other four, the gripper could not grasp the drawer.' },
+                F: { s: 1, t: 81.4, a: 1.0, st: [3, 1, 1], causes: { 'Kinematic limit': 3, 'Control precision': 1 }, note: 'One trial completed all three stages. Three failures were kinematic limits and one was control precision.' },
                 G: { s: 5, t: 15.2, a: 1.2, st: [5, 5, 5] }, H: { s: 4, t: 71.6, a: 1.0, st: [5, 5, 4], note: 'In the one unsuccessful trial the drawer was aligned but not fully inserted.' },
                 I: { s: 5, t: 8.5, a: 1.0, st: [5, 5, 5] }
               },
@@ -1877,9 +1930,9 @@
                 n: 'Shock absorber', cat: 'Composed assembly', timeout: 180, h: 2.50, crit: 'All stages completed within the timeout',
                 stages: ['Grasp the loose part', 'Align its hole with the pin', 'Insert the part onto the pin'],
                 A: { s: 0, st: [0, 0, 0], causes: { 'Grasp geometry': 5 }, note: 'The gripper could not grasp the loose part of the shock absorber.' },
-                B: { s: 5, t: 16.0, a: 4.8, st: [5, 5, 5], note: 'Grasped the loose part at stage 1 and carried every remaining stage, on the attachment that both legged platforms failed outright.' },
+                B: { s: 5, t: 16.0, a: 4.8, st: [5, 5, 5], note: 'All five trials completed the three stages. Spot, ANYmal, and Alter-Ego did not complete this condition.' },
                 C: { s: 0, st: [5, 0, 0], causes: { 'Control precision': 5 }, note: 'The loose part was grasped in all five trials. Alignment of its hole with the pin was not completed.' },
-                D: { s: 4, t: 39.4, a: 1.2, st: [5, 5, 4], causes: { 'Force limit': 1 }, note: 'The failed trial reached stage 2, with the loose part aligned with the pin but not fully inserted onto it. On the successful trials the wearer&rsquo;s contralateral hand placed the loose part into the grasp, after which alignment and insertion onto the pin were performed with the device alone.' },
+                D: { s: 4, t: 39.4, a: 1.2, st: [5, 5, 4], causes: { 'Force limit': 1 }, note: 'In the successful trials, the wearer placed the loose part into the grasp with the other hand, and the device alone aligned and inserted it. The failed trial aligned the part but did not insert it fully.' },
                 E: { s: 5, t: 29.2, a: 1.0, st: [5, 5, 5] },
                 F: { s: 0, st: [3, 0, 0], causes: { 'Control precision': 4, 'Kinematic limit': 1 }, note: 'The loose part was grasped in three trials but never aligned with the pin.' },
                 G: { s: 5, t: 17.0, a: 1.0, st: [5, 5, 5] }, H: { s: 5, t: 18.4, a: 1.0, st: [5, 5, 5] },
@@ -1890,8 +1943,8 @@
             const platSummary = {
               A: { completed: 7, wins: 35, fastest: 'Ball valve, 10.5 s', slowest: 'Lock and key, 40.4 s', cause: 'The 30 failed trials split between 20 kinematic limits on the light bulb, two threaded fasteners, and peg, and 10 grasp-geometry failures on the drawer and shock absorber. The printed parts showed no observable wear or loss of press-fit tolerance.' },
               B: { completed: 9, wins: 44, fastest: 'Circuit breaker, 8.5 s', slowest: 'Light bulb, 83.0 s', cause: 'Twenty of the 21 failed trials were kinematic limits on the small gate valve, two threaded fasteners, and peg. The remaining failure was the breaker toggle breaking.' },
-              C: { completed: 7, wins: 35, fastest: 'Circuit breaker, 6.7 s', slowest: 'Gate valve (small), 23.1 s', cause: 'All 30 failed trials are recorded as control precision. The VR interface commands end-effector motion relative to a torso frame that the whole-body policy is itself moving, complicating stable rotation and alignment.' },
-              D: { completed: 11, wins: 53, fastest: 'Circuit breaker, 1.6 s', slowest: 'Thread (M30), 102.6 s', cause: 'The wearer supplies positioning with their own arm. Eleven of the twelve failures were force limits or control precision; none was attributed to grasp geometry.' },
+              C: { completed: 7, wins: 35, fastest: 'Circuit breaker, 6.7 s', slowest: 'Gate valve (small), 23.1 s', cause: 'All 30 failed trials are recorded as control precision. The VR interface commands the end-effector relative to the torso, which the whole-body policy moves at the same time. This makes stable rotation and alignment harder.' },
+              D: { completed: 11, wins: 53, fastest: 'Circuit breaker, 1.6 s', slowest: 'Thread (M30), 102.6 s', cause: 'The wearer positions the device with their own arm. Eleven of the twelve failures were due to force limits or control precision, and none to grasp geometry.' },
               E: { completed: 9, wins: 40, fastest: 'Circuit breaker, 13.8 s', slowest: 'Lock and key, 60.2 s', cause: 'Twenty of the 25 failed trials were kinematic limits on the light bulb, two threaded fasteners, and peg. The remaining failures were four grasp-geometry failures on the drawer and one slip on the lock and key.' },
               F: { completed: 9, wins: 34, fastest: 'Circuit breaker, 8.7 s', slowest: 'Thread (M8), 98.4 s', cause: 'The 31 failed trials include 15 kinematic limits and 13 control-precision failures, plus one each attributed to perception, force, and grasp geometry.' },
               G: { completed: 12, wins: 60, fastest: 'Circuit breaker, 1.8 s', slowest: 'Light bulb, 51.0 s', cause: 'All five failed trials were force limits on peg insertion. The SoftHand Pro completed both threaded fasteners and all other conditions.' },
@@ -1952,7 +2005,7 @@
             function renderCell(i, pid) {
               const a = attachments[i], p = platforms.find((x) => x.id === pid), c = a[pid];
               const time = c.t != null
-                ? fact('Median time', `${c.t} s`, `${times(c.t / a.h)} a person (${a.h.toFixed(1)} s)`)
+                ? fact('Median time', `${c.t} s`, `${times(c.t / a.h)} the human reference (${a.h.toFixed(1)} s)`)
                 : fact('Median time', '&mdash;', 'no success');
               const causes = c.causes ? `<p class="rd-causes">${Object.entries(c.causes).map(([k, v]) => `<span>${k} &times;${v}</span>`).join('')}</p>` : '';
               const stages = a.stages ? `<ol class="rd-stages">${a.stages.map((st, k) => {
@@ -2081,7 +2134,7 @@
       <div class="container is-max-desktop">
         <div class="sec-head">
           <p class="sec-kicker"><span class="sec-num">&sect;8</span>Contribute</p>
-          <h2 class="sec-title">Add your data or your mechanism</h2>
+          <h2 class="sec-title">Contribute datasets or new attachments</h2>
         </div>
 
         <div class="res dh">
@@ -2092,37 +2145,36 @@
 
           <figure class="rx-card cb-card">
             <div class="rx-head">
-              <p class="rx-title"><span class="tz-sec">&sect;</span>Three ways to contribute</p>
+              <p class="rx-title"><span class="tz-sec">&sect;</span>Open calls</p>
             </div>
             <div class="cb-calls">
               <div class="cb-call">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" class="tz-acc" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13" fill="#f8fafc" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
                 <p class="cb-kind">Dataset call</p>
                 <p class="cb-title">Learning datasets</p>
-                <p class="cb-text">Demonstrations and rollouts with synced states, actions, cameras, and outcomes. Any number of episodes.</p>
+                <p class="cb-text">Demonstrations and rollouts with synchronized states, actions, camera video, and outcomes. There is no fixed number of episodes.</p>
                 <a class="cb-link" href="./hivedocs/contribute/evaluations.html">Dataset guide &rarr;</a>
               </div>
               <div class="cb-call">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12.5" rx="2" fill="#f8fafc" stroke="currentColor" stroke-width="1.8"/><path d="M3 8h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="7.5" y="3.5" width="9" height="4.5" rx="1.2" class="tz-acc" stroke="currentColor" stroke-width="1.6"/><path d="M10 13h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                 <p class="cb-kind">Hardware call</p>
-                <p class="cb-title">Daily living (ADL)</p>
-                <p class="cb-text">Everyday mechanisms such as lids, latches, and dispensers, with a repeatable start and a clear success.</p>
+                <p class="cb-title">Activities of daily living (ADL)</p>
+                <p class="cb-text">Everyday mechanisms such as lids, latches, and dispensers, with a repeatable starting state and an observable success condition.</p>
                 <a class="cb-link" href="./hivedocs/contribute/adl.html">ADL call &rarr;</a>
               </div>
               <div class="cb-call">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13.5l4-4.5h3l2 2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 13.5l-4-4.5h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="16.5" r="3.2" class="tz-acc" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 13.5l2 2.5M20.5 13.5l-2 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                 <p class="cb-kind">Hardware call</p>
                 <p class="cb-title">Bimanual tasks</p>
-                <p class="cb-text">Attachments that need two hands: hold while turning, keep a spring loaded, or align moving parts.</p>
+                <p class="cb-text">Attachments that require two coordinated hands, for example to hold one part while turning another.</p>
                 <a class="cb-link" href="./hivedocs/contribute/bimanual.html">Bimanual call &rarr;</a>
               </div>
             </div>
             <div class="cb-foot">
-              <p><b>Co-authorship.</b> Substantial accepted datasets and complete attachments (CAD, printables,
-                simulation model, task definition, and validation) qualify. Contact the team before you start.</p>
+              <p>Contributors of a substantial accepted dataset or a complete attachment <b>may be eligible for co-authorship</b> on future papers that use it. A complete attachment includes CAD, printable files, a simulation model, a task definition, and validation. Please contact us before you start.</p>
               <div class="dh-links">
                 <a class="dh-btn" href="./hivedocs/contribute/">Full overview</a>
-                <a class="dh-btn is-primary" href="mailto:ricardo.godoy@usp.br?subject=HiveBoard%20Contribution%20Proposal">Contact team</a>
+                <a class="dh-btn is-primary" href="mailto:ricardo.godoy@usp.br?subject=HiveBoard%20Contribution%20Proposal">Contact us</a>
               </div>
             </div>
           </figure>
@@ -2183,7 +2235,7 @@
         <div class="header-content">
           <div>
             <h1>HiveBoard <span>Interactive 3D</span></h1>
-            <p>Add, rotate and interact with the project pieces</p>
+            <p>Add and arrange attachments on the board</p>
           </div>
           <button id="back-to-presentation-btn" class="back-btn" title="Back to Presentation">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -2225,7 +2277,7 @@
 
       <div id="action-buttons"
         style="pointer-events: none; position: absolute; bottom: 2rem; right: 2rem; display: flex; flex-direction: column; gap: 1rem; z-index: 200; align-items: flex-end;">
-        <button id="rotate-btn" class="action-btn" title="Rotacionar Peça (90°)"
+        <button id="rotate-btn" class="action-btn" title="Rotate piece (90°)"
           style="pointer-events: auto; background: rgba(59, 130, 246, 0.2); backdrop-filter: blur(10px); border: 1px solid rgba(59, 130, 246, 0.5); cursor: pointer; display: none; color: #93c5fd; box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
@@ -2234,7 +2286,7 @@
           <span class="action-btn-text">Rotate</span>
         </button>
 
-        <button id="move-pin-btn" class="action-btn" title="Mudar Posição do Pino"
+        <button id="move-pin-btn" class="action-btn" title="Change pin position"
           style="pointer-events: auto; background: rgba(16, 185, 129, 0.2); backdrop-filter: blur(10px); border: 1px solid rgba(16, 185, 129, 0.5); cursor: pointer; display: none; color: #6ee7b7; box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
@@ -2244,7 +2296,7 @@
           <span class="action-btn-text">Change Hole</span>
         </button>
 
-        <button id="delete-btn" class="action-btn" title="Remover Peça"
+        <button id="delete-btn" class="action-btn" title="Remove piece"
           style="pointer-events: auto; background: rgba(239, 68, 68, 0.2); backdrop-filter: blur(10px); border: 1px solid rgba(239, 68, 68, 0.5); cursor: pointer; display: none; color: #fca5a5; box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
