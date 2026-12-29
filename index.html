@@ -215,9 +215,9 @@
   <nav class="sidebar-nav" aria-label="Page sections">
     <a href="#Home" data-label="Home">Home</a>
     <a href="#Abstract" data-label="Overview">Overview</a>
-    <a href="#Interactive-Image" data-label="Platforms">Platforms</a>
-    <a href="#Interactive-Viewer" data-label="3D Viewer">3D Viewer</a>
     <a href="#Modules-Specs" data-label="Attachments">Attachments</a>
+    <a href="#Interactive-Viewer" data-label="3D Viewer">3D Viewer</a>
+    <a href="#Interactive-Image" data-label="Platforms">Platforms</a>
     <a href="#DataHive" data-label="Data">Data</a>
     <a href="#Simulation-Compatibility" data-label="Simulators">Simulators</a>
     <a href="#Videos" data-label="Videos">Videos</a>
@@ -514,7 +514,7 @@
             HiveBoard is a fully <b>3D-printed</b> board with <b>12 functional attachments</b> that any lab can print.
             <b>Nine platforms</b>, from legged robots to prosthetic hands, have been evaluated on it with the same protocol.
             The release also includes <em>simulation</em> models of every attachment and recorded episodes for policy learning.
-            <a class="ov-jump" href="#Interactive-Image">The board&nbsp;&darr;</a>
+            <a class="ov-jump" href="#Modules-Specs">Attachments&nbsp;&darr;</a>
           </p>
           <figure class="rec" id="data" tabindex="0" aria-label="Recordings by task. Use the arrow keys to go through the tasks.">
             <div class="rec-head">
@@ -685,7 +685,10 @@
           const t = e.target.closest('[data-id]');
           if (!t) return;
           document.querySelector(`.at-item[data-id="${t.dataset.id}"]`)?.click();
-          document.querySelector('.at-card').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+          const card = document.querySelector('.at-card');
+          // A card taller than the screen, as on phones, is aligned to its top
+          const block = card.offsetHeight > window.innerHeight - 80 ? 'start' : 'center';
+          card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block });
         });
 
         // the parts drop into their cells the first time the board comes into view
@@ -702,10 +705,121 @@
       })();
     </script>
 
+        <section class="section" id="Modules-Specs">
+      <div class="container is-max-desktop">
+        <div class="sec-head">
+          <p class="sec-kicker"><span class="sec-num">&sect;1</span>Attachments</p>
+          <h2 class="sec-title">Twelve printable attachments</h2>
+        </div>
+        <div class="res">
+          <p class="res-intro">
+            The attachments cover torque, precision, and composed assembly tasks. Select one and drag the slider to compare the printed part with its 3D model.
+          </p>
+
+          <figure class="rx-card at-card">
+            <div class="rx-head">
+              <p class="rx-title"><span class="tz-sec">&sect;</span>The attachment library</p>
+              <span class="rx-aside">12 designs &middot; 13 evaluated conditions</span>
+            </div>
+            <div class="at-body">
+              <nav class="at-list" aria-label="Attachments"></nav>
+              <div class="at-main" id="module-dynamic-content">
+                <div class="img-comp-container at-compare">
+                  <div id="dyn-img-3d-wrapper" class="at-layer" style="clip-path: inset(0 0 0 50%);">
+                    <img id="dyn-img-3d" src="./assets/hiveboard_preview.webp" loading="lazy" decoding="async" alt="3D model">
+                  </div>
+                  <img id="dyn-img-real" class="img-comp-overlay at-real" src="./assets/hiveboard_preview.webp" loading="lazy" decoding="async" alt="Printed part" style="clip-path: inset(0 50% 0 0);">
+                  <div class="img-comp-slider at-handle" id="dyn-slider-handle" style="left: 50%;">
+                    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1c2530" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="10 18 6 12 10 6"></polyline><polyline points="14 18 18 12 14 6"></polyline></svg></span>
+                  </div>
+                  <input type="range" min="0" max="100" value="50" class="img-comp-input at-input" id="dyn-slider-input" aria-label="Compare printed part and 3D model">
+                  <span class="at-tag">Printed</span>
+                  <span class="at-tag is-model">3D model</span>
+                </div>
+                <div class="at-info">
+                  <p class="rd-kicker" id="dyn-kicker"></p>
+                  <p class="rd-title at-title" id="dyn-title">Loading&hellip;</p>
+                  <p class="at-desc" id="dyn-desc"></p>
+                  <div class="at-facts" id="dyn-facts"></div>
+                  <div class="at-results" id="dyn-results" hidden></div>
+                  <div class="at-actions">
+                    <button type="button" class="dh-btn" id="btn-see-3d">See in 3D</button>
+                    <button type="button" class="dh-btn" id="btn-watch">Watch it &#9656;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="rx-cap">
+              Two optional parts are also available, <a href="/hivedocs/hardware/aruco-cell">ArUco cells</a> (IDs 0 and 1) for locating the board in camera images and a <a href="/hivedocs/hardware/ball-valve-360">360&deg; ball valve</a> that tolerates overshoot during training. The benchmark task remains a 90&deg; turn.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="res">
+          <figure class="rx-card pr-card">
+            <div class="rx-head">
+              <p class="rx-title"><span class="tz-sec">&sect;</span>Print it yourself</p>
+              <span class="rx-aside">Timelapses of the parts being printed</span>
+            </div>
+            <div class="pr-clips">
+              <figure class="pr-clip">
+                <video controls playsinline preload="none" poster="./assets/posters/video_3.webp" src="./assets/videos/video_3.mp4"></video>
+                <figcaption><b>Honeycomb base</b><span>2:47</span></figcaption>
+              </figure>
+              <figure class="pr-clip">
+                <video controls playsinline preload="none" poster="./assets/posters/video_2.webp" src="./assets/videos/video_2.mp4"></video>
+                <figcaption><b>Attachment</b><span>1:18</span></figcaption>
+              </figure>
+              <figure class="pr-clip">
+                <video controls playsinline preload="none" poster="./assets/posters/video_1.webp" src="./assets/videos/video_1.mp4"></video>
+                <figcaption><b>Attachment parts</b><span>2:10</span></figcaption>
+              </figure>
+            </div>
+            <figcaption class="rx-cap">
+              Every part is printed, so the board needs <b>no purchased parts or post-machining</b>.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section has-background-light" id="Interactive-Viewer">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column is-full">
+            <div class="sec-head">
+              <p class="sec-kicker"><span class="sec-num">&sect;2</span>Explore</p>
+              <h2 class="sec-title">Build your board in 3D</h2>
+            </div>
+            <div class="res">
+              <p class="res-intro">
+                Try different arrangements of the attachments before you print them.
+              </p>
+            </div>
+            <div class="res">
+              <div class="rx-card viewer-block" id="open-viewer-btn" role="button" tabindex="0" aria-label="Open the 3D board builder">
+                <div class="vb-text">
+                  <p class="rd-kicker">3D builder</p>
+                  <p class="vb-title">Plan your board before printing</p>
+                  <ul class="vb-points">
+                    <li><b>Rotate</b> and zoom around the honeycomb</li>
+                    <li><b>Snap</b> any attachment into a free cell</li>
+                    <li><b>Choose</b> a large, medium, or small board</li>
+                  </ul>
+                  <span class="vb-go">Open the builder <span aria-hidden="true">&#9656;</span></span>
+                </div>
+                <div class="vb-preview" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
         <section class="section" id="Interactive-Image" style="position: relative; z-index: 10;">
       <div class="container is-max-desktop">
         <div class="sec-head">
-          <p class="sec-kicker"><span class="sec-num">&sect;1</span>Platforms</p>
+          <p class="sec-kicker"><span class="sec-num">&sect;3</span>Platforms</p>
           <h2 class="sec-title">Evaluated on nine platforms</h2>
         </div>
         <div class="res">
@@ -892,117 +1006,6 @@
         <p class="pf-list">
           <span>Spot Arm</span><span>SO-101</span><span>ANYmal</span><span>Macao hand</span><span>Franka FR3</span><span>Alter-Ego</span><span>SoftHand Pro</span><span>UR20</span><span>YUBI</span>
         </p>
-      </div>
-    </section>
-
-    <section class="section has-background-light" id="Interactive-Viewer">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column is-full">
-            <div class="sec-head">
-              <p class="sec-kicker"><span class="sec-num">&sect;2</span>Explore</p>
-              <h2 class="sec-title">Build your board in 3D</h2>
-            </div>
-            <div class="res">
-              <p class="res-intro">
-                Try different arrangements of the attachments before you print them.
-              </p>
-            </div>
-            <div class="res">
-              <div class="rx-card viewer-block" id="open-viewer-btn" role="button" tabindex="0" aria-label="Open the 3D board builder">
-                <div class="vb-text">
-                  <p class="rd-kicker">3D builder</p>
-                  <p class="vb-title">Plan your board before printing</p>
-                  <ul class="vb-points">
-                    <li><b>Rotate</b> and zoom around the honeycomb</li>
-                    <li><b>Snap</b> any attachment into a free cell</li>
-                    <li><b>Choose</b> a large, medium, or small board</li>
-                  </ul>
-                  <span class="vb-go">Open the builder <span aria-hidden="true">&#9656;</span></span>
-                </div>
-                <div class="vb-preview" aria-hidden="true"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-        <section class="section" id="Modules-Specs">
-      <div class="container is-max-desktop">
-        <div class="sec-head">
-          <p class="sec-kicker"><span class="sec-num">&sect;3</span>Attachments</p>
-          <h2 class="sec-title">Twelve printable attachments</h2>
-        </div>
-        <div class="res">
-          <p class="res-intro">
-            The attachments cover torque, precision, and composed assembly tasks. Select one and drag the slider to compare the printed part with its 3D model.
-          </p>
-
-          <figure class="rx-card at-card">
-            <div class="rx-head">
-              <p class="rx-title"><span class="tz-sec">&sect;</span>The attachment library</p>
-              <span class="rx-aside">12 designs &middot; 13 evaluated conditions</span>
-            </div>
-            <div class="at-body">
-              <nav class="at-list" aria-label="Attachments"></nav>
-              <div class="at-main" id="module-dynamic-content">
-                <div class="img-comp-container at-compare">
-                  <div id="dyn-img-3d-wrapper" class="at-layer" style="clip-path: inset(0 0 0 50%);">
-                    <img id="dyn-img-3d" src="./assets/hiveboard_preview.webp" loading="lazy" decoding="async" alt="3D model">
-                  </div>
-                  <img id="dyn-img-real" class="img-comp-overlay at-real" src="./assets/hiveboard_preview.webp" loading="lazy" decoding="async" alt="Printed part" style="clip-path: inset(0 50% 0 0);">
-                  <div class="img-comp-slider at-handle" id="dyn-slider-handle" style="left: 50%;">
-                    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1c2530" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="10 18 6 12 10 6"></polyline><polyline points="14 18 18 12 14 6"></polyline></svg></span>
-                  </div>
-                  <input type="range" min="0" max="100" value="50" class="img-comp-input at-input" id="dyn-slider-input" aria-label="Compare printed part and 3D model">
-                  <span class="at-tag">Printed</span>
-                  <span class="at-tag is-model">3D model</span>
-                </div>
-                <div class="at-info">
-                  <p class="rd-kicker" id="dyn-kicker"></p>
-                  <p class="rd-title at-title" id="dyn-title">Loading&hellip;</p>
-                  <p class="at-desc" id="dyn-desc"></p>
-                  <div class="at-facts" id="dyn-facts"></div>
-                  <div class="at-results" id="dyn-results" hidden></div>
-                  <div class="at-actions">
-                    <button type="button" class="dh-btn" id="btn-see-3d">See in 3D</button>
-                    <button type="button" class="dh-btn" id="btn-watch">Watch it &#9656;</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <figcaption class="rx-cap">
-              Two optional parts are also available, <a href="/hivedocs/hardware/aruco-cell">ArUco cells</a> (IDs 0 and 1) for locating the board in camera images and a <a href="/hivedocs/hardware/ball-valve-360">360&deg; ball valve</a> that tolerates overshoot during training. The benchmark task remains a 90&deg; turn.
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="res">
-          <figure class="rx-card pr-card">
-            <div class="rx-head">
-              <p class="rx-title"><span class="tz-sec">&sect;</span>Print it yourself</p>
-              <span class="rx-aside">Timelapses of the parts being printed</span>
-            </div>
-            <div class="pr-clips">
-              <figure class="pr-clip">
-                <video controls playsinline preload="none" poster="./assets/posters/video_3.webp" src="./assets/videos/video_3.mp4"></video>
-                <figcaption><b>Honeycomb base</b><span>2:47</span></figcaption>
-              </figure>
-              <figure class="pr-clip">
-                <video controls playsinline preload="none" poster="./assets/posters/video_2.webp" src="./assets/videos/video_2.mp4"></video>
-                <figcaption><b>Attachment</b><span>1:18</span></figcaption>
-              </figure>
-              <figure class="pr-clip">
-                <video controls playsinline preload="none" poster="./assets/posters/video_1.webp" src="./assets/videos/video_1.mp4"></video>
-                <figcaption><b>Attachment parts</b><span>2:10</span></figcaption>
-              </figure>
-            </div>
-            <figcaption class="rx-cap">
-              Every part is printed, so the board needs <b>no purchased parts or post-machining</b>.
-            </figcaption>
-          </figure>
-        </div>
       </div>
     </section>
 

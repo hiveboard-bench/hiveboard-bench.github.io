@@ -847,10 +847,6 @@ button {
 }
 
 @media screen and (max-width: 768px) {
-  #Interactive-Image {
-    padding-bottom: 1rem;
-  }
-
   #Interactive-Viewer {
     padding-top: 1rem;
   }
