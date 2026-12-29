@@ -2262,7 +2262,7 @@ body.showcase-in-view .sidebar-nav {
   .rx-stats > div:nth-child(3) { border-left: 0; padding-left: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rx-cell, .hm-track i { transition: none; }
+  .rx-cell { transition: none; }
 }
 
 /* ==========================================================================
@@ -2871,40 +2871,6 @@ button.race-tile:hover .race-name { color: var(--gold-d); }
 @media (prefers-reduced-motion: reduce) { .race-tile video { transition: none; } }
 
 /* ---- times against a person ---- */
-.hm-key { display: flex; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
-.hm-key i { width: 9px; height: 9px; margin-right: 6px; display: inline-block; border-radius: 50%; background: var(--c); }
-.hm-key span { white-space: nowrap; }
-.hm-key { gap: 2px 16px; }
-.hm { margin: 0 4px; }
-.hm-row { display: grid; grid-template-columns: 100px minmax(0, 1fr) 52px; align-items: center; gap: 12px; height: 34px; }
-.hm-k { font-size: 13px; color: var(--ink-2); }
-.hm-track { position: relative; height: 100%; }
-.hm-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #eceef1; }
-.hm-one { position: absolute; top: 0; bottom: 0; border-left: 1px dashed #b9c0c9; }
-.hm-mid { position: absolute; top: 7px; bottom: 7px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--ink); opacity: .75; }
-.hm-track i { position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--c); opacity: 0; transition: opacity .5s; }
-.is-in .hm-track i { opacity: .72; }
-.hm-track i:hover { z-index: 3; opacity: 1; box-shadow: 0 0 0 3px var(--c-l); }
-.hm-track i:hover::after {
-  content: attr(data-tip);
-  position: absolute;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 3px 9px;
-  border-radius: 6px;
-  background: #fff;
-  box-shadow: 0 2px 10px rgba(28, 37, 48, .16);
-  font-size: 12px;
-  font-style: normal;
-  white-space: nowrap;
-  color: var(--ink);
-}
-.hm-v { font-size: 14px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
-.hm-axis { height: 24px; }
-.hm-axis .hm-track::before { display: none; }
-.hm-axis em { position: absolute; top: 4px; transform: translateX(-50%); font-style: normal; font-size: 11.5px; color: var(--faint); }
-.hm-axis .hm-v { font-size: 11.5px; font-weight: 400; color: var(--faint); }
 
 /* ---- learned policy ---- */
 .pi { margin: 0 4px; }
@@ -2920,11 +2886,8 @@ button.race-tile:hover .race-name { color: var(--gold-d); }
 .rx-cap a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .rd-list li.rd-human { color: var(--gold-d); }
 .rd-list li.rd-human b { color: var(--gold-d); }
-#human, #policy { scroll-margin-top: 24px; }
+#policy { scroll-margin-top: 24px; }
 @media (max-width: 760px) {
-  .hm-row { grid-template-columns: 84px minmax(0, 1fr) 40px; gap: 8px; }
-  .hm-k { font-size: 12.5px; white-space: nowrap; }
-  .hm-track i { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; }
   .pi-row { grid-template-columns: 1fr 1fr; gap: 4px 12px; }
   .pi-row > :first-child { grid-column: 1 / -1; }
   .pi-head > :first-child { display: none; }
