@@ -5,6 +5,7 @@ const openViewerBtn = document.getElementById('open-viewer-btn');
 const backToPresentationBtn = document.getElementById('back-to-presentation-btn');
 
 let viewerPromise = null;
+let returnTo = 0; // where the page was when the 3D builder opened
 
 function loadViewer() {
     if (!viewerPromise) viewerPromise = import('./viewer.js');
@@ -27,6 +28,7 @@ async function openViewer() {
     const resetBtn = document.getElementById('reset-scene');
     if (resetBtn) resetBtn.click();
 
+    returnTo = window.scrollY;
     presentationSite.style.display = 'none';
     appContainer.classList.remove('hidden-app');
     window.dispatchEvent(new Event('resize'));
@@ -46,6 +48,7 @@ if (backToPresentationBtn && presentationSite && appContainer) {
     backToPresentationBtn.addEventListener('click', () => {
         appContainer.classList.add('hidden-app');
         presentationSite.style.display = 'block';
+        window.scrollTo({ top: returnTo, behavior: 'instant' });
     });
 }
 
