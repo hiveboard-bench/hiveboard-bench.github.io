@@ -62,6 +62,8 @@ The runner creates **`recording-instructions.md` inside your results ZIP**. Its 
 4. Open `recording-instructions.md`, beside `trials_<submission_id>.csv` and `platform.md`. Any text editor can read this Markdown file.
 5. Use its trial-by-trial filename table to rename your recordings and place them in the `videos/` folder.
 
+Match the take ID in the filename to the one shown in **Review**. A replacement can have the same trial number as a discarded take. The runner saves `take_id` in `session.json` and `manifest.json` and keeps the benchmark CSV unchanged. Trials saved before take IDs were introduced keep their original filenames. If you replaced one of those trials before the update, check the recording against your notes.
+
 Record each trial during the evaluation. For physical trials, start an external camera before the countdown and keep the board, robot, end-effector, and final task state visible throughout. For simulated trials, record the complete trial on screen. Keep one MP4 per trial and track which trial it belongs to. Rename the files after downloading the results ZIP.
 
 | Runner download | Contents | Includes `recording-instructions.md`? |

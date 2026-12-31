@@ -21,6 +21,8 @@ Records are saved in this browser. Export the session to continue on another com
 
 **Collecting a learning dataset too?** Use [DataHive](/guides/datahive) to record and annotate states, commands, and camera streams from the same trials. This website runner records timing and outcomes only. Dataset collection is encouraged but optional; see [how to combine collection and evaluation](/guides/datahive#collect-during-a-benchmark-evaluation).
 
+**Matching recordings:** After saving a trial, note the take ID beside the original camera filename or rename the recording immediately. In **Review**, select the take ID to see the required filename. A replacement gets a new take ID even if the trial number repeats.
+
 <ClientOnly>
   <EvaluationRunner />
 </ClientOnly>

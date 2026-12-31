@@ -5,7 +5,8 @@ import JSZip from 'jszip'
 
 const STORAGE_KEY = 'hiveboard-evaluation-runner-v1'
 const REQUIRED_TRIALS = 5
-const SCHEMA_VERSION = '1.0'
+const PROFILE_VERSION = '1.0'
+const SESSION_VERSION = '1.1'
 const PROFILE_FIELDS = [
   'evaluation_mode', 'lab_id', 'platform_id', 'robot_model', 'end_effector',
   'control_method', 'board_orientation', 'hiveboard_version',
@@ -262,12 +263,18 @@ const metadataComplete = computed(() => sessionReady.value && (session.evaluatio
   ['printer', 'material', 'print_settings', 'post_processing'].every(field => hasText(session[field]))))
 const trialPending = computed(() => ['running', 'countdown', 'form'].includes(timerState.value))
 
+function uniqueTakeIds(records) {
+  const ids = records.map(trial => trial.take_id).filter(id => id != null)
+  return new Set(ids).size === ids.length
+}
+
 function recordErrors(trial, setup = session) {
   if (!trial || typeof trial !== 'object') return ['Invalid trial record.']
   const issues = []
   const task = tasks.find(candidate => candidate.id === trial.attachment_id)
   if (!task) return ['Unknown condition.']
   if (!isCount(trial.trial_id, 1)) issues.push('Trial ID must be a positive integer.')
+  if (trial.take_id !== null && (typeof trial.take_id !== 'string' || !/^[a-f0-9]{16}$/.test(trial.take_id))) issues.push('Invalid recording take ID.')
   if (!['success', 'fail', 'timeout', 'safety_stop'].includes(trial.outcome)) issues.push('Select a trial outcome.')
   if (!isCount(trial.n_attempts, 1)) issues.push('Attempts must be an integer of at least 1.')
   if (!isCount(trial.n_regrasps, 0)) issues.push('Regrasps must be a non-negative integer.')
@@ -299,6 +306,7 @@ const validationChecks = computed(() => {
     { label: `All ${tasks.length} conditions recorded`, passed: tasks.every(task => taskTrialCounts.value[task.id] > 0) },
     { label: `${REQUIRED_TRIALS} trials recorded for every condition`, passed: tasks.every(task => taskTrialCounts.value[task.id] === REQUIRED_TRIALS) },
     { label: 'Trial IDs are unique', passed: trialIds.length > 0 && new Set(trialIds).size === trialIds.length },
+    { label: 'Take IDs are unique', passed: trialIds.length > 0 && uniqueTakeIds(trials.value) },
     { label: 'Trial entries valid', passed: trials.value.length > 0 && invalidRecords.value.length === 0 }
   ]
 })
@@ -444,6 +452,12 @@ function resetTimer() {
   error.value = ''
 }
 
+// A restored backup can reuse a trial number, even with a saved counter.
+function newTakeId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(8))
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('')
+}
+
 function saveTrial() {
   error.value = ''
   if (timerState.value !== 'form' || !sessionReady.value || currentTrials.value.length >= REQUIRED_TRIALS) return
@@ -459,6 +473,7 @@ function saveTrial() {
   const nextId = trials.value.reduce((max, trial) => Math.max(max, Number(trial.trial_id)), 0) + 1
   const record = {
     trial_id: nextId,
+    take_id: newTakeId(),
     lab_id: session.lab_id.trim(),
     platform_id: session.platform_id.trim(),
     attachment_id: currentTask.value.id,
@@ -537,7 +552,7 @@ function buildPlatformMarkdown() {
 function sessionPayload() {
   return {
     type: 'hiveboard-evaluation-session',
-    schema_version: SCHEMA_VERSION,
+    schema_version: SESSION_VERSION,
     exported_at: new Date().toISOString(),
     session: { ...session, submission_id: ensureSubmissionId() },
     trials: trials.value.slice().sort((a, b) => a.trial_id - b.trial_id),
@@ -548,21 +563,23 @@ function sessionPayload() {
 function profilePayload() {
   return {
     type: 'hiveboard-platform-profile',
-    schema_version: SCHEMA_VERSION,
+    schema_version: PROFILE_VERSION,
     exported_at: new Date().toISOString(),
     profile: Object.fromEntries(PROFILE_FIELDS.map(field => [field, session[field]]))
   }
 }
 
 function videoFilename(trial) {
-  return `${ensureSubmissionId()}_trial_${String(trial.trial_id).padStart(3, '0')}_${trial.attachment_id}.mp4`
+  // A null take ID preserves the original filename of pre-1.1 recordings.
+  const suffix = trial.take_id ? `_${trial.take_id}` : ''
+  return `${ensureSubmissionId()}_trial_${String(trial.trial_id).padStart(3, '0')}_${trial.attachment_id}${suffix}.mp4`
 }
 
 function buildRecordingInstructions() {
   const rows = trials.value
     .slice()
     .sort((a, b) => a.trial_id - b.trial_id)
-    .map(trial => `| ${trial.trial_id} | \`${trial.attachment_id}\` | \`${videoFilename(trial)}\` |`)
+    .map(trial => `| ${trial.trial_id} | \`${trial.attachment_id}\` | ${trial.take_id ?? '—'} | \`${videoFilename(trial)}\` |`)
     .join('\n')
   return `# Trial recording instructions
 
@@ -576,8 +593,10 @@ Submission ID: \`${ensureSubmissionId()}\`
 
 For Thread (M8) and Thread (M30), show the nut completely removed from the screw before the trial begins. The runner's reference image shows the assembled mechanism. For Drawer, show the drawer completely removed from its housing before the trial begins.
 
-| Trial | Condition | Required filename |
-| ---: | --- | --- |
+Match each recording by take ID. If you replaced a trial, use the new take even if the trial number stayed the same. Older recordings without a take ID keep their original filenames.
+
+| Trial | Condition | Take ID | Required filename |
+| ---: | --- | --- | --- |
 ${rows}
 `
 }
@@ -585,7 +604,7 @@ ${rows}
 function manifestPayload() {
   const sortedTrials = trials.value.slice().sort((a, b) => a.trial_id - b.trial_id)
   return {
-    schema_version: SCHEMA_VERSION,
+    schema_version: SESSION_VERSION,
     benchmark: 'HiveBoard',
     submission_id: ensureSubmissionId(),
     created_at: new Date().toISOString(),
@@ -619,6 +638,7 @@ function manifestPayload() {
     },
     recordings: sortedTrials.map(trial => ({
       trial_id: trial.trial_id,
+      take_id: trial.take_id,
       attachment_id: trial.attachment_id,
       expected_filename: videoFilename(trial)
     }))
@@ -680,14 +700,16 @@ function readSetup(data) {
 }
 
 function readSession(data) {
-  if (!data || data.type !== 'hiveboard-evaluation-session' || data.schema_version !== SCHEMA_VERSION || !Array.isArray(data.trials)) throw new Error('Unsupported session format')
+  if (!data || data.type !== 'hiveboard-evaluation-session' || !['1.0', SESSION_VERSION].includes(data.schema_version) || !Array.isArray(data.trials)) throw new Error('Unsupported session format')
   const imported = readSetup(data.session)
   if (!validDate(imported.date)) throw new Error('Invalid date')
   const records = data.trials.map(trial => {
+    if (data.schema_version === '1.0') trial = { take_id: null, ...trial }
     const issues = recordErrors(trial, imported)
     if (issues.length) throw new Error(`Trial ${trial?.trial_id ?? '?'}: ${issues.join(' ')}`)
-    return Object.fromEntries(CSV_COLUMNS.map(field => [field, trial[field]]))
+    return Object.fromEntries([...CSV_COLUMNS, 'take_id'].map(field => [field, trial[field]]))
   })
+  if (!uniqueTakeIds(records)) throw new Error('Duplicate recording take IDs')
   if (new Set(records.map(trial => Number(trial.trial_id))).size !== records.length ||
     tasks.some(task => records.filter(trial => trial.attachment_id === task.id).length > REQUIRED_TRIALS)) throw new Error('Duplicate IDs or too many trials for a condition')
   return { imported, records }
@@ -706,7 +728,7 @@ async function importProfile(event) {
   }
   try {
     const data = JSON.parse(await file.text())
-    if (data.type !== 'hiveboard-platform-profile' || data.schema_version !== SCHEMA_VERSION) throw new Error('Invalid profile')
+    if (data.type !== 'hiveboard-platform-profile' || data.schema_version !== PROFILE_VERSION) throw new Error('Invalid profile')
     const imported = readSetup(data.profile)
     Object.assign(session, Object.fromEntries(PROFILE_FIELDS.map(field => [field, imported[field]])), { submission_id: '' })
     transferMessage.value = `Profile loaded: ${session.platform_id || file.name}`
@@ -838,7 +860,10 @@ onMounted(() => {
         if (typeof saved.session[field] === 'string') session[field] = saved.session[field]
       }
     }
-    if (Array.isArray(saved?.trials)) trials.value = saved.trials.filter(trial => trial && typeof trial === 'object')
+    if (Array.isArray(saved?.trials)) {
+      trials.value = saved.trials.filter(trial => trial && typeof trial === 'object')
+        .map(trial => ({ take_id: null, ...trial }))
+    }
     if (tasks.some(task => task.id === saved?.selectedTaskId)) selectedTaskId.value = saved.selectedTaskId
     if (['setup', 'task', 'trial', 'review'].includes(saved?.step)) step.value = saved.step
     if (trials.value.length && sessionReady.value) ensureSubmissionId()
@@ -1129,6 +1154,9 @@ onUnmounted(() => {
         <strong>{{ currentTrials.length }}/5 recorded</strong>
         <span v-for="n in REQUIRED_TRIALS" :key="n" :class="{ filled: n <= currentTrials.length }"></span>
       </div>
+      <p v-if="currentTrials.length && !trialPending" class="recording-name">
+        Last recording: <code>{{ videoFilename(currentTrials.at(-1)) }}</code>
+      </p>
     </section>
 
     <section v-else class="runner-section">
@@ -1151,12 +1179,20 @@ onUnmounted(() => {
           <div><strong>{{ trials.filter(t => t.outcome === 'success').length }}</strong><span>Successful</span></div>
           <div><strong>{{ new Set(trials.map(t => t.attachment_id)).size }}</strong><span>Conditions</span></div>
         </div>
+        <p>Use the take ID to match each recording. Select an ID to see its full filename.</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Trial</th><th>Condition</th><th>Outcome</th><th>Time (s)</th><th>Attempts</th><th>Regrasps</th><th></th></tr></thead>
+            <thead><tr><th>Trial</th><th>Condition</th><th>Take ID</th><th>Outcome</th><th>Time (s)</th><th>Attempts</th><th>Regrasps</th><th></th></tr></thead>
             <tbody>
               <tr v-for="trial in trials" :key="trial.trial_id">
-                <td>{{ trial.trial_id }}</td><td><code>{{ trial.attachment_id }}</code></td><td>{{ trial.outcome }}</td>
+                <td>{{ trial.trial_id }}</td><td><code>{{ trial.attachment_id }}</code></td>
+                <td>
+                  <details class="recording-name">
+                    <summary>{{ trial.take_id ?? 'Original filename' }}</summary>
+                    <code>{{ videoFilename(trial) }}</code>
+                  </details>
+                </td>
+                <td>{{ trial.outcome }}</td>
                 <td>{{ trial.completion_time_s || '—' }}</td><td>{{ trial.n_attempts }}</td><td>{{ trial.n_regrasps }}</td>
                 <td><button class="text-button" type="button" @click="removeTrial(trial.trial_id)">Remove</button></td>
               </tr>
@@ -1379,6 +1415,9 @@ button.compact { min-height: 36px; padding: .35rem .75rem; }
 .table-wrap { overflow-x: auto; border: 1px solid #dfe2e5; }
 .table-wrap table { display: table; width: 100%; margin: 0; border: 0; font-size: .84rem; }
 .table-wrap th, .table-wrap td { white-space: nowrap; }
+.recording-name { font-size: .82rem; white-space: normal; overflow-wrap: anywhere; }
+details.recording-name { width: 12rem; }
+.recording-name summary { cursor: pointer; font-family: var(--vp-font-family-mono); }
 .text-button { padding: .2rem; border: 0; background: transparent; color: #23527c; font: inherit; font-size: .82rem; text-decoration: underline; }
 .empty-state { padding: 2rem; border: 1px dashed #b8c0c8; text-align: center; }
 .readiness-panel { margin-top: 1.5rem; padding: 1.25rem; border: 1px solid #cfd5db; background: #fafbfc; }
